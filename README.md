@@ -82,3 +82,12 @@ A deterministic rule engine reports modeled warning absence, potential hazard, m
 State is independently versioned under `whylab.instrument-safety.v1`: completed scenario IDs, the latest 100 attempt records with hazard/reason selections, checklist answers and notes. Existing fundamentals, experiment and reflection storage is unchanged. New modules report their own progress rather than silently changing the original dashboard denominator.
 
 Technical explanations currently distinguish general principles from pending model-specific verification. Official Keysight requests still return managed CONNECT 403; exact equipment ratings and protection behavior remain unverified. No physical wiring instructions, PE bypass, safety certification or device connections are included. See [source status](docs/SOURCES.md).
+
+
+## Phase 5 virtual teaching instruments
+
+Open `/lab/instruments` from the virtual lab or instrument pages. Four functional generic panels share deterministic physical/measurement models: CV/CC DC supply, sine/square source, scope display/trigger/probe/coupling, and DMM modes/ranges/virtual terminals/2-wire vs 4-wire resistance.
+
+All readings are simulated. Physical values, measurement processing and viewport settings are separated. Invalid settings, power-budget excess, wrong terminals, overrange and energized resistance scenarios produce explicit blocks or warnings.
+
+**Manufacturer reproduction and verified model-specific limits remain unavailable** because official documentation is still blocked. The page uses explicitly identified arbitrary teaching ranges and channel counts; it never claims these are E36312A/DSOX1204G/34461A/33512B specifications. See [model equations, controls and limitations](docs/VIRTUAL_INSTRUMENTS.md) and [source blocker](docs/SOURCES.md). Bench settings are session-local and do not replace persisted learning records.

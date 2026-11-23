@@ -23,6 +23,11 @@ export default async function Page({
       <div className="page-label">INSTRUMENT PRINCIPLES</div>
       <h1>{instrument.name}</h1>
       <SafetyPrerequisite />
+      <p>
+        <Link className="text-link" href="/lab/instruments">
+          교육용 가상 계측기 조작하기 →
+        </Link>
+      </p>
       <div className="grid two">
         <article className="card">
           <span className="eyebrow">WHAT & WHY</span>

@@ -75,3 +75,10 @@ The current registry has 33 unverified items because official document access is
 Routes add a module hub, four statically generated training pages and a pre-lab page. The existing safety academy, instrument prerequisite and virtual lab link to them. Understanding state has a separate validated namespace and does not modify existing learning records. The UI retains Korean WhyLab branding and explicitly distinguishes current general explanations from the blocked official-source verification task.
 
 Source limitations: the module links scenario topics to existing knowledge feature IDs. Those IDs are checked against the matching model; an unavailable or unverified fact keeps the evidence warning active. These links do not themselves verify the explanation against a manual. Official manual review and educator review remain necessary before claiming model-specific verified guidance.
+
+
+## Phase 5 model-driven teaching bench
+
+The virtual-instrument model layer contains validated supply channels, a Thevenin source/load model, ideal signal metrics, scope acquisition/display transforms and DMM readout processing. The bench maintains independent channel state while sharing source signals across generator, scope and meter. UI-only changes do not alter physical quantities; physical/probe loading and measurement errors have separate outputs. Combined invalid settings and power-budget errors suppress readbacks rather than displaying stale data.
+
+No verified manufacturer profile is created: `hardwareReadiness` exposes missing registry evidence and keeps authentic emulation unavailable. Arbitrary teaching constraints are documented in docs/VIRTUAL_INSTRUMENTS.md. A future hardware adapter must verify channel-specific and aggregate conditioned limits and extract a complete profile before enabling authentic capabilities; a metadata status alone is insufficient.

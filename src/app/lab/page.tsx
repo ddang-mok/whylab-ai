@@ -11,6 +11,11 @@ export default function Page() {
           실험 전 학습 체크리스트 열기 →
         </Link>
       </p>
+      <p>
+        <Link className="button" href="/lab/instruments">
+          교육용 가상 계측기 4종 열기 →
+        </Link>
+      </p>
       <VirtualLab />
     </>
   );
