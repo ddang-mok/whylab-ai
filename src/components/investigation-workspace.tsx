@@ -464,6 +464,11 @@ export function InvestigationWorkspace({
       {d.step === 5 && (
         <section className="card">
           <h2>6. 증거가 설명을 지지하나요?</h2>
+          <p>
+            <Link className="text-link" href={`/reflection/tutor#${s.id}`}>
+              이 조사로 튜터와 성찰하기 →
+            </Link>
+          </p>
           <div className="notice">
             <strong>처음의 예상과 가설</strong>
             <p>

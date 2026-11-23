@@ -31,23 +31,23 @@ E2E starts the production server itself; build first and keep port 3000 free. Th
 
 ## Optional AI configuration
 
-See `.env.example`. Put local values in ignored `.env.local`; never commit secrets. OPENAI_API_KEY stays server-side. The API is disabled by default and no AI calls are needed for validation. Do not enable ENABLE_AI_REFLECTION for student/public access until authentication, rate limits and safety/privacy checks are complete. Enabling the adapter can incur provider charges. There is no reflection UI yet.
+See `.env.example`. Put local values in ignored `.env.local` or secure server settings; never commit secrets. API credentials stay server-side. `/reflection/tutor` provides offline practice by default. Online use requires provisioned learner accounts, a signing secret, explicit consent and the configured provider key/model. It can incur provider charges. See [tutor deployment and privacy boundaries](docs/SOCRATIC_TUTOR.md); live provider calls are not part of the credential-free test suite.
 
 ## Design and safety
 
-Learning: safety → instruments → virtual experiment → analysis → reflection. The homepage labels future modules honestly. Separate 110 V and 220 V conceptual lessons are planned; categories never replace nameplate ratings. No real hardware connections, SCPI, live mains wiring guidance, or equipment safety certification.
+Learning: safety → instruments → virtual experiment → analysis → reflection. The homepage labels future modules honestly. Separate 110 V and 220 V conceptual lessons are available; categories never replace nameplate ratings. No real hardware connections, SCPI, live mains wiring guidance, or equipment safety certification.
 
 See [architecture and checklist](docs/ARCHITECTURE.md), [source verification ledger](docs/SOURCES.md), [engineering rules](AGENTS.md), and [progress](PROGRESS.md). Scientific models are pure functions; the LLM cannot fabricate measurements. No manufacturer-specific specifications are implemented yet.
 
 
-## Phase 1 routes and local state
+## Main routes and local state
 
 - `/`: interactive sine-wave preview and learning entry
 - `/dashboard`: real local progress and previous self-reflections
 - `/safety`: separate 110 V / 220 V concepts, grounding, protection, pre-lab checks
 - `/instruments` and `/instruments/[id]`: four generic instrument concepts
 - `/lab`: prediction → deterministic ideal DC calculation → experiment record
-- `/reflection`: self-reflection writing/history/deletion; AI discussion explicitly unavailable
+- `/reflection`: self-reflection writing/history/deletion; `/reflection/tutor` provides source-connected Socratic practice and optional online mode
 - `/references`: assumptions, attribution verification status and safety limitations
 
 Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts six successfully checked safety lessons and one explicitly recorded DC experiment; it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.
@@ -112,3 +112,12 @@ See [integrated lab architecture and scientific assumptions](docs/INTEGRATED_LAB
 Students preserve an initial prediction/hypothesis, change one parameter per test, compare physical/readout/display quantities, inspect missing model information and revise their reasoning. Versioned local histories and conclusion revisions survive reload. All values come from deterministic simulation; fixed component deviations change the actual circuit, not an artificial readout offset.
 
 The feedback checks model contrast and selected categories, not free-form prose or actual equipment safety. See [investigation model and limitations](docs/TROUBLESHOOTING.md).
+
+
+## Phase 8 Socratic reflection tutor
+
+`/reflection/tutor` connects actual recorded RC/DC runs and measurement-investigation history to a Korean five-stage dialogue: observation, interpretation, hypothesis, verification and reflection. Sessions, answers, progressive hints and response provenance persist locally. Missing experiments are not fabricated. The existing self-reflection notebook remains available.
+
+Offline practice works without credentials and explicitly says it is not live AI. Online mode requires provisioned server-side learner authentication, consent, signed session/CSRF protection and per-account limits. The server recomputes context values and accepts only structured, grounded selections from a curated Korean question/feedback bank; it never renders generated measurement/specification prose or writes a finished report. Formative feedback is not an academic grade.
+
+Online environment values are described in `.env.example` and [SOCRATIC_TUTOR.md](docs/SOCRATIC_TUTOR.md). Actual OpenAI calls remain unverified here because credentials are absent; tests use mocks. Network access to api.openai.com was added to the environment draft, not applied/published. Never commit keys or account passwords. This is a single-process private learning MVP; shared rate limiting is required before horizontal deployment.

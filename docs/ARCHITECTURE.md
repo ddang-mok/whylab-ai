@@ -96,3 +96,12 @@ Each experiment has a versioned local phase/config/prediction/run/reflection sna
 `src/lib/investigations` defines eight symptom-driven cases, bounded test controls, model adapters and versioned investigation records. `observeCase` calls the shared RC/DC simulators before deriving physical, reading and display summaries. `applyTrial` permits exactly one registered variable change; immutable test history reconstructs every parent/child condition. Fixed actual R/C deviations are solved by the physical model without noise or arbitrary discrepancies.
 
 The six-stage UI delays result/mechanism disclosure, freezes original prediction/hypothesis, supports optional progressive hints and preserves revised reasoning. Evidence checks require model information and an actual observable contrast. Null readings do not count as zero or evidence. This bounded check does not validate student prose. Decode re-evaluates historical conclusion outcomes using the recorded test prefix and inspected state. Namespace isolation preserves earlier modules. Detailed pedagogy/equations boundaries: docs/TROUBLESHOOTING.md.
+
+
+## Phase 8 Socratic tutor
+
+`src/lib/tutor` separates strict request/decision contracts, curated Korean questions/feedback, validated simulation context, Socratic progression, source extraction, persistent local sessions and server-only HTTP authentication/limits. `src/lib/ai/reflection.ts` is the server-only OpenAI Responses adapter with configurable model, strict JSON schema, store:false and bounded timeout/no retries.
+
+The authenticated API accepts source configurations/history rather than client-computed values. It recomputes facts, filters officially verified references and treats student claims as untrusted. Online generation is restricted to bank identifiers and evidence/reference IDs; invalid or unsupported output falls back to explicitly offline practice. Only deterministic facts populate numerical cards. Empty areas cannot receive premature assessment and hints obey the requested sequence.
+
+Signed stateless sessions work across independent route bundles; process-global per-account/address/global quotas are suitable for a single Node process, not distributed deployment. Origin/CSRF checks and explicit consent gate external requests. Local tutor conversations retain per-response provenance and cannot be mistaken for live AI after fallback. Earlier notebook/learning namespaces remain unchanged. See docs/SOCRATIC_TUTOR.md for contracts, privacy, configuration, limits and the unrun actual-provider validation.

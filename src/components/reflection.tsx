@@ -34,8 +34,9 @@ export function Reflection() {
   return (
     <>
       <div className="notice">
-        AI 대화는 준비 중입니다. 인증·사용량 제한·안전 검토 전에는 제공하지
-        않습니다. 아래 질문은 고정된 학습 안내이며 AI 평가가 아닙니다.
+        이 페이지는 자기 성찰 노트입니다. 별도의 튜터 페이지에서 실험 기록에
+        연결된 질문을 연습할 수 있습니다. 아래 질문은 고정된 안내이며 AI 평가가
+        아닙니다.
       </div>
       <div className="grid two">
         <form className="card" onSubmit={submit}>

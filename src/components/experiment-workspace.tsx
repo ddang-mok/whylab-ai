@@ -416,6 +416,11 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
       {s.step === 5 && s.runConfig && (
         <section className="card">
           <h2>6. 나의 설명과 다음 실험</h2>
+          <p>
+            <Link className="text-link" href={`/reflection/tutor#${id}`}>
+              이 실행으로 소크라테스식 튜터 시작하기 →
+            </Link>
+          </p>
           <p>AI 평가 없이 실제 모델 관찰을 근거로 설명을 남깁니다.</p>
           {(
             [

@@ -1266,3 +1266,22 @@ select:focus-visible {
   border-left: 2px solid var(--accent);
   background: var(--bg);
 }
+
+.tutor-student,
+.tutor-question {
+  padding: 16px;
+  border-radius: 8px;
+  margin: 14px 0;
+  overflow-wrap: anywhere;
+}
+.tutor-student {
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+.tutor-question {
+  background: var(--soft);
+  border-left: 3px solid var(--accent);
+}
+.tutor-dialog .actions {
+  gap: 12px;
+}
