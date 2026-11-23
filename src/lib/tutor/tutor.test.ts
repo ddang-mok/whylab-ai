@@ -303,3 +303,61 @@ describe("server security boundaries", () => {
     ).rejects.toThrow();
   });
 });
+
+it("recovers limiter capacity after expiry while retaining active quotas", () => {
+  const now = Date.now() + 120000;
+  for (let i = 0; i < 2000; i++)
+    expect(rateLimit(`capacity-${i}`, 1, now)).toBe(true);
+  expect(rateLimit("capacity-0", 1, now + 1)).toBe(false);
+  expect(rateLimit("capacity-overflow", 1, now + 1)).toBe(false);
+  expect(rateLimit("capacity-new", 1, now + 60001)).toBe(true);
+  expect(rateLimit("capacity-0", 1, now + 60001)).toBe(true);
+  expect(rateLimit("capacity-0", 1, now + 60002)).toBe(false);
+});
+
+it("keeps valid sessions when a neighboring stored record is corrupt", () => {
+  const r = sampleRequest();
+  const saved = {
+    id: "9ff8e6a9-77ea-4abf-8cc3-48cda0a45a4c",
+    createdAt: "2026-11-23T00:00:00.000Z",
+    title: "RC",
+    context: r.context,
+    answers: [],
+    responses: [
+      {
+        mode: "offline",
+        reason: null,
+        decision: offlineDecision(r, buildContext(r.context)),
+        afterAnswers: 0,
+      },
+    ],
+    hintLevel: 0,
+  };
+  expect(
+    decodeTutorSessions(
+      JSON.stringify([null, saved, { ...saved, context: null }]),
+    ),
+  ).toEqual([saved]);
+});
+
+it("distinguishes ideal RC theory, loaded physics and probe-scaled readings", () => {
+  const r = sampleRequest();
+  if (r.context.kind !== "experiment") throw new Error();
+  r.context.config.sourceResistance = 50;
+  r.context.config.scopeLoading = true;
+  r.context.config.scope.actualProbe = 10;
+  r.context.config.scope.configuredProbe = 1;
+  const c = buildContext(r.context);
+  const value = (id: string) =>
+    c.facts.find((f) => f.id === id)!.value as number;
+  expect(value("rc.idealGain")).toBeCloseTo(
+    1 / Math.sqrt(1 + (2 * Math.PI * 100 * 0.001) ** 2),
+    12,
+  );
+  expect(value("rc.idealPhase")).toBeCloseTo(
+    (-Math.atan(2 * Math.PI * 100 * 0.001) * 180) / Math.PI,
+    12,
+  );
+  expect(value("rc.output") * 10).toBeCloseTo(value("rc.physicalOutput"), 12);
+  expect(c.assumptions.join(" ")).toContain("부하 없는 이상 RC");
+});

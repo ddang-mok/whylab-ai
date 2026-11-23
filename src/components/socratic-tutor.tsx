@@ -13,7 +13,7 @@ import {
 import { localTutorSources, type SourceChoice } from "@/lib/tutor/sources";
 import {
   TUTOR_KEY,
-  decodeTutorSessions,
+  decodeTutorArchive,
   type TutorSession,
 } from "@/lib/tutor/sessions";
 import { buildContext } from "@/lib/tutor/context";
@@ -29,6 +29,7 @@ export function SocraticTutor() {
     [selected, setSelected] = useState(""),
     [source, setSource] = useState(""),
     [ready, setReady] = useState(false),
+    [dirty, setDirty] = useState(false),
     [error, setError] = useState(""),
     [answer, setAnswer] = useState(""),
     [busy, setBusy] = useState(false),
@@ -47,7 +48,12 @@ export function SocraticTutor() {
           choices[0]?.id ??
           "",
       );
-      const saved = decodeTutorSessions(localStorage.getItem(TUTOR_KEY));
+      const restored = decodeTutorArchive(localStorage.getItem(TUTOR_KEY));
+      const saved = restored.sessions;
+      if (restored.rejected)
+        setError(
+          "일부 튜터 기록을 복원하지 못했습니다. 정상 기록은 복원했으며 원본 저장값은 아직 변경하지 않았습니다. 기록을 추가·수정·삭제하면 복원된 기록만 저장됩니다.",
+        );
       setSessions(saved);
       setSelected(saved[0]?.id ?? "");
     } catch {
@@ -60,7 +66,7 @@ export function SocraticTutor() {
       .catch(() => setAvailable(false));
   }, []);
   useEffect(() => {
-    if (ready)
+    if (ready && dirty)
       try {
         localStorage.setItem(TUTOR_KEY, JSON.stringify(sessions));
       } catch {
@@ -68,7 +74,7 @@ export function SocraticTutor() {
           "튜터 기록을 로컬에 저장하지 못했습니다. 저장 공간과 권한을 확인하세요.",
         );
       }
-  }, [ready, sessions]);
+  }, [ready, dirty, sessions]);
   const session = sessions.find((s) => s.id === selected);
   const context = session ? buildContext(session.context) : null;
   const last = session?.responses.at(-1);
@@ -100,6 +106,7 @@ export function SocraticTutor() {
       ],
       hintLevel: 0,
     };
+    setDirty(true);
     setSessions((v) => [s, ...v]);
     setSelected(s.id);
     setAnswer("");
@@ -115,6 +122,7 @@ export function SocraticTutor() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username, password, consent }),
+        signal: AbortSignal.timeout(20000),
       });
       if (!r.ok) throw new Error();
       const d = await r.json();
@@ -205,6 +213,7 @@ export function SocraticTutor() {
           v || "온라인 API를 사용할 수 없어 오프라인 연습으로 전환했습니다.",
       );
     }
+    setDirty(true);
     setSessions((v) =>
       v.map((s) =>
         s.id === session.id
@@ -357,6 +366,7 @@ export function SocraticTutor() {
             이전 튜터 세션
             <select
               aria-label="이전 튜터 세션"
+              disabled={busy}
               value={selected}
               onChange={(e) => {
                 setSelected(e.target.value);
@@ -376,6 +386,7 @@ export function SocraticTutor() {
             disabled={busy}
             onClick={() => {
               const next = sessions.filter((s) => s.id !== selected);
+              setDirty(true);
               setSessions(next);
               setSelected(next[0]?.id ?? "");
             }}

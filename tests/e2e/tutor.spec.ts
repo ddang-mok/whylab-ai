@@ -54,7 +54,7 @@ test("offline Socratic dialogue uses a real RC run, detects misconceptions, prog
   await page
     .getByRole("button", { name: "이 기록으로 새 튜터 세션", exact: true })
     .click();
-  await expect(page.getByText("1.693466", { exact: false })).toBeVisible();
+  await expect(page.getByRole("listitem").filter({ hasText: "출력 전압 읽기" })).toContainText("1.693466");
   await expect(page.locator(".tutor-question")).toHaveCount(1);
   await page
     .getByRole("button", { name: "단계별 힌트 요청", exact: true })
@@ -192,4 +192,36 @@ test("tutor responsive layout and original self-reflection notes remain accessib
     path: "/tmp/whylab-tutor-mobile.png",
     fullPage: true,
   });
+});
+
+test("restoring corrupt archives preserves valid sessions and leaves original storage untouched", async ({
+  page,
+}) => {
+  await runRC(page);
+  await page.goto("/reflection/tutor");
+  await page
+    .getByRole("button", { name: "이 기록으로 새 튜터 세션", exact: true })
+    .click();
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () =>
+          JSON.parse(localStorage.getItem("whylab.tutor.v1") || "[]").length,
+      ),
+    )
+    .toBe(1);
+  const raw = await page.evaluate(() => {
+    const sessions = JSON.parse(localStorage.getItem("whylab.tutor.v1")!);
+    const raw = JSON.stringify([null, ...sessions]);
+    localStorage.setItem("whylab.tutor.v1", raw);
+    return raw;
+  });
+  await page.reload();
+  await expect(page.locator(".tutor-question")).toHaveCount(1);
+  await expect(page.getByRole("alert", { name: "튜터 안내" })).toContainText(
+    "정상 기록은 복원",
+  );
+  expect(
+    await page.evaluate(() => localStorage.getItem("whylab.tutor.v1")),
+  ).toBe(raw);
 });

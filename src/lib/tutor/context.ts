@@ -71,6 +71,27 @@ export function buildContext(input: ContextInput): TutorContext {
           basis: "simulation",
         },
         {
+          id: "rc.idealGain",
+          label: "부하 없는 이상 RC 이론 이득",
+          value: r.theory.gain,
+          unit: "V/V",
+          basis: "theory",
+        },
+        {
+          id: "rc.idealPhase",
+          label: "부하 없는 이상 RC 이론 위상차",
+          value: r.theory.phaseDeg,
+          unit: "°",
+          basis: "theory",
+        },
+        {
+          id: "rc.physicalOutput",
+          label: "회로 출력의 물리 전압 모사",
+          value: 2 * r.physical.output.peak,
+          unit: "Vpp",
+          basis: "simulation",
+        },
+        {
           id: "rc.cutoff",
           label: "이상 RC 차단 주파수",
           value: r.theory.cutoff,
@@ -137,7 +158,7 @@ export function buildContext(input: ContextInput): TutorContext {
       label: f.label,
       value: f.value,
       unit: f.unit,
-      basis: "simulation" as const,
+      basis: f.id === "cutoff" ? ("theory" as const) : ("simulation" as const),
     }));
     studentClaims = {
       prediction: input.prediction,
@@ -189,6 +210,14 @@ export function buildContext(input: ContextInput): TutorContext {
     investigations,
     references,
     assumptions: [
+      ...(rc
+        ? [
+            "표시된 RC 전달함수·차단 주파수·시정수는 부하 없는 이상 RC 기준입니다. 관측값은 선택한 소스 저항과 입력·출력 프로브 부하를 반영한 별도 회로 모델로 계산합니다.",
+            "회로의 물리 전압과 프로브 설정을 반영한 읽기값은 구분합니다. 화면 눈금은 물리 전압이나 주파수를 바꾸지 않습니다.",
+          ]
+        : [
+            "표시된 전류 제한 식은 출력 ON 조건입니다. 출력 OFF에서는 출력 전압과 전류를 영으로 모사합니다.",
+          ]),
       "교육용 결정론적 정상상태 모델이며 실제 장비 안전이나 정격을 인증하지 않습니다.",
       "학생 예측과 설명은 검증된 측정값이 아닌 주장입니다.",
       "공식 기술 검증을 통과한 출처만 전달하며 미검증 사양은 제공하지 않습니다.",

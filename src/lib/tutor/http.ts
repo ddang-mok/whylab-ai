@@ -11,7 +11,7 @@ const shared = globalThis as typeof globalThis & {
 };
 const buckets = (shared.__whylabTutorRateBuckets ??= new Map<string, Bucket>());
 export function rateLimit(key: string, limit: number, now = Date.now()) {
-  if (buckets.size > 2000)
+  if (buckets.size >= 2000)
     for (const [key, b] of buckets) if (b.reset <= now) buckets.delete(key);
   let b = buckets.get(key);
   if (!b || b.reset <= now) {
