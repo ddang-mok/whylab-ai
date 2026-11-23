@@ -24,3 +24,17 @@
 5. Expand accessibility and mobile coverage and introduce CI.
 
 See docs/ARCHITECTURE.md for the detailed development checklist. Feature branch: feat/project-foundation.
+
+
+## Phase 1 — application and user interface
+
+Delivered:
+- Shared responsive engineering workspace, working main navigation, light/dark theme with preference persistence, skip link and semantic controls.
+- Korean-first landing with adjustable deterministic sine preview; dashboard uses actual local records only.
+- Safety Academy with separate 110 V and 220 V concepts, L/N/PE and grounding, equipment protection and pre-lab checks. Completion is saved only after a correct concept response and is never a safety certification.
+- Four generic instrument cards and matching detail routes; unsupported hardware controls are explicitly deferred.
+- Virtual DC lab with prediction, SI-unit deterministic calculation, circuit diagram, condition-labelled results, comparison and explicit experiment completion recording.
+- Reflection observations/hypothesis/evidence/final note, local history and deletion. AI discussion remains disabled and clearly marked unavailable; no fabricated assessments or sessions.
+- Reusable domain interfaces, subject-aware module registry, versioned validated local storage with error feedback and recovery tests.
+
+Final validation: `npm test` passed 11 tests across 3 files; `npm run build` and `npm run typecheck` passed; system Chromium Playwright passed all 7 tests. Browser coverage includes all navigation and four instrument destinations, unknown instrument 404, incorrect vs correct safety checks, progress and prediction persistence after reload, deterministic DC comparison, self-reflection save/reload/delete, theme persistence, waveform interaction, and mobile overflow checks across the six main routes. Desktop and mobile screenshots were visually inspected. Initial navigation test exposed the decorative VIRTUAL badge in the accessible link name; marking the badge aria-hidden corrected it and the full suite passed. Remaining: official technical source verification, educator review, actual AI discussion controls and evaluations, richer instrument models and cross-device sync.

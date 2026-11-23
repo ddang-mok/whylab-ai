@@ -1,7 +1,9 @@
-# Establish WhyLab AI project foundation
+# Build WhyLab AI foundation and Phase 1 learning interface
 
-The repository previously contained only a README and ignore rules. This change adds a working Korean-first Next.js foundation with a five-stage learning roadmap, generic instrument names and explicit planned-feature labels. It separates deterministic SI-unit calculations from presentation and server-only AI tutoring; reflection stays disabled by default.
+The repository began with a README and ignore rules. It now provides a Korean-first Next.js application with six connected learning routes, four instrument concept pages, light/dark themes, an interactive mathematical waveform, introductory safety concept checks, a deterministic prediction-based DC lab and self-reflection history.
 
-Includes strict TypeScript, Tailwind, Recharts, Lucide, Vitest/Playwright, source-verification policy, safety rules, architecture and development checklist. No hardware-specific specifications, real device transport, SCPI or full platform are implemented.
+Progress begins empty and persists through a validated version-1 browser storage abstraction. Successful concept checks and explicit experiment records drive the dashboard. Self-reflections are never presented as AI assessments. Generic instrument concepts explicitly defer authentic hardware controls and verified model specifications. AI discussion remains disabled pending authentication, limits, privacy and safety work.
 
-Validation: npm ci, six model unit tests, strict typecheck, production build and two production-server Playwright checks passed. Browser tests used system Chromium because managed downloads were blocked. Live provider calls and verified manufacturer specifications are deferred.
+Reusable domain interfaces and a subject-aware module registry support later STEM modules. Model calculations remain separate from UI and AI. Includes engineering rules, architecture plan, checklist, source-verification ledger and environment configuration template.
+
+Validation: npm ci (foundation), 11 Vitest tests, strict typecheck, production build and 7 Chromium Playwright tests passed. Browser tests cover navigation, instrument routing, local persistence, correct/incorrect safety checks, DC results, reflection history/deletion, theme and mobile layout. Managed browser downloads were blocked; installed system Chromium was used. Real AI calls, manufacturer specification verification, educator review and real device connections are outside this phase.

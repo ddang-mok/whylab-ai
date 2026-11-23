@@ -4,7 +4,7 @@ AI-powered interactive STEM laboratory learning platform
 
 Don't Just Measure. Understand Why.
 
-한국어 중심의 AI 실험 학습 플랫폼입니다. 현재는 **프로젝트 기반과 학습 로드맵**만 구현되어 있습니다. 수업, 가상 계측기, 결과 분석 및 AI 성찰 UI는 다음 단계입니다.
+한국어 중심의 AI 실험 학습 플랫폼입니다. 현재 Phase 1 UI를 제공합니다: 랜딩, 대시보드, 안전 개념 확인, 일반 계측기 소개, 이상적 DC 회로 실험, 자기 성찰 노트. AI 대화와 모델별 실제 장비 조작은 준비 중입니다.
 
 ## Local development
 
@@ -38,3 +38,16 @@ See `.env.example`. Put local values in ignored `.env.local`; never commit secre
 Learning: safety → instruments → virtual experiment → analysis → reflection. The homepage labels future modules honestly. Separate 110 V and 220 V conceptual lessons are planned; categories never replace nameplate ratings. No real hardware connections, SCPI, live mains wiring guidance, or equipment safety certification.
 
 See [architecture and checklist](docs/ARCHITECTURE.md), [source verification ledger](docs/SOURCES.md), [engineering rules](AGENTS.md), and [progress](PROGRESS.md). Scientific models are pure functions; the LLM cannot fabricate measurements. No manufacturer-specific specifications are implemented yet.
+
+
+## Phase 1 routes and local state
+
+- `/`: interactive sine-wave preview and learning entry
+- `/dashboard`: real local progress and previous self-reflections
+- `/safety`: separate 110 V / 220 V concepts, grounding, protection, pre-lab checks
+- `/instruments` and `/instruments/[id]`: four generic instrument concepts
+- `/lab`: prediction → deterministic ideal DC calculation → experiment record
+- `/reflection`: self-reflection writing/history/deletion; AI discussion explicitly unavailable
+- `/references`: assumptions, attribution verification status and safety limitations
+
+Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts five successfully checked safety concepts and one explicitly recorded DC experiment; it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.

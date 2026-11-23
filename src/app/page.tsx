@@ -1,13 +1,121 @@
-import { ArrowDown, ArrowRight, FlaskConical, ShieldCheck, Activity, Zap, Gauge, Waves } from "lucide-react";
+import Link from "next/link";
+import {
+  ArrowRight,
+  ShieldCheck,
+  Activity,
+  Gauge,
+  Waves,
+  Zap,
+} from "lucide-react";
+import { Waveform } from "@/components/waveform";
+import { instruments } from "@/lib/registry";
 import { ko } from "@/lib/i18n/ko";
 const icons = [Zap, Activity, Gauge, Waves];
 export default function Home() {
-  return <main>
-    <header><a className="brand" href="#"><FlaskConical size={26} />{ko.brand}<span className="badge">FOUNDATION</span></a><a className="nav-link" href="#learning">학습 로드맵 <ArrowDown size={16}/></a></header>
-    <section className="hero"><div className="eyebrow"><span className="dot"/> 생각하는 엔지니어를 위한 실험실</div><h1>측정에서 끝나지 않는 실험.<br/><em>‘왜’에서 시작하는 이해.</em></h1><p>{ko.tagline}</p><p className="intro">안전의 이유부터 파형의 의미까지.<br/>예측하고, 관찰하고, 스스로 설명하는 실험을 준비합니다.</p><a className="button" href="#learning">학습 여정 살펴보기 <ArrowRight size={18}/></a><div className="hero-note">전기·전자공학을 위한 첫 번째 학습 여정 · 개발 초기 단계</div></section>
-    <section id="learning" className="learning"><div className="section-top"><div><div className="eyebrow">LEARNING JOURNEY</div><h2>이해가 쌓이는 다섯 단계</h2></div><span className="muted">기능 구현 예정</span></div><ol className="steps">{ko.steps.map((step, i) => <li key={step}><span className="step-number">0{i+1}</span><h3>{step}</h3><p>{["위험을 이해하고 안전 원칙을 익혀요.","측정 원리와 설정의 의미를 배워요.","예측을 세우고 가상으로 관찰해요.","차이를 비교하고 원인을 탐구해요.","근거를 바탕으로 나의 언어로 설명해요."][i]}</p></li>)}</ol></section>
-    <section className="safety"><ShieldCheck size={30}/><div><div className="eyebrow">SAFETY FIRST</div><h2>첫 번째 실험은, 안전을 이해하는 것.</h2><p>110 V와 220 V 개념을 각각 배운 뒤 L·N·PE, 섀시·신호 접지, 입력 정격과 측정 보호를 학습합니다.</p><div className="pills"><span>110 V 개념 · 예정</span><span>220 V 개념 · 예정</span></div><p className="fine">전압 분류는 교육용이며 실제 장비의 명판 정격을 대신하지 않습니다. 실제 장비의 안전을 인증하지 않으며, 활선 전원 배선이나 보호 접지 우회 방법을 제공하지 않습니다.</p></div></section>
-    <section className="instruments"><div className="eyebrow">MEET YOUR INSTRUMENTS</div><h2>버튼보다 먼저, 원리를.</h2><div className="instrument-grid">{ko.instruments.map((name,i)=>{const Icon=icons[i];return <article key={name}><Icon size={28}/><h3>{name}</h3><p>{["전압과 전류 제한의 의미", "시간에 따른 신호의 관찰", "측정 모드와 입력의 이해", "파형과 주파수의 관계"][i]}</p><span className="muted">학습 모듈 예정</span></article>})}</div></section>
-    <footer><span>{ko.brand} · Don't Just Measure. Understand Why.</span><span>교육용 가상 환경 · 실제 계측기 연결 없음</span></footer>
-  </main>;
+  return (
+    <>
+      <div className="page-label">WHYLAB AI / INTERACTIVE LEARNING</div>
+      <section className="hero">
+        <div>
+          <span className="eyebrow">호기심을, 과학적 이해로.</span>
+          <h1>
+            측정을 넘어,
+            <br />
+            <em>‘왜’를 이해하는 실험.</em>
+          </h1>
+          <p className="tagline">Don't Just Measure. Understand Why.</p>
+          <p className="lead">
+            값을 읽는 것과 원리를 아는 것은 다릅니다.
+            <br />
+            예측하고, 관찰하고, 근거로 설명하는
+            <br />
+            나만의 실험 학습을 시작하세요.
+          </p>
+          <div className="actions">
+            <Link className="button" href="/dashboard">
+              학습 시작하기 <ArrowRight size={17} />
+            </Link>
+            <a className="text-link" href="#learning">
+              학습 여정 살펴보기 ↓
+            </a>
+          </div>
+          <p className="caption">전기·전자공학 · 브라우저 기반 개념 실험</p>
+        </div>
+        <Waveform />
+      </section>
+      <section id="learning">
+        <div className="section-head">
+          <div>
+            <span className="eyebrow">THE LEARNING LOOP</span>
+            <h2>결과보다 중요한, 이해의 과정</h2>
+          </div>
+          <span className="muted">다섯 단계로 연결되는 학습</span>
+        </div>
+        <ol className="steps">
+          {ko.steps.map((s, i) => (
+            <li key={s}>
+              <span>0{i + 1}</span>
+              <h3>{s}</h3>
+              <p>
+                {
+                  [
+                    "위험과 보호의 이유를 먼저",
+                    "설정과 측정 원리를 연결",
+                    "가설을 세우고 직접 관찰",
+                    "차이를 비교하고 원인 탐구",
+                    "증거를 나의 언어로 정리",
+                  ][i]
+                }
+              </p>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section className="safety-banner">
+        <ShieldCheck />
+        <div>
+          <span className="eyebrow">SAFETY FIRST</span>
+          <h2>첫 실험은, 안전을 이해하는 것.</h2>
+          <p>
+            110 V와 220 V를 각각 배우고, 접지와 보호의 의미를 생각해 보세요.
+          </p>
+          <p className="caption">
+            교육용 분류는 실제 장비 명판을 대신하지 않습니다. 이 학습은 장비
+            안전을 인증하지 않습니다.
+          </p>
+        </div>
+        <Link className="text-link" href="/safety">
+          안전 학습 열기 →
+        </Link>
+      </section>
+      <section>
+        <div className="section-head">
+          <div>
+            <span className="eyebrow">INSTRUMENT ACADEMY</span>
+            <h2>버튼보다 먼저, 원리를.</h2>
+          </div>
+          <Link className="text-link" href="/instruments">
+            전체 보기 →
+          </Link>
+        </div>
+        <div className="grid four">
+          {instruments.map((x, i) => {
+            const Icon = icons[i];
+            return (
+              <Link
+                className="card instrument-card"
+                key={x.id}
+                href={`/instruments/${x.id}`}
+              >
+                <Icon />
+                <h3>{x.name}</h3>
+                <p>{x.quantity}</p>
+                <span className="text-link">개념 살펴보기 ↗</span>
+              </Link>
+            );
+          })}
+        </div>
+      </section>
+    </>
+  );
 }
