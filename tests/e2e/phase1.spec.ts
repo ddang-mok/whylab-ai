@@ -42,14 +42,15 @@ test("only successful concept checks persist and progress survives reload", asyn
   await expect(page.getByRole("button", { name: /110 V 기초/ })).toContainText(
     "미완료",
   );
+  await page.getByRole("button", { name: "다시 풀기" }).click();
   await page.getByLabel("장비 명판과 공식 입력 정격").check();
   await page.getByRole("button", { name: "개념 확인하기" }).click();
   await expect(page.getByRole("button", { name: /110 V 기초/ })).toContainText(
-    "확인 완료",
+    "학습 완료",
   );
   await page.reload();
   await expect(page.getByRole("button", { name: /110 V 기초/ })).toContainText(
-    "확인 완료",
+    "학습 완료",
   );
   await page.goto("/dashboard");
   await expect(page.locator("progress")).toHaveAttribute("value", "1");

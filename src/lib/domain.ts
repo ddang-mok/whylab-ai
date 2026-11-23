@@ -22,6 +22,9 @@ export interface SafetyLesson {
   options: string[];
   answer: number;
   explanation: string;
+  scenario: string;
+  visual: string;
+  concepts: { label: string; description: string }[];
 }
 export interface ExperimentDefinition {
   id: string;

@@ -46,3 +46,12 @@ No real hardware transport, SCPI, safety certification, or live mains wiring is 
 The shared shell supplies responsive navigation, skip link, active route semantics and persisted theme. Waveform controls are generic mathematical parameters. Instrument detail pages show concepts and an explicit hardware-fidelity limitation. References expose verification status without claiming unverified citations.
 
 Phase 1 implements introductory safety concepts, generic instrument pages, prediction-based ideal DC experiment, local result comparison and self-reflection UI. Educator review, verified instrument specs, model uncertainty, authentic controls, AI discussion, authentication and public deployment hardening remain pending.
+
+
+## Phase 2 safety course
+
+Safety content is isolated in `src/lib/safety.ts` and re-exported through the existing registry. SafetyLesson adds visual summary, scenario and selectable concepts. `gradeSafetyAnswer` accepts only valid integer answer indices; `safetyCompletion` counts only current revision lesson IDs. The version-1 storage envelope remains unchanged, preserving other records and historical IDs without treating old short checks as expanded lesson completion.
+
+`SafetyAcademy` separates current response/feedback from persisted completion. An incorrect answer does not add completion; retry resets response state and leaves existing earned records intact. Previous/next controls follow the six-lesson order without blocking review. `SafetyDiagram` renders conceptual role maps with keyboard-operable selectors; the 110 V lesson also compares normalized AC, RMS and DC representations using deterministic sine samples. These are never practical connection diagrams. `SafetyPrerequisite` appears on the instrument academy and all detail pages, including direct links; it distinguishes the current concept introductions from unimplemented operation training. No actual operation workflow exists to unlock or certify.
+
+Validation covers all six scenarios, individual diagram selections, quiz option bounds, explicit safety warnings, retry, reload persistence, prior-record compatibility and mobile layout. Educator review and model-specific manufacturer verification remain required for later authentic instrument training.

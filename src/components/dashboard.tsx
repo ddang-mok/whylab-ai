@@ -16,17 +16,17 @@ export function Dashboard() {
         <div className="card">
           <span className="eyebrow">학습 진행률</span>
           <strong>
-            {Math.round((count / 6) * 100)}
+            {Math.round((count / (safetyLessons.length + 1)) * 100)}
             <small>%</small>
           </strong>
-          <progress value={count} max={6} />
-          <p>안전 개념 5개 + 가상 실험 1개 기준</p>
+          <progress value={count} max={safetyLessons.length + 1} />
+          <p>안전 수업 {safetyLessons.length}개 + 가상 실험 1개 기준</p>
         </div>
         <div className="card">
           <span className="eyebrow">안전 개념 확인</span>
           <strong>
             {complete}
-            <small> / 5</small>
+            <small> / {safetyLessons.length}</small>
           </strong>
           <p>정답과 해설을 확인한 학습만 기록</p>
         </div>
@@ -51,7 +51,7 @@ export function Dashboard() {
               <h3>{m.title}</h3>
               <p>
                 {m.id === "electrical-safety"
-                  ? `${complete}/5 개념 확인`
+                  ? `${complete}/${safetyLessons.length} 학습 완료`
                   : m.id === "dc-resistor"
                     ? `${experiment}/1 실험 기록`
                     : `${instruments.length}개 계측기 개념`}

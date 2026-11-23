@@ -1,3 +1,4 @@
+import { SafetyPrerequisite } from "@/components/safety-prerequisite";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { instruments } from "@/lib/registry";
@@ -20,6 +21,7 @@ export default async function Page({
       </Link>
       <div className="page-label">INSTRUMENT PRINCIPLES</div>
       <h1>{instrument.name}</h1>
+      <SafetyPrerequisite />
       <div className="grid two">
         <article className="card">
           <span className="eyebrow">WHAT & WHY</span>

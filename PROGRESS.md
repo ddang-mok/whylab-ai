@@ -38,3 +38,21 @@ Delivered:
 - Reusable domain interfaces, subject-aware module registry, versioned validated local storage with error feedback and recovery tests.
 
 Final validation: `npm test` passed 11 tests across 3 files; `npm run build` and `npm run typecheck` passed; system Chromium Playwright passed all 7 tests. Browser coverage includes all navigation and four instrument destinations, unknown instrument 404, incorrect vs correct safety checks, progress and prediction persistence after reload, deterministic DC comparison, self-reflection save/reload/delete, theme persistence, waveform interaction, and mobile overflow checks across the six main routes. Desktop and mobile screenshots were visually inspected. Initial navigation test exposed the decorative VIRTUAL badge in the accessible link name; marking the badge aria-hidden corrected it and the full suite passed. Remaining: official technical source verification, educator review, actual AI discussion controls and evaluations, richer instrument models and cross-device sync.
+
+## Phase 2 — 전기전자 실험실 기초 안전교육
+
+Delivered six Korean lessons in `/safety`, ordered before instrument operation training:
+1. 110 V: AC, RMS, voltage/current, shock hazards, AC mains versus laboratory DC output, no safe-voltage assumption.
+2. 220 V: nominal supply, hazards, compatibility, input ratings versus operating limits.
+3. 110 V versus 220 V: voltage, frequency, manual selection versus auto-ranging, equipment labels; no assumption of universal dual-voltage support.
+4. L/N/PE, neutral limitations, chassis/signal/circuit reference distinctions, varied distribution arrangements.
+5. AC input and I/O ratings, PE integrity, cord/connector condition, warnings, stop-and-ask decisions.
+6. Pre-lab instruments/accessories, reference points, stored energy, instructions, uncertain conditions.
+
+Each lesson has a short visual explanation, selectable SVG concept map, realistic scenario, validated answer index, explanation, retry and persisted 학습 완료 status. The first lesson adds normalized AC/RMS/DC comparison figures; no real measurements or mains procedures are represented. Incorrect responses do not add completion; retry preserves already-earned history. Instrument academy and direct detail pages show the prerequisite and distinguish current concepts from unimplemented operation training.
+
+Expanded lesson IDs use `-r2`: old Phase 1 checks do not automatically complete expanded material. Existing storage schema, historical IDs, experiments and reflections are retained. The dashboard now counts six safety lessons plus one experiment.
+
+Evidence: 20 Vitest tests passed; production build and strict typecheck passed; all 15 Chromium Playwright tests passed. Tests exercise all six scenarios, every concept selector, incorrect/correct feedback and retry, per-lesson reload persistence, all-six completion, safety warnings, prior-record compatibility, instrument prerequisite notice and mobile overflow. Mobile safety screenshot inspected. Existing Phase 1 navigation, lab and reflection tests remain passing. `git diff --check` passed.
+
+Safety limits: concepts only; no live mains probing, outlet rewiring, PE bypass or high-voltage practical procedures. Completion is not actual equipment verification, qualification or experiment permission. Educator review and official model-specific specification verification remain separate future tasks.

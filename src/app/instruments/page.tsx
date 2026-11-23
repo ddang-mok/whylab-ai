@@ -1,3 +1,4 @@
+import { SafetyPrerequisite } from "@/components/safety-prerequisite";
 import Link from "next/link";
 import { instruments } from "@/lib/registry";
 export default function Page() {
@@ -9,6 +10,7 @@ export default function Page() {
         계측기의 역할과 관찰할 물리량을 연결하세요. 현재는 일반 원리 소개이며
         실제 장비 조작 수업은 준비 중입니다.
       </p>
+      <SafetyPrerequisite />
       <div className="grid two">
         {instruments.map((x, i) => (
           <Link

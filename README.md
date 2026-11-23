@@ -50,4 +50,13 @@ See [architecture and checklist](docs/ARCHITECTURE.md), [source verification led
 - `/reflection`: self-reflection writing/history/deletion; AI discussion explicitly unavailable
 - `/references`: assumptions, attribution verification status and safety limitations
 
-Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts five successfully checked safety concepts and one explicitly recorded DC experiment; it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.
+Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts six successfully checked safety lessons and one explicitly recorded DC experiment; it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.
+
+
+## Phase 2 safety fundamentals
+
+`/safety` provides **전기전자 실험실 기초 안전교육**, before instrument operation training. Six lessons cover 110 V AC/RMS and DC distinctions; 220 V input compatibility; voltage/frequency/selection/labels; L/N/PE and reference points; equipment protection; pre-lab uncertainty and stored energy.
+
+Each lesson has a visual summary, selectable conceptual map, a realistic scenario, one comprehension question, answer explanation, retry, and persisted **학습 완료** status. The AC/RMS/DC comparison uses a normalized ideal mathematical waveform, not real mains readings. Diagrams are not wiring instructions. Instrument concept pages link back to this prerequisite; authentic operation training is still unimplemented.
+
+Expanded lessons use revision-specific IDs (`*-r2`). Prior Phase 1 safety records remain stored but do not automatically complete these new lessons. Experiment and reflection data are preserved. The dashboard denominator is six safety lessons plus one DC experiment. Learning completion is never equipment verification, permission to perform an experiment, or safety certification. No live mains probing, outlet rewiring, PE bypass or high-voltage practical procedures are provided.

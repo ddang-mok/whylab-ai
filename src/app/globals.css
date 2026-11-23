@@ -956,3 +956,76 @@ footer {
     transition: none !important;
   }
 }
+
+/* Safety concepts: role maps, never wiring diagrams. */
+.safety-progress {
+  margin-bottom: 26px;
+}
+.safety-progress progress {
+  height: 9px;
+  max-width: 600px;
+  display: block;
+}
+.safety-diagram {
+  margin: 25px 0;
+  background: var(--bg);
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+}
+.concept-svg {
+  width: 100%;
+  height: auto;
+  margin: 12px 0;
+}
+.concept-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.concept-buttons button {
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--ink);
+  border-radius: 5px;
+  padding: 9px 12px;
+  font-size: 12px;
+}
+.concept-buttons button[aria-pressed="true"] {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--soft);
+}
+.concept-explanation {
+  border-left: 3px solid var(--accent);
+  padding: 14px;
+  margin-top: 16px;
+  background: var(--surface);
+}
+.concept-explanation p {
+  margin: 6px 0 0;
+}
+.scenario {
+  background: var(--soft);
+  padding: 20px;
+  border-radius: 8px;
+}
+.lesson-navigation {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+  margin-top: 26px;
+}
+.lesson-content fieldset:disabled {
+  opacity: 0.85;
+}
+@media (max-width: 760px) {
+  .safety-diagram {
+    padding: 12px;
+  }
+  .concept-buttons button {
+    font-size: 11px;
+  }
+}
