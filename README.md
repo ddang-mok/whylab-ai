@@ -121,3 +121,10 @@ The feedback checks model contrast and selected categories, not free-form prose 
 Offline practice works without credentials and explicitly says it is not live AI. Online mode requires provisioned server-side learner authentication, consent, signed session/CSRF protection and per-account limits. The server recomputes context values and accepts only structured, grounded selections from a curated Korean question/feedback bank; it never renders generated measurement/specification prose or writes a finished report. Formative feedback is not an academic grade.
 
 Online environment values are described in `.env.example` and [SOCRATIC_TUTOR.md](docs/SOCRATIC_TUTOR.md). Actual OpenAI calls remain unverified here because credentials are absent; tests use mocks. Network access to api.openai.com was added to the environment draft, not applied/published. Never commit keys or account passwords. This is a single-process private learning MVP; shared rate limiting is required before horizontal deployment.
+
+## Breadboard Tutor and Pre-Lab Preview
+
+- `/lab/breadboard`: photo-inspired dual horizontal breadboard, node highlighting, component/jumper/contact placement, deterministic RC wiring/probe checks, progressive hints and local resume. The 63-column geometry and split-rail continuity are labelled teaching assumptions. LED/SPST placement can be explored; the RC numerical model supports R/C only.
+- `/prelab`: upload a PDF/PNG/JPEG/WebP (up to 2 MiB), compare circuit hypotheses, expected behavior, equipment and virtual measurement points, review uncertainty and safety cautions, then continue to supported virtual experiments. Offline mode uses **student-entered observations**, not automatic extraction. Optional authenticated online AI performs constrained visual inference; actual provider operation remains unverified here.
+
+See [models, upload/privacy boundaries and limitations](docs/BREADBOARD_AND_PRELAB.md). No upload is certified as safe, no hardware measurements are invented, and no private file is committed.

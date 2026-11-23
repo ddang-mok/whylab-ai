@@ -7,3 +7,11 @@ The central reflection tutor connects actual run/history snapshots to a five-sta
 Validation: 103 unit tests; all 51 browser checks passed, with five affected tutor checks rerun after final guards; strict typecheck and production build passed. Tests cover scientific equations, display invariance, instrument configuration, full student journeys, persistence, hallucinated measurements/specifications, provider failures, input/output contracts, authentication, quotas and privacy consent. Real OpenAI calls remain unrun because credentials are absent; provider tests use mocks.
 
 Current scope remains mathematical teaching models and a single-server-process tutor MVP. Official manufacturer sources remain externally blocked, so authentic reference-model profiles and 33 technical facts are pending. Online activation needs secure server settings and the saved api.openai.com network draft applied/published. No real-device/SCPI connections, live mains procedures or equipment-safety certification are included.
+
+## Breadboard and pre-lab learning extension
+
+Adds `/lab/breadboard`: photo-inspired dual horizontal virtual boards, graph-based node/rail continuity, R/C assembly validation, functional jumper/SPST placements, progressive hints, probe-reference checks, local resume and ideal RC calculations only after topology validation and a student explanation. The photographed hardware's actual continuity is not asserted; geometry/rail breaks are labelled teaching assumptions.
+
+Adds `/prelab`: bounded PDF/image upload, optional authenticated server-side constrained visual inference, explicit offline student-observation mode, four circuit hypotheses, uncertainty/follow-up questions, deterministic safety cautions and supported virtual-lab handoff. Unverified uploads never become trusted numerical tutor context. New modules appear in the registry/dashboard/lab navigation. No hardware safety certification or real mains procedures are introduced.
+
+Current validation: strict typecheck and production build passed, 120 unit tests and the complete 58-test Chromium suite passed, browser bundles contain no server credential configuration markers, and `git diff --check` passed. Actual credentialed OpenAI image/PDF calls remain unverified. Details and limitations: `docs/BREADBOARD_AND_PRELAB.md`.

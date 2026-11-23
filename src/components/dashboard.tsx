@@ -54,7 +54,11 @@ export function Dashboard() {
                   ? `${complete}/${safetyLessons.length} 학습 완료`
                   : m.id === "dc-resistor"
                     ? `${experiment}/1 실험 기록`
-                    : `${instruments.length}개 계측기 개념`}
+                    : m.id === "breadboard-tutor"
+                      ? "노드·배선·프로브를 단계별로 탐구"
+                      : m.id === "prelab-preview"
+                        ? "회로 자료의 관찰과 추정을 구분"
+                        : `${instruments.length}개 계측기 개념`}
               </p>
               <span className="text-link">학습 열기 →</span>
             </Link>

@@ -20,6 +20,7 @@ const nav = [
   ["/instruments", "계측기 아카데미", Activity],
   ["/lab", "가상 실험실", Cpu],
   ["/reflection", "AI 성찰", MessageSquare],
+  ["/prelab", "Pre-Lab Preview", FlaskConical],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();

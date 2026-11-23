@@ -22,6 +22,18 @@ export const moduleRegistry: readonly LabModule[] = [
     title: "가상 실험실",
     href: "/lab",
   },
+  {
+    id: "breadboard-tutor",
+    subject: "electrical",
+    title: "Breadboard Tutor",
+    href: "/lab/breadboard",
+  },
+  {
+    id: "prelab-preview",
+    subject: "electrical",
+    title: "Pre-Lab Preview",
+    href: "/prelab",
+  },
 ];
 export const instruments: readonly InstrumentDefinition[] = [
   {

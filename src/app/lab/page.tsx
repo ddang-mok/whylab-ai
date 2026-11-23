@@ -26,6 +26,16 @@ export default function Page() {
           측정 오류 조사 8개 사례 열기 →
         </Link>
       </p>
+      <p>
+        <Link className="button" href="/lab/breadboard">
+          Breadboard Tutor · RC 조립 학습 →
+        </Link>
+      </p>
+      <p>
+        <Link className="text-link" href="/prelab">
+          Pre-Lab Preview · 회로 자료 사전 검토 →
+        </Link>
+      </p>
       <VirtualLab />
     </>
   );
