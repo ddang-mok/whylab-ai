@@ -55,3 +55,12 @@ Safety content is isolated in `src/lib/safety.ts` and re-exported through the ex
 `SafetyAcademy` separates current response/feedback from persisted completion. An incorrect answer does not add completion; retry resets response state and leaves existing earned records intact. Previous/next controls follow the six-lesson order without blocking review. `SafetyDiagram` renders conceptual role maps with keyboard-operable selectors; the 110 V lesson also compares normalized AC, RMS and DC representations using deterministic sine samples. These are never practical connection diagrams. `SafetyPrerequisite` appears on the instrument academy and all detail pages, including direct links; it distinguishes the current concept introductions from unimplemented operation training. No actual operation workflow exists to unlock or certify.
 
 Validation covers all six scenarios, individual diagram selections, quiz option bounds, explicit safety warnings, retry, reload persistence, prior-record compatibility and mobile layout. Educator review and model-specific manufacturer verification remain required for later authentic instrument training.
+
+
+## Phase 3 knowledge boundary
+
+The knowledge subsystem is independent of physical simulations and AI. Reference-model-specific feature unions prevent crossing generator load-reference features into the scope profile. Normalized `SourceRecord` entries connect to technical facts by source ID; each fact has its own page/section locator, conditions and simulation limitations. Unverified facts cannot carry numerical values or verification dates. Verified values support numeric, conditioned range, choice-list and text representations.
+
+`hasVerifiedEvidence` checks metadata completeness, official HTTPS host, model membership, document versus discovery kind, exact fact locator, dates and numerical validity. The DSOX1204G input policy is checked independently. This is a publication guard for manually reviewed source facts, not an automatic document verifier. Synthetic metadata fixtures in tests are not part of the registry or UI.
+
+The current registry has 33 unverified items because official document access is externally blocked. No model-specific ranges are imported into the simulation or exposed as controls. Candidate document metadata remains null. Public source/status cards and Korean glossary explanations are available on references and instrument routes. The next required step is enabling official-document network access and reviewing exact sources before promoting facts or implementing authentic controls.

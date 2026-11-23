@@ -1,3 +1,4 @@
+import { KnowledgeExplorer } from "@/components/knowledge-explorer";
 export default function Page() {
   return (
     <>
@@ -31,6 +32,7 @@ export default function Page() {
           없습니다. AI 대화는 기본 비활성화되어 있습니다.
         </p>
       </article>
+      <KnowledgeExplorer />
     </>
   );
 }

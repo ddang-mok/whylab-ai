@@ -1029,3 +1029,75 @@ footer {
     font-size: 11px;
   }
 }
+
+.knowledge-section {
+  margin-top: 35px;
+}
+.knowledge-fact .section-head {
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.knowledge-fact h3 {
+  margin-top: 0;
+}
+.verification-badge {
+  display: inline-block;
+  font-size: 10px;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+.verification-badge.verified {
+  color: var(--accent);
+  background: var(--soft);
+}
+.knowledge-fact .spec-value {
+  background: var(--soft);
+  padding: 12px;
+  font-size: 12px;
+}
+.knowledge-fact summary {
+  font-size: 12px;
+}
+.evidence-list {
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+.evidence-list dt {
+  font-weight: 700;
+  margin-top: 16px;
+}
+.evidence-list dd {
+  margin: 3px 0;
+  color: var(--muted);
+}
+.evidence-list dd p {
+  font-size: 11px;
+}
+.knowledge-filters {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.knowledge-filters label {
+  flex: 1;
+  min-width: 180px;
+}
+select {
+  display: block;
+  width: 100%;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--ink);
+  padding: 12px;
+  font: inherit;
+  margin-top: 7px;
+}
+select:focus-visible {
+  outline: 3px solid #b37810;
+  outline-offset: 4px;
+}

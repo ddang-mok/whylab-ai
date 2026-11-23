@@ -60,3 +60,12 @@ Theme preference and versioned learning data are stored in the browser. No accou
 Each lesson has a visual summary, selectable conceptual map, a realistic scenario, one comprehension question, answer explanation, retry, and persisted **학습 완료** status. The AC/RMS/DC comparison uses a normalized ideal mathematical waveform, not real mains readings. Diagrams are not wiring instructions. Instrument concept pages link back to this prerequisite; authentic operation training is still unimplemented.
 
 Expanded lessons use revision-specific IDs (`*-r2`). Prior Phase 1 safety records remain stored but do not automatically complete these new lessons. Experiment and reflection data are preserved. The dashboard denominator is six safety lessons plus one DC experiment. Learning completion is never equipment verification, permission to perform an experiment, or safety certification. No live mains probing, outlet rewiring, PE bypass or high-voltage practical procedures are provided.
+
+
+## Phase 3 knowledge system — verification pending
+
+`src/lib/knowledge` contains typed model/feature mappings, 33 pending specification records, normalized source metadata, evidence validation and a 25-term Korean glossary. Instrument pages show matching knowledge cards; `/references` supports category/status filtering, evidence details and glossary search.
+
+Official Keysight document requests are blocked by managed-network CONNECT 403, so **no model-specific operating range is claimed verified**. Source discovery URLs are explicitly unconfirmed candidates, not citations to documents we have read. DSOX1204G's 1 MΩ/no-native-50-Ω policy is tracked separately as a project constraint. Generator load reference and output impedance remain distinct from scope input impedance.
+
+See [source status and verification workflow](docs/SOURCES.md). Required domain additions were saved to the cloud configuration draft; apply the environment settings and publish before resuming official-source review. This phase's infrastructure works, but the verified technical database is not yet populated.

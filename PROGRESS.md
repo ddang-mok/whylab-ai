@@ -56,3 +56,19 @@ Expanded lesson IDs use `-r2`: old Phase 1 checks do not automatically complete 
 Evidence: 20 Vitest tests passed; production build and strict typecheck passed; all 15 Chromium Playwright tests passed. Tests exercise all six scenarios, every concept selector, incorrect/correct feedback and retry, per-lesson reload persistence, all-six completion, safety warnings, prior-record compatibility, instrument prerequisite notice and mobile overflow. Mobile safety screenshot inspected. Existing Phase 1 navigation, lab and reflection tests remain passing. `git diff --check` passed.
 
 Safety limits: concepts only; no live mains probing, outlet rewiring, PE bypass or high-voltage practical procedures. Completion is not actual equipment verification, qualification or experiment permission. Educator review and official model-specific specification verification remain separate future tasks.
+
+## Phase 3 — typed instrument knowledge system; official verification blocked
+
+Implemented the reusable knowledge infrastructure, not a populated verified specification database:
+- Model-specific feature unions and exact public-category mappings for E36312A, DSOX1204G, 34461A and 33512B.
+- 33 pending technical records covering the requested features, with source IDs, per-fact section locators, verification status/date, operating conditions and simulation limitations. Numeric ranges remain null while unverified.
+- Four official product discovery URL candidates; these are explicitly unconfirmed paths, not reviewed document citations. Document title/revision/page and verification dates remain null.
+- Metadata gate for official HTTPS sources, actual document kinds, model identity, locator, dates, valid numerical ranges and the DSOX1204G no-native-50-Ω invariant. Metadata validation does not replace reading the official document.
+- DSOX1204G 1 MΩ is recorded as a project-provided policy, not official-source verification. Generator output load reference and physical output impedance are separate from scope input impedance.
+- 25 Korean educational glossary terms. References page filters category/status and searches glossary; each instrument page shows only matching knowledge facts, evidence and limitations.
+
+Evidence: 29 Vitest tests passed; strict typecheck and production build passed; all 17 production-server Chromium tests passed. Tests cover model/feature mapping, unresolved-source publication blocking, malformed evidence and values, distinct impedance concepts, Korean terminology, reference filtering, source display and mobile instrument layout. Existing safety, lab, reflection and navigation checks remain passing. An exact accessible name was added to the filter selects after the first browser run exposed ambiguous label text. Final browser run passed. `git diff --check` passed.
+
+External blocker: official Keysight requests failed with managed-proxy CONNECT 403 on 2026-11-23. Runtime policy still excludes these destinations. Saved a network configuration draft adding www.keysight.com, keysight.com, helpfiles.keysight.com, docs.keysight.com and literature.cdn.keysight.com while preserving package-manager presets. This save does not apply or publish the settings. User must review/save environment settings and publish as required by the UI, then resume document retrieval and exact model/range verification. No new credentials are needed based on current evidence. No manuals were redistributed.
+
+Remaining required Phase 3 work: resolve candidate URLs to public official guides/datasheets/safety/specification/application documents; actually read them; register title, available revision, exact per-fact page/section and conditions; verify operating ranges and supported functions; update verification dates and promote only supported facts. See docs/SOURCES.md. **Current verified fact count: 0 of 33. Phase 3 official-source verification is not complete.**

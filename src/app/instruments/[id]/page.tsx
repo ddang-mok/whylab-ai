@@ -1,3 +1,4 @@
+import { InstrumentKnowledgePanel } from "@/components/instrument-knowledge";
 import { SafetyPrerequisite } from "@/components/safety-prerequisite";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -54,6 +55,7 @@ export default async function Page({
         파형 미리보기는 독립적인 수학적 시각화이며 특정 장비의 지원 제어를
         뜻하지 않습니다.
       </p>
+      <InstrumentKnowledgePanel instrumentId={id} />
       <Link href="/references" className="text-link">
         모델 범위와 참고 자료 →
       </Link>
