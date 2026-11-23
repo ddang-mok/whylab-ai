@@ -155,3 +155,9 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# WhyLab foundation outputs
+!.env.example
+.next/
+playwright-report/
+test-results/

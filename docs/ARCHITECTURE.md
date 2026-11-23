@@ -1,0 +1,37 @@
+# Architecture and development plan
+
+## Boundaries
+
+- `src/app`: App Router pages and server API routes. The homepage is a roadmap, not a completed course.
+- `src/components`: reusable presentation components as lessons emerge.
+- `src/lib/i18n`: Korean copy catalog, future locale boundary.
+- `src/lib/simulation`: pure, deterministic SI-unit models with explicit assumptions and domain checks. No React or provider dependencies.
+- `src/lib/ai`: server-only tutoring adapter. It consumes observations and asks reflection questions; it never produces instrument measurements.
+- `tests/e2e`: production-server browser and API smoke tests. Vitest tests live beside models.
+- Recharts is available for future visualizations; charts must consume model outputs, never own the physics.
+
+## Current contracts
+
+`idealCurrent(voltageV, resistanceOhm) → currentA`: ideal DC resistor, finite voltage and positive finite resistance, rejects numerical overflow. No noise, thermal effects, uncertainty, instrument limits, or mains model. It is a tested primitive and is not exposed as a completed experiment.
+
+`POST /api/reflection` accepts `{ observation: string }` (1–2000 characters), returns `{ question: string }`. Stable error codes: REFLECTION_DISABLED (503), AI_NOT_CONFIGURED (503), INVALID_JSON / INVALID_OBSERVATION (400), PAYLOAD_TOO_LARGE (413), AI_UNAVAILABLE (502). Default disabled. Provider errors and credentials are not sent to clients. Model selection uses OPENAI_MODEL; measurements must remain outside this API. No persistence. `store: false` requests no response storage; a full privacy and provider retention review is still required before student use. Add bounded streaming body reads / gateway request limits before deployment; the current post-read length check is not a transport memory cap.
+
+## Scientific and source policy
+
+No manufacturer-specific specifications have been implemented or verified in this foundation. Do not infer limits from model names. Before each instrument module, obtain the applicable official user guide/datasheet, record official URL, document title, revision/date, page/section, reviewed date, and the exact supported claim in `docs/SOURCES.md`. Only publish reviewed claims. Do not commit private reference documents. Generic public branding must not imply endorsement.
+
+## Milestones / checklist
+
+- [x] Strict typed application, Korean roadmap, responsive baseline, accessible semantic structure
+- [x] Deterministic model boundary and unit tests
+- [x] Server-only AI adapter with disabled-by-default endpoint
+- [ ] Separate 110 V and 220 V conceptual lessons with educator review
+- [ ] L/N/PE, chassis and signal ground, nameplate and measurement protection lessons
+- [ ] Official instrument reference verification and attribution ledger
+- [ ] Generic instrument learning modules with explicitly supported controls
+- [ ] Virtual low-voltage DC experiment with prediction and deterministic observations
+- [ ] Model-driven Recharts plots, result comparison, assumptions and uncertainty
+- [ ] AI reflection UI, authentication, rate limits, bounded request parsing, safety evaluations, privacy and consent
+- [ ] Keyboard/screen reader audit, responsive browser coverage, CI and localization expansion
+
+No real hardware transport, SCPI, safety certification, or live mains wiring is planned for MVP.
