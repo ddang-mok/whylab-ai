@@ -62,6 +62,11 @@ export function Dashboard() {
         </div>
       </section>
       <section>
+        <p>
+          <Link className="text-link" href="/lab/experiments">
+            통합 RC·DC 실험 이어하기 →
+          </Link>
+        </p>
         <h2>이전 성찰 세션</h2>
         {state.reflections.length ? (
           state.reflections.map((s) => (

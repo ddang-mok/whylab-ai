@@ -82,3 +82,10 @@ Source limitations: the module links scenario topics to existing knowledge featu
 The virtual-instrument model layer contains validated supply channels, a Thevenin source/load model, ideal signal metrics, scope acquisition/display transforms and DMM readout processing. The bench maintains independent channel state while sharing source signals across generator, scope and meter. UI-only changes do not alter physical quantities; physical/probe loading and measurement errors have separate outputs. Combined invalid settings and power-budget errors suppress readbacks rather than displaying stale data.
 
 No verified manufacturer profile is created: `hardwareReadiness` exposes missing registry evidence and keeps authentic emulation unavailable. Arbitrary teaching constraints are documented in docs/VIRTUAL_INSTRUMENTS.md. A future hardware adapter must verify channel-specific and aggregate conditioned limits and extract a complete profile before enabling authentic capabilities; a metadata status alone is insufficient.
+
+
+## Phase 6 integrated journeys
+
+`src/lib/experiments` separates complex circuit physics, source, load, instrument configuration, acquisition and measurement orchestration. RC node values are solved analytically with optional source/probe loading; DC reuses the existing source and DMM models. A common source-only helper now lets the standalone bench and integrated circuit share generator behavior without incorrectly applying a resistive-only load to the RC circuit.
+
+Each experiment has a versioned local phase/config/prediction/run/reflection snapshot. Explicit physical-condition keys gate prediction confirmation; display-only settings do not rewrite physical predictions. Configuration/prediction edits invalidate stale runs. Analysis uses fixed run settings. Saving a real run's reflection integrates with the existing self-reflection store and completion IDs, while preserving old progress denominators and records. Configuration remains reachable for invalid-parameter recovery. Detailed equations, conditions and limitations: docs/INTEGRATED_LAB.md.

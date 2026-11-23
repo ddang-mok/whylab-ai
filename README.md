@@ -91,3 +91,15 @@ Open `/lab/instruments` from the virtual lab or instrument pages. Four functiona
 All readings are simulated. Physical values, measurement processing and viewport settings are separated. Invalid settings, power-budget excess, wrong terminals, overrange and energized resistance scenarios produce explicit blocks or warnings.
 
 **Manufacturer reproduction and verified model-specific limits remain unavailable** because official documentation is still blocked. The page uses explicitly identified arbitrary teaching ranges and channel counts; it never claims these are E36312A/DSOX1204G/34461A/33512B specifications. See [model equations, controls and limitations](docs/VIRTUAL_INSTRUMENTS.md) and [source blocker](docs/SOURCES.md). Bench settings are session-local and do not replace persisted learning records.
+
+
+## Phase 6 integrated experiments
+
+`/lab/experiments` provides two six-step learning journeys:
+
+- RC low-pass filter: complex frequency response, cutoff, gain/phase, time constant, adjustable source/component/scope settings and optional explicit source/probe loading.
+- DC power and Ohm's law: shared supply/load/DMM values, setpoint versus output, CV/CC, measurement modes, terminals and ranges.
+
+Predict before running; re-confirm after changing physical conditions. Configuration edits invalidate old runs. Analyze theory, learner predictions and deterministic observations, then save a self-authored reflection. Independent local versioned snapshots support reload/resume without inventing measurements. No artificial noise or discrepancy is added.
+
+See [integrated lab architecture and scientific assumptions](docs/INTEGRATED_LAB.md). These are mathematical teaching experiments; previously pending authentic hardware specifications remain unverified.

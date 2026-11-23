@@ -97,11 +97,11 @@ export function supplyReadings(
     throw new RangeError("교육용 총 전력 4 W 초과: 출력 계산 차단");
   return readings;
 }
-export function validateGenerator(c: GeneratorChannel) {
+export type SignalSourceConfig = Omit<GeneratorChannel, "loadOhm">;
+export function validateSource(c: SignalSourceConfig) {
   bounds(c.frequency, 10, 1000, "주파수 Hz");
   bounds(c.vpp, 0.1, 10, "Vpp");
   bounds(c.offset, -5, 5, "오프셋 V");
-  bounds(c.loadOhm, 100, 1e6, "부하 Ω");
   if (Math.abs(c.offset) + c.vpp / 2 > 5 + 1e-12)
     throw new RangeError("교육용 기준: |오프셋| + Vpp/2 ≤ 5 V");
   if (
@@ -111,18 +111,26 @@ export function validateGenerator(c: GeneratorChannel) {
     throw new RangeError("지원하지 않는 교육용 파형 또는 부하 기준");
 }
 /** Ideal Thevenin source, fixed 50 Ω teaching assumption; parallel scope resistive loading only. */
-export function generatorSignals(c: GeneratorChannel, actualProbe: 1 | 10) {
-  validateGenerator(c);
-  if (actualProbe !== 1 && actualProbe !== 10)
-    throw new RangeError("프로브 비율");
+export function validateGenerator(c: GeneratorChannel) {
+  validateSource(c);
+  bounds(c.loadOhm, 100, 1e6, "부하 Ω");
+}
+export function generatorSource(c: SignalSourceConfig): Signal {
+  validateSource(c);
   const factor = c.loadReference === "50-ohm" ? 2 : 1;
   const enabled = c.enabled ? 1 : 0;
-  const source: Signal = {
+  return {
     shape: c.shape,
     frequency: c.frequency,
     peak: (c.vpp / 2) * factor * enabled,
     offset: c.offset * factor * enabled,
-  };
+  } satisfies Signal;
+}
+export function generatorSignals(c: GeneratorChannel, actualProbe: 1 | 10) {
+  validateGenerator(c);
+  if (actualProbe !== 1 && actualProbe !== 10)
+    throw new RangeError("프로브 비율");
+  const source = generatorSource(c);
   const effectiveLoad =
     1 / (1 / c.loadOhm + 1 / (teachingProfile.scopeInputOhm * actualProbe));
   const ratio =

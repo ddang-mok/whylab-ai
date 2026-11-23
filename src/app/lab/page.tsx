@@ -16,6 +16,11 @@ export default function Page() {
           교육용 가상 계측기 4종 열기 →
         </Link>
       </p>
+      <p>
+        <Link className="button" href="/lab/experiments">
+          통합 실험 2종 시작하기 →
+        </Link>
+      </p>
       <VirtualLab />
     </>
   );

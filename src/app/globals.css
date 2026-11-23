@@ -1187,3 +1187,73 @@ select:focus-visible {
     font-size: 15px;
   }
 }
+
+.experiment-steps {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+  margin: 25px 0 12px;
+}
+.experiment-steps button {
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--ink);
+  background: var(--surface);
+  padding: 12px 6px;
+  font-size: 12px;
+}
+.experiment-steps button[aria-current="step"] {
+  color: var(--accent);
+  background: var(--soft);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+.equations {
+  font-family: monospace;
+  background: var(--soft);
+  padding: 22px;
+  line-height: 2;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+  border-radius: 8px;
+}
+.experiment-circuit {
+  width: 100%;
+  height: auto;
+  max-height: 260px;
+  background: var(--bg);
+  margin: 20px 0;
+  border-radius: 8px;
+}
+.table-scroll {
+  overflow-x: auto;
+}
+.table-scroll table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+}
+.table-scroll td,
+.table-scroll th {
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  text-align: left;
+}
+.table-scroll th {
+  color: var(--accent);
+  font-weight: 700;
+}
+@media (max-width: 760px) {
+  .experiment-steps {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .equations {
+    font-size: 12px;
+    padding: 14px;
+  }
+  .table-scroll td,
+  .table-scroll th {
+    padding: 9px 7px;
+    font-size: 11px;
+  }
+}
