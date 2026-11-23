@@ -1101,3 +1101,41 @@ select:focus-visible {
   outline: 3px solid #b37810;
   outline-offset: 4px;
 }
+
+.safety-module-grid {
+  margin-top: 28px;
+}
+.safety-path-links {
+  margin-bottom: 25px;
+}
+.scenario-tabs {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+.scenario-tabs button {
+  background: var(--surface);
+  color: var(--ink);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 12px;
+  font-size: 12px;
+}
+.scenario-tabs button[aria-pressed="true"] {
+  background: var(--soft);
+  border-color: var(--accent);
+}
+.prelab-item legend {
+  padding: 0 8px;
+  font-size: 15px;
+}
+.prelab-item p {
+  font-size: 13px;
+  color: var(--muted);
+}
+.option input[type="checkbox"] {
+  accent-color: var(--accent);
+  width: auto;
+}

@@ -72,3 +72,23 @@ Evidence: 29 Vitest tests passed; strict typecheck and production build passed; 
 External blocker: official Keysight requests failed with managed-proxy CONNECT 403 on 2026-11-23. Runtime policy still excludes these destinations. Saved a network configuration draft adding www.keysight.com, keysight.com, helpfiles.keysight.com, docs.keysight.com and literature.cdn.keysight.com while preserving package-manager presets. This save does not apply or publish the settings. User must review/save environment settings and publish as required by the UI, then resume document retrieval and exact model/range verification. No new credentials are needed based on current evidence. No manuals were redistributed.
 
 Remaining required Phase 3 work: resolve candidate URLs to public official guides/datasheets/safety/specification/application documents; actually read them; register title, available revision, exact per-fact page/section and conditions; verify operating ranges and supported functions; update verification dates and promote only supported facts. See docs/SOURCES.md. **Current verified fact count: 0 of 33. Phase 3 official-source verification is not complete.**
+
+## Phase 4 — instrument safety training and pre-lab learning checklist
+
+Implemented four functional concept-training modules, each with two realistic virtual scenarios:
+- DC Power Supply: output/voltage/current limits, ON/OFF, polarity, current limiting, CV/CC, short-circuit and output-reference risks.
+- Oscilloscope: PE/chassis/probe references, input/probe ratings, attenuation/compensation, unintended short circuits and prohibition on PE bypass.
+- Digital Multimeter: voltage/current modes and terminals, current protection/fuses, category ratings, resistance and stored-energy/configuration risks.
+- Function Generator: amplitude plus offset, load reference, output state, connector limits and external voltage at outputs.
+
+Routes: `/safety/instruments`, `/safety/instruments/[id]`, `/safety/prelab`. Entry links are available from foundational safety, instrument detail prerequisites and the virtual lab. WhyLab generic branding is preserved.
+
+Students identify the complete hazard set AND the causal explanation before a scenario is marked 학습 완료. Wrong responses get explanations and retry; correct/incorrect selections, up to 100 latest attempts and earned progress persist independently in `whylab.instrument-safety.v1`. Existing safety, experiment and reflection state is untouched.
+
+The seven-item pre-lab checklist covers input ratings, condition, reference, mode, expected ranges, experiment risks and instructor-review conditions. Students record understanding/uncertainty and local notes; no instructor message is sent and no actual review is claimed.
+
+The deterministic rule engine preserves all matching warnings with instructor review > potential hazard > information required > no modeled warning precedence. Evidence is evaluated from virtual facts separately from learner answers. Empty/unknown conditions and absent verified ratings cannot produce clearance. Completing all seven checklist items still yields additional-information while ratings remain unverified; uncertainty or remaining instructor questions escalates to review. Even no modeled warning explicitly disclaims actual equipment verification or experiment permission.
+
+Validation: 47 Vitest tests, strict typecheck, production build and all 23 Chromium Playwright tests passed. New tests cover exact hazard+reason grading for all eight scenarios, severity precedence, PE/damage/external-voltage/stored-energy rules, retry, persisted progress and notes, checklist non-clearance, all four module mappings, topic-to-knowledge mapping, direct instrument entry, mobile overflow and unknown route 404. Existing Phase 1–3 tests remain passing. `git diff --check` passed.
+
+Outstanding evidence limitation: renewed official Keysight requests still failed with managed CONNECT 403. Explanations are explicitly labelled general principles with model-specific official verification pending; 0/33 Phase 3 technical records remain verified. No equipment-specific numerical rating, fuse type, connector limit, compensation procedure or authentic control is invented. The requested fully official-source-verified explanations remain blocked until the previously saved network domain additions are applied and the manuals are actually reviewed. See docs/SOURCES.md. Educator review remains a separate next step. No real hardware, live mains probing, PE bypass, or high-voltage practical instructions are included.

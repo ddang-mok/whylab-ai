@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { VirtualLab } from "@/components/virtual-lab";
 export default function Page() {
   return (
@@ -5,6 +6,11 @@ export default function Page() {
       <div className="page-label">03 / VIRTUAL LAB</div>
       <h1>가설을 세우고, 차이를 관찰하세요.</h1>
       <p className="lead">직류 저항 회로 · 예측 → 설정 → 관찰 → 기록</p>
+      <p>
+        <Link className="text-link" href="/safety/prelab">
+          실험 전 학습 체크리스트 열기 →
+        </Link>
+      </p>
       <VirtualLab />
     </>
   );

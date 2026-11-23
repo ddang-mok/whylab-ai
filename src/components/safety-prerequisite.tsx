@@ -20,6 +20,15 @@ export function SafetyPrerequisite() {
       <Link className="text-link" href="/safety">
         안전 기초 학습 열기 →
       </Link>
+      <p>
+        <Link className="text-link" href="/safety/instruments">
+          계측기별 안전 시나리오 →
+        </Link>{" "}
+        ·{" "}
+        <Link className="text-link" href="/safety/prelab">
+          실험 전 학습 체크리스트 →
+        </Link>
+      </p>
       <p className="caption">
         현재 계측기 페이지는 일반 원리 소개입니다. 실제 장비 조작 수업은 아직
         제공하지 않습니다.

@@ -69,3 +69,16 @@ Expanded lessons use revision-specific IDs (`*-r2`). Prior Phase 1 safety record
 Official Keysight document requests are blocked by managed-network CONNECT 403, so **no model-specific operating range is claimed verified**. Source discovery URLs are explicitly unconfirmed candidates, not citations to documents we have read. DSOX1204G's 1 MΩ/no-native-50-Ω policy is tracked separately as a project constraint. Generator load reference and output impedance remain distinct from scope input impedance.
 
 See [source status and verification workflow](docs/SOURCES.md). Required domain additions were saved to the cloud configuration draft; apply the environment settings and publish before resuming official-source review. This phase's infrastructure works, but the verified technical database is not yet populated.
+
+
+## Phase 4 instrument safety and pre-lab learning
+
+- `/safety/instruments`: four generic instrument-specific safety modules.
+- `/safety/instruments/[id]`: two realistic scenarios per instrument; identify all hazards and explain the mechanism before recording understanding. Feedback, retry and progressive navigation are available.
+- `/safety/prelab`: seven self-reported understanding items, experiment-risk notes and instructor questions. Notes stay local and are not sent to instructors.
+
+A deterministic rule engine reports modeled warning absence, potential hazard, missing information or instructor review. Instructor-review conditions override hazards, which override missing information. All applicable messages are retained. Actual evidence comes from virtual scenario facts, never from a correct quiz response or checked box. Unknown model ratings continue to require information even if all seven items are marked understood.
+
+State is independently versioned under `whylab.instrument-safety.v1`: completed scenario IDs, the latest 100 attempt records with hazard/reason selections, checklist answers and notes. Existing fundamentals, experiment and reflection storage is unchanged. New modules report their own progress rather than silently changing the original dashboard denominator.
+
+Technical explanations currently distinguish general principles from pending model-specific verification. Official Keysight requests still return managed CONNECT 403; exact equipment ratings and protection behavior remain unverified. No physical wiring instructions, PE bypass, safety certification or device connections are included. See [source status](docs/SOURCES.md).

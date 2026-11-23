@@ -81,7 +81,7 @@ export function InstrumentKnowledgePanel({
   const profile = knowledgeForInstrument(instrumentId);
   if (!profile) return null;
   return (
-    <section className="knowledge-section">
+    <section id="instrument-evidence" className="knowledge-section">
       <div className="section-head">
         <div>
           <span className="eyebrow">KNOWLEDGE & EVIDENCE</span>
