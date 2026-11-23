@@ -21,6 +21,11 @@ export default function Page() {
           통합 실험 2종 시작하기 →
         </Link>
       </p>
+      <p>
+        <Link className="text-link" href="/lab/troubleshooting">
+          측정 오류 조사 8개 사례 열기 →
+        </Link>
+      </p>
       <VirtualLab />
     </>
   );

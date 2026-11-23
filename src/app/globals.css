@@ -1257,3 +1257,12 @@ select:focus-visible {
     font-size: 11px;
   }
 }
+
+.investigation-hints {
+  margin-top: 28px;
+}
+.investigation-hints p {
+  padding: 12px;
+  border-left: 2px solid var(--accent);
+  background: var(--bg);
+}

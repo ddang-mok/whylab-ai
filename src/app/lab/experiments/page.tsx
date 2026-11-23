@@ -9,6 +9,11 @@ export default function Page() {
         배우기 → 예측 → 설정 → 실험 → 분석 → 성찰. 동일한 회로 모델을 신호원과
         계측기가 함께 사용합니다.
       </p>
+      <p>
+        <Link className="text-link" href="/lab/troubleshooting">
+          측정 차이의 원인 조사하기 →
+        </Link>
+      </p>
       <div className="grid two">
         {experiments.map((e) => (
           <Link className="card" href={`/lab/experiments/${e.id}`} key={e.id}>

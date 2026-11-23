@@ -89,3 +89,10 @@ No verified manufacturer profile is created: `hardwareReadiness` exposes missing
 `src/lib/experiments` separates complex circuit physics, source, load, instrument configuration, acquisition and measurement orchestration. RC node values are solved analytically with optional source/probe loading; DC reuses the existing source and DMM models. A common source-only helper now lets the standalone bench and integrated circuit share generator behavior without incorrectly applying a resistive-only load to the RC circuit.
 
 Each experiment has a versioned local phase/config/prediction/run/reflection snapshot. Explicit physical-condition keys gate prediction confirmation; display-only settings do not rewrite physical predictions. Configuration/prediction edits invalidate stale runs. Analysis uses fixed run settings. Saving a real run's reflection integrates with the existing self-reflection store and completion IDs, while preserving old progress denominators and records. Configuration remains reachable for invalid-parameter recovery. Detailed equations, conditions and limitations: docs/INTEGRATED_LAB.md.
+
+
+## Phase 7 investigation system
+
+`src/lib/investigations` defines eight symptom-driven cases, bounded test controls, model adapters and versioned investigation records. `observeCase` calls the shared RC/DC simulators before deriving physical, reading and display summaries. `applyTrial` permits exactly one registered variable change; immutable test history reconstructs every parent/child condition. Fixed actual R/C deviations are solved by the physical model without noise or arbitrary discrepancies.
+
+The six-stage UI delays result/mechanism disclosure, freezes original prediction/hypothesis, supports optional progressive hints and preserves revised reasoning. Evidence checks require model information and an actual observable contrast. Null readings do not count as zero or evidence. This bounded check does not validate student prose. Decode re-evaluates historical conclusion outcomes using the recorded test prefix and inspected state. Namespace isolation preserves earlier modules. Detailed pedagogy/equations boundaries: docs/TROUBLESHOOTING.md.

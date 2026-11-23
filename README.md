@@ -103,3 +103,12 @@ All readings are simulated. Physical values, measurement processing and viewport
 Predict before running; re-confirm after changing physical conditions. Configuration edits invalidate old runs. Analyze theory, learner predictions and deterministic observations, then save a self-authored reflection. Independent local versioned snapshots support reload/resume without inventing measurements. No artificial noise or discrepancy is added.
 
 See [integrated lab architecture and scientific assumptions](docs/INTEGRATED_LAB.md). These are mathematical teaching experiments; previously pending authentic hardware specifications remain unverified.
+
+
+## Phase 7 measurement troubleshooting
+
+`/lab/troubleshooting` provides eight working six-stage investigations: probe compensation, source load reference, V/div, time/div, trigger, current limiting, DMM function and RC component tolerances. Symptom-first titles, optional progressive hints and delayed mechanism review avoid revealing explanations before the learner has attempted an investigation.
+
+Students preserve an initial prediction/hypothesis, change one parameter per test, compare physical/readout/display quantities, inspect missing model information and revise their reasoning. Versioned local histories and conclusion revisions survive reload. All values come from deterministic simulation; fixed component deviations change the actual circuit, not an artificial readout offset.
+
+The feedback checks model contrast and selected categories, not free-form prose or actual equipment safety. See [investigation model and limitations](docs/TROUBLESHOOTING.md).
