@@ -23,6 +23,7 @@ Outside this cloud machine, omit the cache option if preferred. No credentials a
 
 ```sh
 npm run check:i18n
+npm run lint
 npm test
 npm run typecheck
 npm run build
@@ -149,3 +150,17 @@ Translation resources: `src/lib/i18n/messages/ko.json` and `en.json`. `npm run c
 ## UX, localization and accessibility QA (Phase 12)
 
 The bilingual regression suite now checks Korean and English at 390/768/1440 px, with axe-core WCAG A/AA checks, keyboard/focus/reduced-motion tests, four-instrument language invariance and complete bilingual safety-lesson checks. Safety concept cards retain readable text on mobile; breadboards use roving keyboard focus and row-aware arrows/Home/End. Input/output curves use distinct line styles as well as color. Additional heading/mode translations bring the catalogs to 1,617 entries; the bench waits for client readiness before accepting settings. See [review scope, reproduction and remaining limitations](docs/QA_PHASE12.md) and [executed validation](PROGRESS.md). Automated checks are not a full accessibility conformance certification.
+
+
+## Final MVP integration and deployment preparation
+
+`/reports` completes the learning journey. Select an actual saved run, investigation or tutor snapshot; write your own reflection; review safety-learning progress, settings, original predictions, recalculated theory/observations, differences, hypotheses, trial history and recorded formative prompts. Missing content stays explicitly absent. Language switching preserves original writing/data; report JSON downloads retain full numerical precision and source provenance. Reports are local snapshots, not equipment approval, grades or cloud-synced academic transcripts.
+
+- [Report architecture, provenance and privacy](docs/REPORTS.md)
+- [Local setup, Vercel preparation and release smoke checks](docs/DEPLOYMENT.md)
+- [3 minute 50 second truthful demo script](docs/DEMO.md)
+- [Executed validation and limitations](PROGRESS.md)
+
+The default Vercel MVP supports the complete **offline** learning workflow without credentials. `vercel.json` provides Next.js/npm build settings; use Node 24. Online AI/upload analysis fail closed on Vercel because shared distributed quotas are not implemented. Do not describe offline practice as live AI. Actual online provider validation, official manufacturer verification and published deployment remain separate release gates. See `.env.example` and deployment documentation before any explicitly reviewed online use on a single-process host.
+
+GitHub Actions configuration runs install, ESLint, strict typecheck, unit tests, build/translation checks and Chromium journeys. ESLint uses Babel's TypeScript parser for compatibility with the existing TypeScript 7 toolchain, applies JavaScript correctness rules, and leaves TypeScript declaration/name semantics to the strict compiler; it is not a new formatting or type-aware lint policy. A remote CI run is not claimed until observed.

@@ -100,6 +100,15 @@ export const contextSchema = z.discriminatedUnion("kind", [
       workingReason: text,
       history: z.array(trial).min(1).max(20),
       inspected: z.boolean(),
+      studentReflection: z
+        .object({
+          hypothesis: z.string().max(2000),
+          evidence: z.string().max(2000),
+          explanation: z.string().max(2000),
+          nextTest: z.string().max(2000),
+        })
+        .strict()
+        .optional(),
     })
     .strict(),
 ]);

@@ -60,6 +60,7 @@ export function VirtualLab() {
           <label>
             <LocaleText>{canonical("m0902")}</LocaleText>
             <input
+              disabled={!ready}
               type="number"
               value={state.prediction.currentMA}
               onChange={(e) =>
@@ -77,6 +78,7 @@ export function VirtualLab() {
             <LocaleText>{canonical("m0903")}</LocaleText>
             <LocaleAttributes>
               <textarea
+                disabled={!ready}
                 value={state.prediction.reason}
                 onChange={(e) =>
                   update((s) => ({
@@ -104,6 +106,7 @@ export function VirtualLab() {
             </output>
             <LocaleAttributes>
               <input
+                disabled={!ready}
                 aria-label={canonical("m0907")}
                 type="range"
                 min="0"
@@ -121,6 +124,7 @@ export function VirtualLab() {
             </output>
             <LocaleAttributes>
               <input
+                disabled={!ready}
                 aria-label={canonical("m0909")}
                 type="range"
                 min="100"

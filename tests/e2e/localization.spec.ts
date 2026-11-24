@@ -106,6 +106,7 @@ test("all implemented routes provide English content and accessible labels witho
     "/reflection",
     "/reflection/tutor",
     "/references",
+    "/reports",
   ];
   for (const route of routes) {
     const response = await page.goto(route);

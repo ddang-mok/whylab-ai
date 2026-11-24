@@ -19,6 +19,14 @@ export default function Page() {
           <LocaleText>{canonical("m0065")}</LocaleText>
         </Link>
       </p>
+      <p className="actions">
+        <Link className="text-link" href="/reports">
+          <LocaleText>{canonical("r_next")}</LocaleText>
+        </Link>
+        <Link className="text-link" href="/lab/troubleshooting">
+          <LocaleText>{canonical("r_trials")}</LocaleText>
+        </Link>
+      </p>
       <Reflection />
     </>
   );

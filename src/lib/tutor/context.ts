@@ -30,13 +30,13 @@ export interface TutorContext {
   assumptions: string[];
 }
 export function buildContext(input: ContextInput): TutorContext {
-  let facts: TutorContext["facts"] = [],
+  let facts: TutorContext["facts"],
     settings: unknown,
     title: string,
     objectives: string,
     studentClaims: unknown,
     investigations: unknown = null;
-  let rc = true;
+  let rc: boolean;
   if (input.kind === "experiment") {
     const r = runExperiment(input.id, input.config);
     const e = experiments.find((e) => e.id === input.id)!;
@@ -164,6 +164,7 @@ export function buildContext(input: ContextInput): TutorContext {
     studentClaims = {
       prediction: input.prediction,
       predictionReason: input.predictionReason,
+      reflection: input.studentReflection ?? null,
       initialHypothesis: input.initialHypothesis,
       currentHypothesis: hypotheses.find(
         (h) => h.id === input.workingHypothesis,

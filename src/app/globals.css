@@ -2316,3 +2316,48 @@ summary::marker {
   margin: 0;
   min-width: 0;
 }
+
+.report-body {
+  display: grid;
+  gap: 24px;
+  margin-top: 24px;
+}
+.report-create select {
+  width: 100%;
+}
+.report-body pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.student-original {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.report-table {
+  max-width: 100%;
+  overflow-x: auto;
+}
+.report-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.report-table th,
+.report-table td {
+  text-align: left;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--border);
+}
+.report-body dl div {
+  margin-bottom: 12px;
+}
+.report-body dd {
+  margin-left: 0;
+}
+@media (max-width: 760px) {
+  .report-table th,
+  .report-table td {
+    padding: 10px 6px;
+    font-size: 13px;
+  }
+}

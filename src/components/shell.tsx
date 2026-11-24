@@ -13,6 +13,7 @@ import {
   Activity,
   Cpu,
   MessageSquare,
+  FileText,
   Sun,
   Moon,
   ArrowUpRight,
@@ -27,6 +28,7 @@ const nav = [
   ["/instruments", canonical("m0714"), Activity],
   ["/lab", canonical("m0715"), Cpu],
   ["/reflection", canonical("m0716"), MessageSquare],
+  ["/reports", canonical("r_title"), FileText],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -39,7 +41,9 @@ export function Shell({ children }: { children: ReactNode }) {
     try {
       const saved = localStorage.getItem("whylab.theme");
       if (saved) value = saved === "dark";
-    } catch {}
+    } catch {
+      /* Keep the in-memory theme if browser storage is unavailable. */
+    }
     setDark(value);
     document.documentElement.dataset.theme = value ? "dark" : "light";
   }, []);
@@ -49,7 +53,9 @@ export function Shell({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = next ? "dark" : "light";
     try {
       localStorage.setItem("whylab.theme", next ? "dark" : "light");
-    } catch {}
+    } catch {
+      /* Keep the in-memory theme if browser storage is unavailable. */
+    }
   }
   return (
     <LearningProvider>

@@ -59,3 +59,6 @@ Tests cover incorrect reasoning and correct negations, missing contexts, overpos
 
 
 Phase 11 language support: optional validated request `locale` (`ko`/`en`, default `ko`) selects question/hint/feedback language and explanatory provider context. Student answers and previous responses remain unchanged; deterministic measurements, equations and grounded reference IDs are shared. English misconception detection preserves correct negations. See [localization architecture](I18N.md). Live provider tests remain mocked, and online mode still requires explicit configuration and privacy/safety readiness.
+
+
+Final integration: newly captured investigation contexts can include optional student-written hypothesis/evidence/revised explanation alongside the trial snapshot. Older contexts without these fields remain valid; missing old notes are not filled from a newer investigation. Reports preserve the selected tutor context and original student text without auto-linking another run. Vercel (`VERCEL=1`) now forces online configuration unavailable while quotas are process-local, including image/PDF analysis. Offline practice and report export remain available. See DEPLOYMENT.md and REPORTS.md.

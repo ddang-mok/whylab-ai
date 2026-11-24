@@ -114,6 +114,14 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
       <Link href="/lab/experiments" className="text-link">
         <LocaleText>{canonical("m0286")}</LocaleText>
       </Link>
+      <p className="actions">
+        <Link className="text-link" href="/reports">
+          <LocaleText>{canonical("r_next")}</LocaleText>
+        </Link>
+        <Link className="text-link" href="/lab/troubleshooting">
+          <LocaleText>{canonical("r_trials")}</LocaleText>
+        </Link>
+      </p>
       <div className="page-label">
         {" "}
         <LocaleText>{canonical("qa0024")}</LocaleText>{" "}

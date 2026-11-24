@@ -244,6 +244,14 @@ export function SocraticTutor() {
     );
   return (
     <>
+      <p className="actions">
+        <Link className="text-link" href="/reports">
+          <LocaleText>{canonical("r_next")}</LocaleText>
+        </Link>
+        <Link className="text-link" href="/lab/troubleshooting">
+          <LocaleText>{canonical("r_trials")}</LocaleText>
+        </Link>
+      </p>
       <div className="page-label">
         <LocaleText>{canonical("qa0040")}</LocaleText>
       </div>

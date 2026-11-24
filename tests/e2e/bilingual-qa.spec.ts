@@ -20,6 +20,7 @@ const routes = [
   "/reflection",
   "/reflection/tutor",
   "/references",
+  "/reports",
 ];
 async function accessible(page: Page) {
   const result = await new AxeBuilder({ page })
@@ -378,6 +379,7 @@ for (const locale of ["ko", "en"] as const) {
         "/prelab",
         "/reflection",
         "/reflection/tutor",
+        "/reports",
       ]) {
         await page.goto(route);
         await accessible(page);

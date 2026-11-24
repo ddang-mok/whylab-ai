@@ -10,8 +10,9 @@ Mission: Don't Just Measure. Understand Why. Teach prediction, observation, expl
 - Teach 110 V and 220 V concepts separately before L, N, PE, chassis/signal grounds, equipment input ratings, measurement safety, and instrument protection. These labels are educational categories, never replacements for nameplate ratings.
 - Never certify actual equipment as safe, provide live mains wiring instructions, or recommend bypassing PE.
 - MVP has no real instrument connections or SCPI control.
-- Learning sequence: Safety Fundamentals → Instrument Learning → Virtual Experiment → Result Analysis → AI Reflection.
-- Keep provider credentials on the server. Reflection must remain disabled until authentication, per-user limits, privacy review, and safety evaluation exist. Do not enable it as part of routine setup.
+- Learning sequence: Safety Fundamentals → Circuit Understanding → Breadboard Practice → Instrument Configuration → Virtual Experiment → Result Analysis → AI Reflection → Learning Report. Preserve existing completion IDs and honest progress counts.
+- Keep provider credentials on the server. Online tutoring/image analysis must remain disabled until authentication, limits, privacy review and safety evaluation are ready; never enable credentials as part of routine setup. Vercel must fail closed for online mode while quotas are process-local. Offline practice must be explicitly labelled.
 - Each cloud task is isolated; use the existing checkout. Do not create worktrees unless requested.
-- Use npm ci with the lockfile; on this cloud machine use --cache /workspace/.npm-cache. Run npm test, npm run typecheck, npm run build, and npm run test:e2e for relevant changes. Never describe skipped checks as passed.
-- Foundation scope only until further requested: do not silently expand into a complete simulation or claim unimplemented lessons work.
+- Use npm ci with the lockfile; on this cloud machine use --cache /workspace/.npm-cache. Run npm run lint, npm test, npm run typecheck, npm run build, and npm run test:e2e for relevant changes. Never describe skipped checks as passed.
+- Maintain the implemented teaching MVP. Never claim authentic hardware profiles, pending source verification, live provider smoke validation or deployment is complete without evidence. Reports must retain source identity, original student writing and per-response online/offline provenance; never auto-link separate runs or invent missing reflections/feedback.
+- Report modelRevision teaching-v1 identifies current deterministic calculations. Version/migrate deliberately before changing scientific interpretation of archived report configurations; preserve older learning namespaces.

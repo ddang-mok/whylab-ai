@@ -42,6 +42,12 @@ export function localTutorSources(
         workingReason: d.workingReason,
         history: d.history,
         inspected: d.inspected,
+        studentReflection: {
+          hypothesis: d.initialHypothesis.reason,
+          evidence: d.evidence,
+          explanation: d.conclusion,
+          nextTest: "",
+        },
       });
       if (parsed.success)
         choices.push({ id: s.id, title: s.title, context: parsed.data });
