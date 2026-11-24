@@ -12,18 +12,23 @@ import {
   Sun,
   Moon,
   ArrowUpRight,
+  CircuitBoard,
 } from "lucide-react";
 import { LearningProvider } from "./learning-provider";
 const nav = [
   ["/dashboard", "대시보드", LayoutDashboard],
   ["/safety", "안전 아카데미", ShieldCheck],
+  ["/prelab", "Pre-Lab Preview", FlaskConical],
+  ["/lab/breadboard", "브레드보드 연습", CircuitBoard],
   ["/instruments", "계측기 아카데미", Activity],
   ["/lab", "가상 실험실", Cpu],
   ["/reflection", "AI 성찰", MessageSquare],
-  ["/prelab", "Pre-Lab Preview", FlaskConical],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
+  const activeHref = nav
+    .filter(([href]) => path === href || path.startsWith(href + "/"))
+    .sort((a, b) => b[0].length - a[0].length)[0]?.[0];
   const [dark, setDark] = useState(false);
   useEffect(() => {
     let value = matchMedia("(prefers-color-scheme: dark)").matches;
@@ -53,13 +58,13 @@ export function Shell({ children }: { children: ReactNode }) {
             <FlaskConical />
             WhyLab<span>AI</span>
           </Link>
-          <div className="workspace-label">STUDENT WORKSPACE</div>
+          <div className="workspace-label">나의 학습 공간</div>
           <nav aria-label="주요 메뉴">
             {nav.map(([href, name, Icon]) => (
               <Link
                 key={href}
                 href={href}
-                aria-current={path.startsWith(href) ? "page" : undefined}
+                aria-current={href === activeHref ? "page" : undefined}
               >
                 <Icon size={18} />
                 {name}
@@ -71,6 +76,9 @@ export function Shell({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
+          <p className="mobile-nav-hint">
+            메뉴를 좌우로 넘겨 더 볼 수 있어요 →
+          </p>
           <div className="sidebar-note">
             <ShieldCheck size={22} />
             <strong>이해가 먼저, 실험은 그다음.</strong>
@@ -94,11 +102,12 @@ export function Shell({ children }: { children: ReactNode }) {
               전기·전자공학 <span className="crumb">/ 학습 워크스페이스</span>
             </span>
             <span className="status">
-              <i />
-              로컬 학습 모드
+              <i aria-hidden="true" />이 기기에 기록 저장
             </span>
           </header>
-          <main id="main">{children}</main>
+          <main id="main" tabIndex={-1}>
+            {children}
+          </main>
           <footer>
             <span>WhyLab AI · Don't Just Measure. Understand Why.</span>
             <Link href="/references">모델 가정 및 참고 자료 ↗</Link>

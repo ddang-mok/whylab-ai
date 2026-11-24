@@ -114,6 +114,22 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
           </button>
         ))}
       </nav>
+      <div className="workflow-focus" aria-label="이번 학습 안내">
+        <span className="pill">이번 단계</span>
+        <strong>{steps[s.step]}</strong>
+        <p>
+          {
+            [
+              "실험의 목적과 모델 가정을 살펴봐요.",
+              "결과를 보기 전에 나의 예상과 이유를 적어요.",
+              "조건을 바꾸면 예측도 다시 확인해요.",
+              "시뮬레이션을 실행해 관측값을 얻어요.",
+              "예측·이론·관측을 나누어 비교해요.",
+              "근거를 바탕으로 나의 설명을 남겨요.",
+            ][s.step]
+          }
+        </p>
+      </div>
       <p className="caption">
         현재 단계 {s.step + 1} / 6 ·{" "}
         {s.saved ? "이 실험 자기 성찰 기록됨" : "학습 진행 중"}

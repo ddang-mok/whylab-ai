@@ -15,3 +15,9 @@ Adds `/lab/breadboard`: photo-inspired dual horizontal virtual boards, graph-bas
 Adds `/prelab`: bounded PDF/image upload, optional authenticated server-side constrained visual inference, explicit offline student-observation mode, four circuit hypotheses, uncertainty/follow-up questions, deterministic safety cautions and supported virtual-lab handoff. Unverified uploads never become trusted numerical tutor context. New modules appear in the registry/dashboard/lab navigation. No hardware safety certification or real mains procedures are introduced.
 
 Current validation: strict typecheck and production build passed, 120 unit tests and the complete 58-test Chromium suite passed, browser bundles contain no server credential configuration markers, and `git diff --check` passed. Actual credentialed OpenAI image/PDF calls remain unverified. Details and limitations: `docs/BREADBOARD_AND_PRELAB.md`.
+
+## Student UX refinement
+
+The student dashboard now exposes a meaningful next action, experiment/upload shortcuts, seven implemented learning steps and actual saved activity. Its explicitly scoped progress includes the original and integrated experiment completion IDs without changing stored data. Instrument pages add control explanations, current-setting summaries, semantic setting groups and expandable technical details while retaining functioning controls and simulated readings. Navigation, responsive typography, light/dark surfaces, focus/reduced-motion handling, breadboard zoom/spatial keyboard interaction and upload processing feedback are refined.
+
+Validation: 123 unit tests, the complete 63-test Chromium suite, strict typecheck, production build and diff checks passed. Existing science, safety, AI and storage contracts remain unchanged. Core text-token contrast was checked in both themes; a full WCAG/student usability audit remains outside this phase.

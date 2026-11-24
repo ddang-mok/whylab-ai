@@ -1,4 +1,9 @@
 "use client";
+import {
+  InstrumentGuide,
+  EngineeringTerms,
+  controlHelp,
+} from "./instrument-guide";
 import { useState } from "react";
 import Link from "next/link";
 import {
@@ -47,6 +52,9 @@ function Parameter({
     <label>
       {label}
       <output>{value}</output>
+      {controlHelp[label] && (
+        <small className="control-help">{controlHelp[label]}</small>
+      )}
       <input
         aria-label={label}
         type="range"
@@ -253,6 +261,7 @@ export function VirtualInstruments() {
           실험 전 학습 체크리스트 →
         </Link>
       </div>
+      <EngineeringTerms />
       <nav className="scenario-tabs" aria-label="가상 계측기">
         {instruments.map((i) => (
           <button
@@ -267,8 +276,13 @@ export function VirtualInstruments() {
       {tab === "dc-power-supply" && (
         <section aria-label="DC Power Supply 패널">
           <h2>DC Power Supply</h2>
-          <div className="lab-grid">
-            <div className="card">
+          <InstrumentGuide
+            id="dc-power-supply"
+            settings={`CH${supplyChannel + 1} · ${supply.voltage} V · 제한 ${supply.currentLimit} A · ${supply.enabled ? "출력 ON" : "출력 OFF"}`}
+          />
+          <div className="lab-grid instrument-layout">
+            <div className="card instrument-settings">
+              <h3>1. 설정해 보기</h3>
               <label>
                 전원 채널
                 <select
@@ -313,7 +327,8 @@ export function VirtualInstruments() {
                 전원 출력 {supply.enabled ? "ON" : "OFF"}
               </button>
             </div>
-            <div className="card">
+            <div className="card instrument-reading">
+              <h3>2. 시뮬레이션 관찰</h3>
               <Capture compute={() => supplyReadings(supplies)}>
                 {(r) => (
                   <>
@@ -354,12 +369,15 @@ export function VirtualInstruments() {
                   </>
                 )}
               </Capture>
-              <p className="caption">
-                교육용 채널 2개 · 0–12 V · 0–0.5 A · 채널별 3 W / 합계 4 W 초과
-                시 계산 차단. 실제 하드웨어 보호 응답이 아닙니다. 이상적
-                저항·정상상태만 계산하며 출력 기준점·보호·온도·과도 응답은
-                재현하지 않습니다.
-              </p>
+              <details className="model-details">
+                <summary>모델 가정·자세한 설명</summary>
+                <p className="caption">
+                  교육용 채널 2개 · 0–12 V · 0–0.5 A · 채널별 3 W / 합계 4 W
+                  초과 시 계산 차단. 실제 하드웨어 보호 응답이 아닙니다. 이상적
+                  저항·정상상태만 계산하며 출력 기준점·보호·온도·과도 응답은
+                  재현하지 않습니다.
+                </p>
+              </details>
             </div>
           </div>
         </section>
@@ -367,8 +385,13 @@ export function VirtualInstruments() {
       {tab === "function-generator" && (
         <section aria-label="Function Generator 패널">
           <h2>Function Generator</h2>
-          <div className="lab-grid">
-            <div className="card">
+          <InstrumentGuide
+            id="function-generator"
+            settings={`CH${generatorChannel + 1} · ${generator.frequency} Hz · ${generator.vpp} Vpp · ${generator.enabled ? "출력 ON" : "출력 OFF"}`}
+          />
+          <div className="lab-grid instrument-layout">
+            <div className="card instrument-settings">
+              <h3>1. 설정해 보기</h3>
               <label>
                 발생기 채널
                 <select
@@ -382,77 +405,89 @@ export function VirtualInstruments() {
                   <option value="1">가상 CH2</option>
                 </select>
               </label>
-              <label>
-                파형
-                <select
-                  aria-label="파형"
-                  value={generator.shape}
-                  onChange={(e) =>
-                    updateGenerator({
-                      shape: e.target.value as "sine" | "square",
-                    })
+              <fieldset className="settings-group">
+                <legend>파형 만들기</legend>
+                <label>
+                  파형
+                  <select
+                    aria-label="파형"
+                    value={generator.shape}
+                    onChange={(e) =>
+                      updateGenerator({
+                        shape: e.target.value as "sine" | "square",
+                      })
+                    }
+                  >
+                    <option value="sine">Sine</option>
+                    <option value="square">Square · 이상적 50% 듀티</option>
+                  </select>
+                </label>
+                <Parameter
+                  label="발생 주파수 (Hz)"
+                  value={generator.frequency}
+                  min={10}
+                  max={1000}
+                  step={10}
+                  onChange={(v) => updateGenerator({ frequency: v })}
+                />
+                <Parameter
+                  label="설정 Vpp (V)"
+                  value={generator.vpp}
+                  min={0.1}
+                  max={10}
+                  step={0.1}
+                  onChange={(v) => updateGenerator({ vpp: v })}
+                />
+                <Parameter
+                  label="DC 오프셋 (V)"
+                  value={generator.offset}
+                  min={-5}
+                  max={5}
+                  step={0.1}
+                  onChange={(v) => updateGenerator({ offset: v })}
+                />
+              </fieldset>
+              <fieldset className="settings-group">
+                <legend>부하·출력 상태</legend>
+                <label>
+                  출력 부하 기준
+                  <select
+                    aria-label="출력 부하 기준"
+                    value={generator.loadReference}
+                    onChange={(e) =>
+                      updateGenerator({
+                        loadReference: e.target.value as "high-z" | "50-ohm",
+                      })
+                    }
+                  >
+                    <option value="high-z">High-Z 기준</option>
+                    <option value="50-ohm">50 Ω 기준</option>
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["출력 부하 기준"]}
+                  </small>
+                </label>
+                <Parameter
+                  label="발생기 가상 부하 (Ω)"
+                  value={generator.loadOhm}
+                  min={100}
+                  max={1000000}
+                  step={100}
+                  onChange={(v) => updateGenerator({ loadOhm: v })}
+                />
+                <button
+                  className="button"
+                  aria-pressed={generator.enabled}
+                  onClick={() =>
+                    updateGenerator({ enabled: !generator.enabled })
                   }
                 >
-                  <option value="sine">Sine</option>
-                  <option value="square">Square · 이상적 50% 듀티</option>
-                </select>
-              </label>
-              <Parameter
-                label="발생 주파수 (Hz)"
-                value={generator.frequency}
-                min={10}
-                max={1000}
-                step={10}
-                onChange={(v) => updateGenerator({ frequency: v })}
-              />
-              <Parameter
-                label="설정 Vpp (V)"
-                value={generator.vpp}
-                min={0.1}
-                max={10}
-                step={0.1}
-                onChange={(v) => updateGenerator({ vpp: v })}
-              />
-              <Parameter
-                label="DC 오프셋 (V)"
-                value={generator.offset}
-                min={-5}
-                max={5}
-                step={0.1}
-                onChange={(v) => updateGenerator({ offset: v })}
-              />
-              <label>
-                출력 부하 기준
-                <select
-                  aria-label="출력 부하 기준"
-                  value={generator.loadReference}
-                  onChange={(e) =>
-                    updateGenerator({
-                      loadReference: e.target.value as "high-z" | "50-ohm",
-                    })
-                  }
-                >
-                  <option value="high-z">High-Z 기준</option>
-                  <option value="50-ohm">50 Ω 기준</option>
-                </select>
-              </label>
-              <Parameter
-                label="발생기 가상 부하 (Ω)"
-                value={generator.loadOhm}
-                min={100}
-                max={1000000}
-                step={100}
-                onChange={(v) => updateGenerator({ loadOhm: v })}
-              />
-              <button
-                className="button"
-                aria-pressed={generator.enabled}
-                onClick={() => updateGenerator({ enabled: !generator.enabled })}
-              >
-                신호 출력 {generator.enabled ? "ON" : "OFF"}
-              </button>
+                  신호 출력 {generator.enabled ? "ON" : "OFF"}
+                </button>
+              </fieldset>
             </div>
-            <div className="card">
+            <div className="card instrument-reading">
+              <h3>2. 시뮬레이션 관찰</h3>
               <Capture
                 compute={() =>
                   generatorSignals(
@@ -483,18 +518,25 @@ export function VirtualInstruments() {
                   </>
                 )}
               </Capture>
-              <p className="caption">
-                가정: 이상적 소스 저항 50 Ω, 가상 저항 부하와 프로브 입력의 병렬
-                부하. 제조사 출력 임피던스 검증값이 아닙니다. 부하 기준을 바꾸면
-                입력한 Vpp·오프셋을 새 기준의 목표값으로 재해석하며 50 Ω 기준의
-                무부하 값은 두 배입니다. 실제 장비의 설정 유지 방식은 재현하지
-                않습니다. |offset| + Vpp/2 ≤ 5 V인 교육용 제약을 적용합니다.
-              </p>
-              <p className="caption">
-                RMS는 사인파에서 Vpp/(2√2), 이상적 대칭 구형파에서 Vpp/2이며 DC
-                포함 RMS는 √(AC_RMS² + offset²)입니다. 유한
-                상승시간·대역폭·보호·파형별 실제 정격 제외.
-              </p>
+              <details className="model-details">
+                <summary>모델 가정·자세한 설명</summary>
+                <p className="caption">
+                  가정: 이상적 소스 저항 50 Ω, 가상 저항 부하와 프로브 입력의
+                  병렬 부하. 제조사 출력 임피던스 검증값이 아닙니다. 부하 기준을
+                  바꾸면 입력한 Vpp·오프셋을 새 기준의 목표값으로 재해석하며 50
+                  Ω 기준의 무부하 값은 두 배입니다. 실제 장비의 설정 유지 방식은
+                  재현하지 않습니다. |offset| + Vpp/2 ≤ 5 V인 교육용 제약을
+                  적용합니다.
+                </p>
+              </details>
+              <details className="model-details">
+                <summary>모델 가정·자세한 설명</summary>
+                <p className="caption">
+                  RMS는 사인파에서 Vpp/(2√2), 이상적 대칭 구형파에서 Vpp/2이며
+                  DC 포함 RMS는 √(AC_RMS² + offset²)입니다. 유한
+                  상승시간·대역폭·보호·파형별 실제 정격 제외.
+                </p>
+              </details>
             </div>
           </div>
         </section>
@@ -502,8 +544,13 @@ export function VirtualInstruments() {
       {tab === "oscilloscope" && (
         <section aria-label="Oscilloscope 패널">
           <h2>Oscilloscope</h2>
-          <div className="lab-grid">
-            <div className="card">
+          <InstrumentGuide
+            id="oscilloscope"
+            settings={`CH${scopeChannel + 1} · ${scope.voltsDiv} V/div · ${scope.timeDiv * 1000} ms/div · ${scope.coupling}`}
+          />
+          <div className="lab-grid instrument-layout">
+            <div className="card instrument-settings">
+              <h3>1. 설정해 보기</h3>
               <label>
                 관찰 채널
                 <select
@@ -517,141 +564,174 @@ export function VirtualInstruments() {
                   <option value="1">발생기 CH2 관찰</option>
                 </select>
               </label>
-              <label>
-                Volts/div
-                <select
-                  aria-label="Volts/div"
-                  value={scope.voltsDiv}
-                  onChange={(e) =>
-                    updateScope({ voltsDiv: Number(e.target.value) })
-                  }
-                >
-                  {[0.1, 0.2, 0.5, 1, 2, 5].map((v) => (
-                    <option key={v} value={v}>
-                      {v} V/div
-                    </option>
-                  ))}
-                </select>
-              </label>
-              <label>
-                Time/div
-                <select
-                  aria-label="Time/div"
-                  value={scope.timeDiv}
-                  onChange={(e) =>
-                    updateScope({ timeDiv: Number(e.target.value) })
-                  }
-                >
-                  {[0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01].map(
-                    (v) => (
+              <fieldset className="settings-group">
+                <legend>화면 눈금·위치</legend>
+                <label>
+                  Volts/div
+                  <select
+                    aria-label="Volts/div"
+                    value={scope.voltsDiv}
+                    onChange={(e) =>
+                      updateScope({ voltsDiv: Number(e.target.value) })
+                    }
+                  >
+                    {[0.1, 0.2, 0.5, 1, 2, 5].map((v) => (
                       <option key={v} value={v}>
-                        {v * 1000} ms/div
+                        {v} V/div
                       </option>
-                    ),
-                  )}
-                </select>
-              </label>
-              <Parameter
-                label="수직 위치 (div)"
-                value={scope.verticalPosition}
-                min={-4}
-                max={4}
-                step={0.25}
-                onChange={(v) => updateScope({ verticalPosition: v })}
-              />
-              <Parameter
-                label="수평 위치 (ms)"
-                value={scope.horizontalPosition * 1000}
-                min={-10}
-                max={10}
-                step={0.5}
-                onChange={(v) => updateScope({ horizontalPosition: v / 1000 })}
-              />
-              <label>
-                트리거 소스
-                <select
-                  aria-label="트리거 소스"
-                  value={trigger.source}
-                  onChange={(e) =>
-                    setTrigger((s) => ({
-                      ...s,
-                      source: Number(e.target.value) as 0 | 1,
-                    }))
+                    ))}
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["Volts/div"]}
+                  </small>
+                </label>
+                <label>
+                  Time/div
+                  <select
+                    aria-label="Time/div"
+                    value={scope.timeDiv}
+                    onChange={(e) =>
+                      updateScope({ timeDiv: Number(e.target.value) })
+                    }
+                  >
+                    {[0.0001, 0.0002, 0.0005, 0.001, 0.002, 0.005, 0.01].map(
+                      (v) => (
+                        <option key={v} value={v}>
+                          {v * 1000} ms/div
+                        </option>
+                      ),
+                    )}
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["Time/div"]}
+                  </small>
+                </label>
+                <Parameter
+                  label="수직 위치 (div)"
+                  value={scope.verticalPosition}
+                  min={-4}
+                  max={4}
+                  step={0.25}
+                  onChange={(v) => updateScope({ verticalPosition: v })}
+                />
+                <Parameter
+                  label="수평 위치 (ms)"
+                  value={scope.horizontalPosition * 1000}
+                  min={-10}
+                  max={10}
+                  step={0.5}
+                  onChange={(v) =>
+                    updateScope({ horizontalPosition: v / 1000 })
                   }
-                >
-                  <option value="0">CH1</option>
-                  <option value="1">CH2</option>
-                </select>
-              </label>
-              <Parameter
-                label="트리거 레벨 (V)"
-                value={trigger.level}
-                min={-10}
-                max={10}
-                step={0.1}
-                onChange={(v) => setTrigger((s) => ({ ...s, level: v }))}
-              />
-              <label>
-                트리거 기울기
-                <select
-                  aria-label="트리거 기울기"
-                  value={trigger.slope}
-                  onChange={(e) =>
-                    setTrigger((s) => ({
-                      ...s,
-                      slope: e.target.value as "rising" | "falling",
-                    }))
-                  }
-                >
-                  <option value="rising">상승</option>
-                  <option value="falling">하강</option>
-                </select>
-              </label>
-              <label>
-                커플링
-                <select
-                  aria-label="커플링"
-                  value={scope.coupling}
-                  onChange={(e) =>
-                    updateScope({ coupling: e.target.value as "DC" | "AC" })
-                  }
-                >
-                  <option>DC</option>
-                  <option>AC</option>
-                </select>
-              </label>
-              <label>
-                가상 프로브 실제 비율
-                <select
-                  aria-label="가상 프로브 실제 비율"
-                  value={scope.actualProbe}
-                  onChange={(e) =>
-                    updateScope({
-                      actualProbe: Number(e.target.value) as 1 | 10,
-                    })
-                  }
-                >
-                  <option value="1">1:1</option>
-                  <option value="10">10:1</option>
-                </select>
-              </label>
-              <label>
-                프로브 표시 보정
-                <select
-                  aria-label="프로브 표시 보정"
-                  value={scope.configuredProbe}
-                  onChange={(e) =>
-                    updateScope({
-                      configuredProbe: Number(e.target.value) as 1 | 10,
-                    })
-                  }
-                >
-                  <option value="1">1×</option>
-                  <option value="10">10×</option>
-                </select>
-              </label>
+                />
+              </fieldset>
+              <fieldset className="settings-group">
+                <legend>파형 정렬 · 트리거</legend>
+                <label>
+                  트리거 소스
+                  <select
+                    aria-label="트리거 소스"
+                    value={trigger.source}
+                    onChange={(e) =>
+                      setTrigger((s) => ({
+                        ...s,
+                        source: Number(e.target.value) as 0 | 1,
+                      }))
+                    }
+                  >
+                    <option value="0">CH1</option>
+                    <option value="1">CH2</option>
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["트리거 소스"]}
+                  </small>
+                </label>
+                <Parameter
+                  label="트리거 레벨 (V)"
+                  value={trigger.level}
+                  min={-10}
+                  max={10}
+                  step={0.1}
+                  onChange={(v) => setTrigger((s) => ({ ...s, level: v }))}
+                />
+                <label>
+                  트리거 기울기
+                  <select
+                    aria-label="트리거 기울기"
+                    value={trigger.slope}
+                    onChange={(e) =>
+                      setTrigger((s) => ({
+                        ...s,
+                        slope: e.target.value as "rising" | "falling",
+                      }))
+                    }
+                  >
+                    <option value="rising">상승</option>
+                    <option value="falling">하강</option>
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["트리거 기울기"]}
+                  </small>
+                </label>
+              </fieldset>
+              <fieldset className="settings-group">
+                <legend>측정 해석 · 커플링과 프로브</legend>
+                <label>
+                  커플링
+                  <select
+                    aria-label="커플링"
+                    value={scope.coupling}
+                    onChange={(e) =>
+                      updateScope({ coupling: e.target.value as "DC" | "AC" })
+                    }
+                  >
+                    <option>DC</option>
+                    <option>AC</option>
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["커플링"]}
+                  </small>
+                </label>
+                <label>
+                  가상 프로브 실제 비율
+                  <select
+                    aria-label="가상 프로브 실제 비율"
+                    value={scope.actualProbe}
+                    onChange={(e) =>
+                      updateScope({
+                        actualProbe: Number(e.target.value) as 1 | 10,
+                      })
+                    }
+                  >
+                    <option value="1">1:1</option>
+                    <option value="10">10:1</option>
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["가상 프로브 실제 비율"]}
+                  </small>
+                </label>
+                <label>
+                  프로브 표시 보정
+                  <select
+                    aria-label="프로브 표시 보정"
+                    value={scope.configuredProbe}
+                    onChange={(e) =>
+                      updateScope({
+                        configuredProbe: Number(e.target.value) as 1 | 10,
+                      })
+                    }
+                  >
+                    <option value="1">1×</option>
+                    <option value="10">10×</option>
+                  </select>
+                  <small className="control-help">
+                    {controlHelp["프로브 표시 보정"]}
+                  </small>
+                </label>
+              </fieldset>
             </div>
-            <div className="card">
+            <div className="card instrument-reading">
+              <h3>2. 시뮬레이션 관찰</h3>
               <Capture
                 compute={() =>
                   scopeView(generators, scopes, scopeChannel, trigger)
@@ -690,15 +770,18 @@ export function VirtualInstruments() {
                   </>
                 )}
               </Capture>
-              <p className="caption">
-                입력 저항 1 MΩ 고정은 프로젝트 요구 제약이며 공식 검증은
-                대기입니다. 네이티브 50 Ω 입력 선택은 없습니다. 이상적 10:1
-                프로브의 팁 저항은 10 MΩ로 가정하며
-                정전용량·대역폭·보상·하드웨어 취득 오차는 제외합니다. AC
-                커플링은 DC 평균만 제거하는 이상적 연산입니다. 트리거는 선택
-                채널의 첫 이상적 교차점을 기준으로 하며 샘플링·별칭·실제 트리거
-                기능을 재현하지 않습니다.
-              </p>
+              <details className="model-details">
+                <summary>모델 가정·자세한 설명</summary>
+                <p className="caption">
+                  입력 저항 1 MΩ 고정은 프로젝트 요구 제약이며 공식 검증은
+                  대기입니다. 네이티브 50 Ω 입력 선택은 없습니다. 이상적 10:1
+                  프로브의 팁 저항은 10 MΩ로 가정하며
+                  정전용량·대역폭·보상·하드웨어 취득 오차는 제외합니다. AC
+                  커플링은 DC 평균만 제거하는 이상적 연산입니다. 트리거는 선택
+                  채널의 첫 이상적 교차점을 기준으로 하며 샘플링·별칭·실제
+                  트리거 기능을 재현하지 않습니다.
+                </p>
+              </details>
             </div>
           </div>
         </section>
@@ -706,8 +789,13 @@ export function VirtualInstruments() {
       {tab === "digital-multimeter" && (
         <section aria-label="Digital Multimeter 패널">
           <h2>Digital Multimeter</h2>
-          <div className="lab-grid">
-            <div className="card">
+          <InstrumentGuide
+            id="digital-multimeter"
+            settings={`${meter.mode} · 단자 ${meter.terminal} · 범위 ${meter.range}`}
+          />
+          <div className="lab-grid instrument-layout">
+            <div className="card instrument-settings">
+              <h3>1. 설정해 보기</h3>
               <label>
                 측정 대상
                 <select
@@ -749,6 +837,9 @@ export function VirtualInstruments() {
                     </option>
                   ))}
                 </select>
+                <small className="control-help">
+                  {controlHelp["측정 기능"]}
+                </small>
               </label>
               <label>
                 가상 단자
@@ -766,6 +857,9 @@ export function VirtualInstruments() {
                   <option value="A">A</option>
                   <option value="4W">4W 감지 개념</option>
                 </select>
+                <small className="control-help">
+                  {controlHelp["가상 단자"]}
+                </small>
               </label>
               <label>
                 측정 범위
@@ -799,6 +893,9 @@ export function VirtualInstruments() {
                     </option>
                   ))}
                 </select>
+                <small className="control-help">
+                  {controlHelp["측정 범위"]}
+                </small>
               </label>
               {meter.mode === "RES" && (
                 <>
@@ -826,10 +923,13 @@ export function VirtualInstruments() {
                     step={0.1}
                     onChange={(v) => setMeter((s) => ({ ...s, leadOhm: v }))}
                   />
-                  <p className="caption">
-                    왕복 리드 저항: {2 * meter.leadOhm} Ω. 4선 모델은 이 영향을
-                    이상적으로 제거합니다.
-                  </p>
+                  <details className="model-details">
+                    <summary>모델 가정·자세한 설명</summary>
+                    <p className="caption">
+                      왕복 리드 저항: {2 * meter.leadOhm} Ω. 4선 모델은 이
+                      영향을 이상적으로 제거합니다.
+                    </p>
+                  </details>
                   {meterSource === "resistor" && (
                     <Parameter
                       label="수동 저항 (Ω)"
@@ -853,7 +953,8 @@ export function VirtualInstruments() {
                 </>
               )}
             </div>
-            <div className="card">
+            <div className="card instrument-reading">
+              <h3>2. 시뮬레이션 관찰</h3>
               <Capture
                 compute={() => {
                   const s = meterInput();
@@ -888,17 +989,23 @@ export function VirtualInstruments() {
                   </>
                 )}
               </Capture>
-              <p className="caption">
-                DC는 평균, AC는 DC를 제거한 true RMS로 단순화합니다. 전류는 선택
-                저항 가지의 I = V/R이며 DMM 부담 전압과 추가 입력 부하는
-                제외합니다. 2선은 R + 2Rlead, 이상적 4선은 R. 선택 전원이
-                ON이거나 저장 에너지 가능성을 선택하면 저항 측정을 차단합니다.
-              </p>
-              <p className="caption">
-                교육용 10,000 카운트 양자화이며 실제 34461A 분해능·적분
-                시간·정확도·대역폭·퓨즈·측정 범주를 재현하지 않습니다. 가상 단자
-                선택은 실제 배선 지침이 아닙니다.
-              </p>
+              <details className="model-details">
+                <summary>모델 가정·자세한 설명</summary>
+                <p className="caption">
+                  DC는 평균, AC는 DC를 제거한 true RMS로 단순화합니다. 전류는
+                  선택 저항 가지의 I = V/R이며 DMM 부담 전압과 추가 입력 부하는
+                  제외합니다. 2선은 R + 2Rlead, 이상적 4선은 R. 선택 전원이
+                  ON이거나 저장 에너지 가능성을 선택하면 저항 측정을 차단합니다.
+                </p>
+              </details>
+              <details className="model-details">
+                <summary>모델 가정·자세한 설명</summary>
+                <p className="caption">
+                  교육용 10,000 카운트 양자화이며 실제 34461A 분해능·적분
+                  시간·정확도·대역폭·퓨즈·측정 범주를 재현하지 않습니다. 가상
+                  단자 선택은 실제 배선 지침이 아닙니다.
+                </p>
+              </details>
             </div>
           </div>
         </section>

@@ -43,6 +43,7 @@ export function BreadboardTutor() {
   const [state, setState] = useState<BoardState>(emptyBoard),
     [ready, setReady] = useState(false),
     [dirty, setDirty] = useState(false);
+  const [zoom, setZoom] = useState(1);
   const [tool, setTool] = useState<string>("highlight"),
     [first, setFirst] = useState<string | null>(null),
     [selected, setSelected] = useState<string | null>(null);
@@ -287,13 +288,44 @@ export function BreadboardTutor() {
             레일 단절은 교육 가정이며 사진 속 실제 내부 배선을 확인한 결과가
             아닙니다. 좌우로 스크롤해 전체 보드를 탐색하세요.
           </p>
-          <div className="bb-scroll">
+          <div className="board-toolbar">
+            <label>
+              보드 확대
+              <select
+                aria-label="보드 확대"
+                value={zoom}
+                onChange={(e) => setZoom(Number(e.target.value))}
+              >
+                <option value="1">100% · 기본</option>
+                <option value="1.25">125%</option>
+                <option value="1.5">150% · 큰 구멍</option>
+              </select>
+            </label>
+            <p className="caption">
+              방향키로 이웃 구멍 이동 · Enter 또는 Space로 선택. 확대해도 연결과
+              계산은 같아요.
+            </p>
+          </div>
+          <div
+            className="bb-scroll"
+            role="region"
+            aria-label="브레드보드 좌우 탐색"
+            tabIndex={0}
+          >
             {boards.map((board) => (
               <div key={board}>
                 <strong>
                   BOARD {board} · +/− 레일 / a–e / 중앙 홈 / f–j / +/− 레일
                 </strong>
-                <div className="bb-board">
+                <div
+                  className="bb-board"
+                  style={{
+                    width: 1764 * zoom,
+                    gridTemplateColumns: `repeat(63, ${28 * zoom}px)`,
+                    gridTemplateRows: `repeat(14, ${30 * zoom}px)`,
+                    fontSize: `${10 * zoom}px`,
+                  }}
+                >
                   <svg
                     className="bb-connections"
                     viewBox={`0 0 ${rows * 28} 420`}
@@ -350,6 +382,27 @@ export function BreadboardTutor() {
                     .map((h) => (
                       <button
                         key={h}
+                        id={`bb-hole-${h}`}
+                        onKeyDown={(e) => {
+                          const directions: Record<string, number> = {
+                            ArrowRight: 1,
+                            ArrowLeft: -1,
+                            ArrowDown: 63,
+                            ArrowUp: -63,
+                          };
+                          if (e.key in directions) {
+                            e.preventDefault();
+                            const index = holes.indexOf(h);
+                            const next = holes[index + directions[e.key]];
+                            if (
+                              next &&
+                              holeInfo(next).board === holeInfo(h).board
+                            )
+                              document
+                                .getElementById(`bb-hole-${next}`)
+                                ?.focus();
+                          }
+                        }}
                         className={`bb-hole ${holeInfo(h).track.endsWith("P") ? "bb-positive" : holeInfo(h).track.endsWith("N") ? "bb-negative" : ""} ${selected && net(h) === net(selected) ? "bb-highlight" : ""} ${first === h ? "bb-first" : ""}`}
                         aria-label={`구멍 ${h}`}
                         aria-pressed={!!selected && net(h) === net(selected)}

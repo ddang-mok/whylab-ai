@@ -50,7 +50,7 @@ See [architecture and checklist](docs/ARCHITECTURE.md), [source verification led
 - `/reflection`: self-reflection writing/history/deletion; `/reflection/tutor` provides source-connected Socratic practice and optional online mode
 - `/references`: assumptions, attribution verification status and safety limitations
 
-Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts six successfully checked safety lessons and one explicitly recorded DC experiment; it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.
+Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts six successfully checked safety lessons and three explicitly recorded experiment completions (the original DC activity plus integrated RC/DC); it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.
 
 
 ## Phase 2 safety fundamentals
@@ -59,7 +59,7 @@ Theme preference and versioned learning data are stored in the browser. No accou
 
 Each lesson has a visual summary, selectable conceptual map, a realistic scenario, one comprehension question, answer explanation, retry, and persisted **학습 완료** status. The AC/RMS/DC comparison uses a normalized ideal mathematical waveform, not real mains readings. Diagrams are not wiring instructions. Instrument concept pages link back to this prerequisite; authentic operation training is still unimplemented.
 
-Expanded lessons use revision-specific IDs (`*-r2`). Prior Phase 1 safety records remain stored but do not automatically complete these new lessons. Experiment and reflection data are preserved. The dashboard denominator is six safety lessons plus one DC experiment. Learning completion is never equipment verification, permission to perform an experiment, or safety certification. No live mains probing, outlet rewiring, PE bypass or high-voltage practical procedures are provided.
+Expanded lessons use revision-specific IDs (`*-r2`). Prior Phase 1 safety records remain stored but do not automatically complete these new lessons. Experiment and reflection data are preserved. The dashboard denominator is six safety lessons plus three experiment completions, as made explicit in the Phase 10 interface. Learning completion is never equipment verification, permission to perform an experiment, or safety certification. No live mains probing, outlet rewiring, PE bypass or high-voltage practical procedures are provided.
 
 
 ## Phase 3 knowledge system — verification pending
@@ -79,7 +79,7 @@ See [source status and verification workflow](docs/SOURCES.md). Required domain 
 
 A deterministic rule engine reports modeled warning absence, potential hazard, missing information or instructor review. Instructor-review conditions override hazards, which override missing information. All applicable messages are retained. Actual evidence comes from virtual scenario facts, never from a correct quiz response or checked box. Unknown model ratings continue to require information even if all seven items are marked understood.
 
-State is independently versioned under `whylab.instrument-safety.v1`: completed scenario IDs, the latest 100 attempt records with hazard/reason selections, checklist answers and notes. Existing fundamentals, experiment and reflection storage is unchanged. New modules report their own progress rather than silently changing the original dashboard denominator.
+State is independently versioned under `whylab.instrument-safety.v1`: completed scenario IDs, the latest 100 attempt records with hazard/reason selections, checklist answers and notes. Existing fundamentals, experiment and reflection storage is unchanged. Instrument-safety modules report their own progress. The dashboard explicitly labels its separate six-lesson/three-experiment completion scope.
 
 Technical explanations currently distinguish general principles from pending model-specific verification. Official Keysight requests still return managed CONNECT 403; exact equipment ratings and protection behavior remain unverified. No physical wiring instructions, PE bypass, safety certification or device connections are included. See [source status](docs/SOURCES.md).
 
@@ -128,3 +128,7 @@ Online environment values are described in `.env.example` and [SOCRATIC_TUTOR.md
 - `/prelab`: upload a PDF/PNG/JPEG/WebP (up to 2 MiB), compare circuit hypotheses, expected behavior, equipment and virtual measurement points, review uncertainty and safety cautions, then continue to supported virtual experiments. Offline mode uses **student-entered observations**, not automatic extraction. Optional authenticated online AI performs constrained visual inference; actual provider operation remains unverified here.
 
 See [models, upload/privacy boundaries and limitations](docs/BREADBOARD_AND_PRELAB.md). No upload is certified as safe, no hardware measurements are invented, and no private file is committed.
+
+## Student-friendly interface
+
+The dashboard now offers a clear next learning action, direct experiment/upload entry, a seven-step learning path and progress derived from existing records. Instruments separate settings from simulated observations, explain key controls and reveal detailed assumptions on request. Breadboard practice supports zoom and spatial keyboard navigation; uploads retain honest uncertainty and request-status feedback. Light/dark, mobile and reduced-motion behavior are documented in [the student UX guide](docs/STUDENT_UX.md). Storage formats and scientific/tutor behavior are preserved.

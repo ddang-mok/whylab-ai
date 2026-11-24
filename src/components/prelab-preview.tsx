@@ -142,6 +142,17 @@ export function PrelabPreview() {
         PDF·회로도·브레드보드 사진에서 보이는 정보와 추정을 나누고, 실험 전
         질문을 준비합니다.
       </p>
+      <ol className="upload-steps" aria-label="자료 검토 순서">
+        <li aria-current={!file ? "step" : undefined}>
+          <span>1</span>자료 선택
+        </li>
+        <li aria-current={file && !analysis ? "step" : undefined}>
+          <span>2</span>관찰·추정 비교
+        </li>
+        <li aria-current={analysis ? "step" : undefined}>
+          <span>3</span>질문 확인 후 가상 학습
+        </li>
+      </ol>
       <div className="notice">
         <strong>교육용 사전 검토 · 안전 검사나 실험 허가가 아닙니다</strong>
         <p>
@@ -158,7 +169,9 @@ export function PrelabPreview() {
       <div className="grid two">
         <section className="card">
           <h2>1. 자료 올리기</h2>
-          <label>
+          <label className="upload-zone">
+            <strong>회로 자료를 선택하세요</strong>
+            <span>PDF · 회로도 이미지 · 브레드보드 사진</span>
             회로 PDF 또는 이미지
             <input
               aria-label="회로 파일"
@@ -329,7 +342,15 @@ export function PrelabPreview() {
             직접 관찰 모드의 회로 유형은 학생 입력입니다. 자동 인식·검증 결과로
             표시하지 않습니다.
           </p>
-          {busy && <p role="status">자료와 요청을 처리하고 있습니다…</p>}
+          {busy && (
+            <div className="upload-processing" role="status">
+              <progress aria-label="인증 또는 분석 요청 처리 중" />
+              <p>
+                자료와 요청을 처리하고 있습니다… 예상 진행률은 표시하지
+                않습니다.
+              </p>
+            </div>
+          )}
         </section>
       </div>
       {analysis && (

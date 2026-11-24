@@ -98,7 +98,7 @@ test("all six completions persist, prerequisite notice and old records remain di
   await expect(page.locator("#safety-progress")).toHaveAttribute("value", "6");
   await page.goto("/dashboard");
   await expect(page.locator("progress")).toHaveAttribute("value", "7");
-  await expect(page.locator("progress")).toHaveAttribute("max", "7");
+  await expect(page.locator("progress")).toHaveAttribute("max", "9");
   await page.goto("/instruments/oscilloscope");
   await expect(
     page.getByText("조작 학습 전 필수: 전기전자 실험실 기초 안전교육"),
