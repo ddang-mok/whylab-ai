@@ -4,7 +4,9 @@ AI-powered interactive STEM laboratory learning platform
 
 Don't Just Measure. Understand Why.
 
-한국어 중심의 AI 실험 학습 플랫폼입니다. 현재 Phase 1 UI를 제공합니다: 랜딩, 대시보드, 안전 개념 확인, 일반 계측기 소개, 이상적 DC 회로 실험, 자기 성찰 노트. AI 대화와 모델별 실제 장비 조작은 준비 중입니다.
+한국어·영어로 사용할 수 있는 실험 학습 플랫폼입니다. 안전교육, 가상 계측기, RC/DC 실험, 측정 오류 탐구, 브레드보드 연습, Pre-Lab Preview와 근거 기반 성찰 튜터를 제공합니다. 모든 측정은 시뮬레이션입니다. 온라인 AI는 별도의 서버 설정·인증·동의가 필요하며 기본 모드는 오프라인 연습입니다.
+
+A bilingual Korean/English laboratory learning platform with safety lessons, virtual instruments, RC/DC experiments, troubleshooting, breadboard practice, Pre-Lab Preview and grounded Socratic reflection. Measurements are simulated. Live AI requires separate server configuration, authentication and consent; offline practice is the default.
 
 ## Local development
 
@@ -20,6 +22,7 @@ Outside this cloud machine, omit the cache option if preferred. No credentials a
 ## Validation
 
 ```sh
+npm run check:i18n
 npm test
 npm run typecheck
 npm run build
@@ -132,3 +135,12 @@ See [models, upload/privacy boundaries and limitations](docs/BREADBOARD_AND_PREL
 ## Student-friendly interface
 
 The dashboard now offers a clear next learning action, direct experiment/upload entry, a seven-step learning path and progress derived from existing records. Instruments separate settings from simulated observations, explain key controls and reveal detailed assumptions on request. Breadboard practice supports zoom and spatial keyboard navigation; uploads retain honest uncertainty and request-status feedback. Light/dark, mobile and reduced-motion behavior are documented in [the student UX guide](docs/STUDENT_UX.md). Storage formats and scientific/tutor behavior are preserved.
+
+
+## Korean and English localization (Phase 11)
+
+Use **한국어 | English** in the global header on desktop or mobile. Switching preserves the current page, instrument settings, drafts and existing learning progress. The selection is saved in a cookie and a separate versioned local-storage preference. A first visit follows the browser's supported language preference; unsupported languages fall back to Korean. Server rendering uses the selected locale, including document language and metadata. All existing route URLs remain unchanged.
+
+Safety lessons, quizzes, instrument controls, explanations, breadboard/upload guidance, warnings, offline tutor questions and formative feedback are available in both languages. Optional online tutoring selects from the same localized, validated question/feedback banks. Student writing is intentionally displayed in its original language. Equations, units, identifiers and scientific values do not change with language. No learning data migration or reset is required.
+
+Translation resources: `src/lib/i18n/messages/ko.json` and `en.json`. `npm run check:i18n` checks key/placeholder parity, missing IDs and uncatalogued Korean copy; it also runs before every production build. See [localization architecture and maintenance](docs/I18N.md). Browser tests cover English routes, accessibility labels, progress/draft preservation, source-connected offline tutoring, tooltips and mobile layouts alongside the Korean regression suite. Live OpenAI operation and independent bilingual educational review are not claimed by automated tests.

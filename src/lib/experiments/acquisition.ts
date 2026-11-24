@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/i18n/canonical";
 import {
   measuredSignal,
   signalAt,
@@ -21,9 +22,9 @@ export function acquire(
   if (
     [input, output].some((s) => !Number.isFinite(s.phase) || s.frequency <= 0)
   )
-    throw new RangeError("위상과 주파수");
+    throw new RangeError(canonical("m0968"));
   if (trigger.source !== 0 && trigger.source !== 1)
-    throw new RangeError("트리거 소스");
+    throw new RangeError(canonical("m0856"));
   const acquired = [input, output].map((s) => ({
     ...measuredSignal(s, scope),
     phase: s.phase,
@@ -39,15 +40,20 @@ export function acquire(
         period;
   const at = (s: PhasedSignal, t: number) =>
     signalAt(s, t + s.phase / (2 * Math.PI * s.frequency));
-  const points = Array.from({ length: 801 }, (_, i) => {
-    const div = i / 80 - 5;
-    const time = start + scope.horizontalPosition + div * scope.timeDiv;
-    return {
-      timeMs: div * scope.timeDiv * 1000,
-      input: at(acquired[0], time) / scope.voltsDiv + scope.verticalPosition,
-      output: at(acquired[1], time) / scope.voltsDiv + scope.verticalPosition,
-    };
-  });
+  const points = Array.from(
+    {
+      length: 801,
+    },
+    (_, i) => {
+      const div = i / 80 - 5;
+      const time = start + scope.horizontalPosition + div * scope.timeDiv;
+      return {
+        timeMs: div * scope.timeDiv * 1000,
+        input: at(acquired[0], time) / scope.voltsDiv + scope.verticalPosition,
+        output: at(acquired[1], time) / scope.voltsDiv + scope.verticalPosition,
+      };
+    },
+  );
   return {
     points,
     inputMetrics: signalMetrics(acquired[0]),

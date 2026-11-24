@@ -2202,3 +2202,70 @@ summary::marker {
     margin: 0 0 10px;
   }
 }
+.language-choice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-left: auto;
+  margin-right: 20px;
+}
+.language-choice [role="group"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2px 5px;
+  background: var(--surface);
+}
+.language-choice button {
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 38px;
+  padding: 6px 8px;
+}
+.language-choice button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 700;
+  background: var(--soft);
+  box-shadow: inset 0 -2px var(--accent);
+}
+@media (max-width: 760px) {
+  .topbar {
+    height: auto;
+    min-height: 58px;
+    flex-wrap: wrap;
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  .topbar > span:first-child {
+    display: none;
+  }
+  .language-choice {
+    margin-left: 0;
+    margin-right: auto;
+  }
+}
+/* Translated lesson names must not force the safety grid beyond the viewport. */
+.split > * {
+  min-width: 0;
+}
+@media (max-width: 760px) {
+  .lesson-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    min-width: 0;
+  }
+  .lesson-list button {
+    min-width: 0;
+    flex-wrap: wrap;
+    overflow-wrap: anywhere;
+  }
+  .lesson-list button small {
+    flex-basis: 100%;
+    margin-left: 0;
+    text-align: left;
+  }
+}

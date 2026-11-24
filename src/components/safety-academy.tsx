@@ -1,4 +1,7 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -39,11 +42,13 @@ export function SafetyAcademy() {
   return (
     <>
       <div className="notice" data-testid="safety-warning">
-        {safetyWarning}
+        <LocaleText>{safetyWarning}</LocaleText>
       </div>
       <div className="safety-progress">
         <label htmlFor="safety-progress">
-          학습 진행 · {ready ? complete : 0} / {safetyLessons.length}
+          <LocaleText>{canonical("m0676")}</LocaleText>
+          <LocaleText>{ready ? complete : 0}</LocaleText> /{" "}
+          <LocaleText>{safetyLessons.length}</LocaleText>
         </label>
         <progress
           id="safety-progress"
@@ -51,52 +56,74 @@ export function SafetyAcademy() {
           max={safetyLessons.length}
         />
         <p className="caption">
-          계측기 조작 학습 전에 이 기초 과정을 학습하세요. 완료 기록은 실제 장비
-          안전 검증을 대신하지 않습니다.
+          <LocaleText>{canonical("m0677")}</LocaleText>
         </p>
       </div>
       <div className="split">
-        <nav className="lesson-list" aria-label="안전 수업">
-          {safetyLessons.map((x, i) => (
-            <button
-              aria-pressed={active === x.id}
-              key={x.id}
-              onClick={() => open(x.id)}
-            >
-              <span>0{i + 1}</span>
-              {x.title}
-              <small>
-                {ready && state.completedLessons.includes(x.id)
-                  ? "학습 완료"
-                  : "미완료"}
-              </small>
-            </button>
-          ))}
-        </nav>
+        <LocaleAttributes>
+          <nav className="lesson-list" aria-label={canonical("m0678")}>
+            <LocaleText>
+              {safetyLessons.map((x, i) => (
+                <button
+                  aria-pressed={active === x.id}
+                  key={x.id}
+                  onClick={() => open(x.id)}
+                >
+                  <span>
+                    0<LocaleText>{i + 1}</LocaleText>
+                  </span>
+                  <LocaleText>{x.title}</LocaleText>
+                  <small>
+                    <LocaleText>
+                      {ready && state.completedLessons.includes(x.id)
+                        ? canonical("m0422")
+                        : canonical("m0679")}
+                    </LocaleText>
+                  </small>
+                </button>
+              ))}
+            </LocaleText>
+          </nav>
+        </LocaleAttributes>
         <article className="card lesson-content">
           <span className="eyebrow">
-            LESSON {index + 1} / {safetyLessons.length}
+            LESSON <LocaleText>{index + 1}</LocaleText> /{" "}
+            <LocaleText>{safetyLessons.length}</LocaleText>
           </span>
-          <h2>{lesson.title}</h2>
-          <p className="lesson-text">{lesson.content}</p>
+          <h2>
+            <LocaleText>{lesson.title}</LocaleText>
+          </h2>
+          <p className="lesson-text">
+            <LocaleText>{lesson.content}</LocaleText>
+          </p>
           <SafetyDiagram key={lesson.id} lesson={lesson} />
-          <section className="scenario" aria-label="학습 상황">
-            <span className="eyebrow">SCENARIO / 생각해 볼 상황</span>
-            <p>{lesson.scenario}</p>
-          </section>
+          <LocaleAttributes>
+            <section className="scenario" aria-label={canonical("m0680")}>
+              <span className="eyebrow">
+                <LocaleText>{canonical("m0681")}</LocaleText>
+              </span>
+              <p>
+                <LocaleText>{lesson.scenario}</LocaleText>
+              </p>
+            </section>
+          </LocaleAttributes>
           <fieldset disabled={feedback !== null}>
-            <legend>{lesson.question}</legend>
-            {lesson.options.map((o, i) => (
-              <label className="option" key={o}>
-                <input
-                  type="radio"
-                  name={lesson.id}
-                  checked={choice === i}
-                  onChange={() => setChoice(i)}
-                />
-                {o}
-              </label>
-            ))}
+            <legend>
+              <LocaleText>{lesson.question}</LocaleText>
+            </legend>
+            <LocaleText>
+              {lesson.options.map((o, i) => (
+                <label className="option" key={o}>
+                  <input
+                    type="radio"
+                    name={lesson.id}
+                    checked={choice === i}
+                    onChange={() => setChoice(i)}
+                  />
+                  <LocaleText>{o}</LocaleText>
+                </label>
+              ))}
+            </LocaleText>
           </fieldset>
           <div className="actions">
             <button
@@ -104,34 +131,44 @@ export function SafetyAcademy() {
               disabled={choice === null || !ready || feedback !== null}
               onClick={check}
             >
-              개념 확인하기
+              <LocaleText>{canonical("m0682")}</LocaleText>
             </button>
-            {feedback !== null && (
-              <button
-                className="button secondary"
-                onClick={() => {
-                  setChoice(null);
-                  setFeedback(null);
-                }}
-              >
-                다시 풀기
-              </button>
-            )}
+            <LocaleText>
+              {feedback !== null && (
+                <button
+                  className="button secondary"
+                  onClick={() => {
+                    setChoice(null);
+                    setFeedback(null);
+                  }}
+                >
+                  <LocaleText>{canonical("m0436")}</LocaleText>
+                </button>
+              )}
+            </LocaleText>
           </div>
-          {feedback !== null && (
-            <div role="status" className="feedback">
-              <strong>
-                {feedback === "correct"
-                  ? "학습 완료 · 개념을 확인했습니다."
-                  : "다시 생각해 보세요. 이번 응답은 학습 완료로 기록하지 않습니다."}
-              </strong>
-              <p>정답: {lesson.options[lesson.answer]}</p>
-              <p>{lesson.explanation}</p>
-            </div>
-          )}
+          <LocaleText>
+            {feedback !== null && (
+              <div role="status" className="feedback">
+                <strong>
+                  <LocaleText>
+                    {feedback === "correct"
+                      ? canonical("m0683")
+                      : canonical("m0438")}
+                  </LocaleText>
+                </strong>
+                <p>
+                  <LocaleText>{canonical("m0684")}</LocaleText>
+                  <LocaleText>{lesson.options[lesson.answer]}</LocaleText>
+                </p>
+                <p>
+                  <LocaleText>{lesson.explanation}</LocaleText>
+                </p>
+              </div>
+            )}
+          </LocaleText>
           <p className="caption">
-            학습 완료는 이 문항의 이해 확인 기록입니다. 실제 장비 안전
-            확인·자격·실험 허가를 뜻하지 않습니다.
+            <LocaleText>{canonical("m0685")}</LocaleText>
           </p>
           <div className="lesson-navigation">
             <button
@@ -139,32 +176,36 @@ export function SafetyAcademy() {
               disabled={index === 0}
               onClick={() => open(safetyLessons[index - 1].id)}
             >
-              ← 이전 수업
+              <LocaleText>{canonical("m0686")}</LocaleText>
             </button>
-            {index < safetyLessons.length - 1 ? (
-              <button
-                className="text-button"
-                onClick={() => open(safetyLessons[index + 1].id)}
-              >
-                다음 수업 →
-              </button>
-            ) : (
-              <Link className="text-link" href="/instruments">
-                계측기 개념 학습 보기 →
-              </Link>
-            )}
+            <LocaleText>
+              {index < safetyLessons.length - 1 ? (
+                <button
+                  className="text-button"
+                  onClick={() => open(safetyLessons[index + 1].id)}
+                >
+                  <LocaleText>{canonical("m0687")}</LocaleText>
+                </button>
+              ) : (
+                <Link className="text-link" href="/instruments">
+                  <LocaleText>{canonical("m0688")}</LocaleText>
+                </Link>
+              )}
+            </LocaleText>
           </div>
         </article>
       </div>
-      {ready && complete === safetyLessons.length && (
-        <div className="notice">
-          6개 수업 학습 완료. 실제 실습에는 장비별 검증과 담당 강사의 지침이
-          별도로 필요합니다.{" "}
-          <Link className="text-link" href="/instruments">
-            계측기 개념 학습으로 →
-          </Link>
-        </div>
-      )}
+      <LocaleText>
+        {ready && complete === safetyLessons.length && (
+          <div className="notice">
+            <LocaleText>{canonical("m0689")}</LocaleText>
+            <LocaleText> </LocaleText>
+            <Link className="text-link" href="/instruments">
+              <LocaleText>{canonical("m0690")}</LocaleText>
+            </Link>
+          </div>
+        )}
+      </LocaleText>
     </>
   );
 }

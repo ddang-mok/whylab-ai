@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/i18n/canonical";
 import type {
   ScopeChannel,
   Trigger,
@@ -47,14 +48,14 @@ export interface ExperimentState {
 export const experiments = [
   {
     id: "rc-low-pass",
-    title: "RC 저역통과 필터",
+    title: canonical("m0981"),
     equipment: "Function Generator · Oscilloscope · R · C",
-    objective: "주파수 응답, 차단 주파수, 이득, 위상, 시정수를 연결합니다.",
+    objective: canonical("m0982"),
   },
   {
     id: "dc-ohms-law",
-    title: "DC 전원과 옴의 법칙",
+    title: canonical("m0983"),
     equipment: "DC Power Supply · Digital Multimeter · R",
-    objective: "V = IR, 설정 전압과 실제 출력, CV/CC와 측정 구성을 연결합니다.",
+    objective: canonical("m0984"),
   },
 ] as const;

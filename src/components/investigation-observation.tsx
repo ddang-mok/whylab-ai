@@ -1,4 +1,7 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import {
   observeCase,
   formatField,
@@ -15,25 +18,43 @@ export function InvestigationObservation({
 }) {
   const o = observeCase(scenario, parameters);
   return (
-    <section aria-label="시뮬레이션 관찰">
-      <div className="virtual-metrics">
-        {o.fields.map((f) => (
-          <div key={f.id}>
-            <dt>{f.label}</dt>
-            <dd data-testid={`observation-${f.id}`}>{formatField(f)}</dd>
-          </div>
-        ))}
-      </div>
-      {o.points && <ExperimentPlot points={o.points} />}{" "}
-      {o.warning && (
-        <p role="status" aria-label="조사 측정 한계" className="notice">
-          {o.warning}
+    <LocaleAttributes>
+      <section aria-label={canonical("m0456")}>
+        <div className="virtual-metrics">
+          <LocaleText>
+            {o.fields.map((f) => (
+              <div key={f.id}>
+                <dt>
+                  <LocaleText>{f.label}</LocaleText>
+                </dt>
+                <dd data-testid={`observation-${f.id}`}>
+                  <LocaleText>{formatField(f)}</LocaleText>
+                </dd>
+              </div>
+            ))}
+          </LocaleText>
+        </div>
+        <LocaleText>
+          {o.points && <ExperimentPlot points={o.points} />}
+        </LocaleText>
+        <LocaleText> </LocaleText>
+        <LocaleText>
+          {o.warning && (
+            <LocaleAttributes>
+              <p
+                role="status"
+                aria-label={canonical("m0457")}
+                className="notice"
+              >
+                <LocaleText>{o.warning}</LocaleText>
+              </p>
+            </LocaleAttributes>
+          )}
+        </LocaleText>
+        <p className="caption">
+          <LocaleText>{canonical("m0458")}</LocaleText>
         </p>
-      )}
-      <p className="caption">
-        모든 값은 결정론적 가상 모델에서 계산합니다. 화면은 ±4 div이며 읽기값은
-        전체 이상 파형 기준입니다.
-      </p>
-    </section>
+      </section>
+    </LocaleAttributes>
   );
 }

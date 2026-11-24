@@ -1,4 +1,6 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
 import { useEffect, useState } from "react";
 import {
   decodeInvestigation,
@@ -19,7 +21,7 @@ export function useInvestigation(scenario: InvestigationCase) {
         ),
       );
     } catch {
-      setError("조사 기록을 읽지 못해 임시 상태로 시작합니다.");
+      setError(canonical("m0791"));
     }
     setReady(true);
   }, [scenario]);
@@ -31,8 +33,13 @@ export function useInvestigation(scenario: InvestigationCase) {
           JSON.stringify(state),
         );
       } catch {
-        setError("로컬 저장 실패: 새로고침하면 기록이 사라질 수 있습니다.");
+        setError(canonical("m0792"));
       }
   }, [ready, state, scenario.id]);
-  return { state, setState, ready, error };
+  return {
+    state,
+    setState,
+    ready,
+    error,
+  };
 }

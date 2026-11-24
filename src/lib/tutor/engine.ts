@@ -24,6 +24,33 @@ export function detectMisconception(
     !/(않|아니|유지)/.test(text)
   )
     return "axes";
+  const english = text.toLowerCase();
+  const negated =
+    /\b(no|not|never|doesn't|isn't|cannot|can't|unchanged|maintain|preserv)\b/.test(
+      english,
+    );
+  if (
+    !negated &&
+    /(oscilloscope|scope).*(50\s*(ohm|Ω)).*(native|switch|toggle|input)|native.*50\s*(ohm|Ω).*input/i.test(
+      text,
+    )
+  )
+    return "specification";
+  if (
+    !negated &&
+    /cc.*ohm.*(break|fail|invalid)|cc.*(break|fail).*ohm/i.test(text)
+  )
+    return "ohms";
+  if (
+    !negated &&
+    (/(volts\/div|v\/div|scale).*(actual|physical).*(increas|chang|amplif)/i.test(
+      text,
+    ) ||
+      /(volts\/div|v\/div|scale).*(increas|chang|amplif).*(actual|physical).*volt/i.test(
+        text,
+      ))
+  )
+    return "axes";
   return null;
 }
 export function responseStage(r: TutorRequest): Stage {

@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/i18n/canonical";
 import type { SourceRecord } from "./types";
 export const sourceRegistry: readonly SourceRecord[] = [
   {
@@ -10,7 +11,7 @@ export const sourceRegistry: readonly SourceRecord[] = [
     section: null,
     status: "unavailable",
     accessedOn: "2026-11-23",
-    note: "공식 제품 자료 탐색 경로 후보입니다. 네트워크 정책의 CONNECT 403으로 원문·경로 유효성·문서명을 확인하지 못했습니다. 검증된 출처가 아닙니다.",
+    note: canonical("m1321"),
   },
   {
     id: "DSOX1204G-discovery",
@@ -22,7 +23,7 @@ export const sourceRegistry: readonly SourceRecord[] = [
     section: null,
     status: "unavailable",
     accessedOn: "2026-11-23",
-    note: "공식 제품 자료 탐색 경로 후보입니다. 네트워크 정책의 CONNECT 403으로 원문·경로 유효성·문서명을 확인하지 못했습니다. 검증된 출처가 아닙니다.",
+    note: canonical("m1321"),
   },
   {
     id: "34461A-discovery",
@@ -34,7 +35,7 @@ export const sourceRegistry: readonly SourceRecord[] = [
     section: null,
     status: "unavailable",
     accessedOn: "2026-11-23",
-    note: "공식 제품 자료 탐색 경로 후보입니다. 네트워크 정책의 CONNECT 403으로 원문·경로 유효성·문서명을 확인하지 못했습니다. 검증된 출처가 아닙니다.",
+    note: canonical("m1321"),
   },
   {
     id: "33512B-discovery",
@@ -46,6 +47,6 @@ export const sourceRegistry: readonly SourceRecord[] = [
     section: null,
     status: "unavailable",
     accessedOn: "2026-11-23",
-    note: "공식 제품 자료 탐색 경로 후보입니다. 네트워크 정책의 CONNECT 403으로 원문·경로 유효성·문서명을 확인하지 못했습니다. 검증된 출처가 아닙니다.",
+    note: canonical("m1321"),
   },
 ];

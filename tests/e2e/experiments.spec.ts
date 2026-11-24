@@ -268,7 +268,7 @@ test("mobile experiment navigation fits and invalid experiment routes return 404
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: "/tmp/whylab-rc-desktop.png", fullPage: true });
   await page.goto("/lab/experiments/no-such-experiment");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByText("페이지를 찾을 수 없습니다.")).toBeVisible();
 });
 
 test("invalid joint settings can be corrected even before a prediction is entered", async ({

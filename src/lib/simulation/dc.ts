@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/i18n/canonical";
 import type { SimulationInput, SimulationResult } from "../domain";
 import { idealCurrent } from "./ohms-law";
 export function simulateDC(input: SimulationInput): SimulationResult {
@@ -8,7 +9,7 @@ export function simulateDC(input: SimulationInput): SimulationResult {
   return {
     currentA,
     powerW,
-    assumptions: ["이상적인 DC 저항 회로; 온도·잡음·계측기 부하 제외"],
+    assumptions: [canonical("m1489")],
   };
 }
 export function sineSamples(amplitude: number, frequencyHz: number) {
@@ -23,8 +24,13 @@ export function sineSamples(amplitude: number, frequencyHz: number) {
     throw new RangeError(
       "Preview requires finite nonnegative amplitude and 0 < frequency <= 1000 Hz",
     );
-  return Array.from({ length: 241 }, (_, i) => ({
-    time: i / 24,
-    voltage: amplitude * Math.sin((2 * Math.PI * frequencyHz * i) / 24000),
-  }));
+  return Array.from(
+    {
+      length: 241,
+    },
+    (_, i) => ({
+      time: i / 24,
+      voltage: amplitude * Math.sin((2 * Math.PI * frequencyHz * i) / 24000),
+    }),
+  );
 }

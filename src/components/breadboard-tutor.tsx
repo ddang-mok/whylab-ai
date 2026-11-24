@@ -1,4 +1,7 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -57,9 +60,7 @@ export function BreadboardTutor() {
     try {
       setState(decodeBoard(localStorage.getItem(STORAGE_KEY)));
     } catch {
-      setMessage(
-        "기록을 읽지 못했습니다. 이 화면에서 연습할 수 있지만 저장은 제한될 수 있습니다.",
-      );
+      setMessage(canonical("m0070"));
     }
     setReady(true);
   }, []);
@@ -68,9 +69,7 @@ export function BreadboardTutor() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {
-        setMessage(
-          "저장하지 못했습니다. 브라우저 저장 공간과 권한을 확인하세요.",
-        );
+        setMessage(canonical("m0071"));
       }
   }, [state, ready, dirty]);
   function edit(next: BoardState) {
@@ -87,13 +86,17 @@ export function BreadboardTutor() {
     setSelected(h);
     if (tool === "highlight") return;
     if (["input", "output", "ground"].includes(tool)) {
-      edit({ ...state, nodes: { ...state.nodes, [tool]: h } });
+      edit({
+        ...state,
+        nodes: {
+          ...state.nodes,
+          [tool]: h,
+        },
+      });
       return;
     }
     if (state.parts.some((p) => p.a === h || p.b === h)) {
-      setMessage(
-        "이 구멍에는 이미 단자가 있습니다. 같은 노드의 다른 구멍을 선택하세요.",
-      );
+      setMessage(canonical("m0072"));
       return;
     }
     if (!first) {
@@ -101,11 +104,11 @@ export function BreadboardTutor() {
       return;
     }
     if (h === first) {
-      setMessage("서로 다른 구멍 두 개를 선택하세요.");
+      setMessage(canonical("m0073"));
       return;
     }
     if (state.parts.length >= 30) {
-      setMessage("최대 서른 개까지 배치할 수 있습니다.");
+      setMessage(canonical("m0074"));
       return;
     }
     edit({
@@ -123,95 +126,114 @@ export function BreadboardTutor() {
     });
     setFirst(null);
   }
-  if (!ready) return <p role="status">브레드보드 학습 기록을 불러오는 중…</p>;
+  if (!ready)
+    return (
+      <p role="status">
+        <LocaleText>{canonical("m0075")}</LocaleText>
+      </p>
+    );
   return (
     <>
       <div className="page-label">BREADBOARD TUTOR / RC LOW-PASS</div>
-      <h1>회로도의 선을, 연결의 이유로.</h1>
+      <h1>
+        <LocaleText>{canonical("m0076")}</LocaleText>
+      </h1>
       <p className="lead">
-        노드를 찾고 R·C를 배치한 뒤, 가상 신호원과 프로브의 기준을 비교하세요.
+        <LocaleText>{canonical("m0077")}</LocaleText>
       </p>
       <SafetyPrerequisite />
       <div className="notice">
-        <strong>가상 조립 학습 전용 · 실제 장비 안전 확인 아님</strong>
+        <strong>
+          <LocaleText>{canonical("m0078")}</LocaleText>
+        </strong>
         <p>
-          실제 장비 연결·활선 측정·보호 접지 변경 절차를 제공하지 않습니다. 실제
-          실습은 공식 정격과 기준점 연결을 확인하고 강사에게 문의하세요. 이
-          교육용 보드는 실제 브레드보드의 배선이나 장비 기능을 보증하지
-          않습니다.
+          <LocaleText>{canonical("m0079")}</LocaleText>
         </p>
       </div>
       <section className="card bb-schematic">
-        <h2>목표 회로 · RC 저역통과 필터</h2>
-        <svg
-          viewBox="0 0 600 140"
-          role="img"
-          aria-label="입력에서 저항 R을 거쳐 출력으로 연결되고, 출력에서 커패시터 C를 거쳐 공통 기준으로 이어지는 회로도"
-        >
-          <path
-            d="M55 40 H190 M290 40 H455 M375 40 V72 M375 88 V120 H55 M55 120 H455"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <rect
-            x="190"
-            y="28"
-            width="100"
-            height="24"
-            fill="var(--soft)"
-            stroke="currentColor"
-            strokeWidth="2"
-          />
-          <path
-            d="M350 72 H400 M350 88 H400"
-            stroke="currentColor"
-            strokeWidth="3"
-          />
-          <text x="55" y="25">
-            입력 IN
-          </text>
-          <text x="205" y="20">
-            R · 1 kΩ
-          </text>
-          <text x="420" y="25">
-            출력 OUT
-          </text>
-          <text x="410" y="85">
-            C · 1 μF
-          </text>
-          <text x="65" y="110">
-            공통 기준 GND
-          </text>
-        </svg>
+        <h2>
+          <LocaleText>{canonical("m0080")}</LocaleText>
+        </h2>
+        <LocaleAttributes>
+          <svg viewBox="0 0 600 140" role="img" aria-label={canonical("m0081")}>
+            <path
+              d="M55 40 H190 M290 40 H455 M375 40 V72 M375 88 V120 H55 M55 120 H455"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <rect
+              x="190"
+              y="28"
+              width="100"
+              height="24"
+              fill="var(--soft)"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <path
+              d="M350 72 H400 M350 88 H400"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+            <text x="55" y="25">
+              <LocaleText>{canonical("m0082")}</LocaleText>
+            </text>
+            <text x="205" y="20">
+              R · 1 kΩ
+            </text>
+            <text x="420" y="25">
+              <LocaleText>{canonical("m0083")}</LocaleText>
+            </text>
+            <text x="410" y="85">
+              C · 1 μF
+            </text>
+            <text x="65" y="110">
+              <LocaleText>{canonical("m0084")}</LocaleText>
+            </text>
+          </svg>
+        </LocaleAttributes>
         <p className="caption">
-          C는 무극성 소자입니다. CH1은 입력–기준, CH2는 출력–기준 전압을
-          비교합니다. 특정 구멍 번호의 정답은 정해져 있지 않습니다.
+          <LocaleText>{canonical("m0085")}</LocaleText>
         </p>
       </section>
       <section className="card">
         <h2>
-          {state.step + 1}. {steps[state.step]}
+          <LocaleText>{state.step + 1}</LocaleText>.{" "}
+          <LocaleText>{steps[state.step]}</LocaleText>
         </h2>
         <p>
-          {
-            [
-              "입력·출력·기준 표시 도구를 고른 뒤 서로 다른 노드의 구멍을 지정하세요.",
-              "부품 도구를 고르고 두 구멍을 차례로 선택하세요. 노드 강조로 두 단자의 연결을 확인하세요.",
-              "발생기 도구로 가상 신호 단자와 기준 단자를 순서대로 놓으세요.",
-              "CH1·CH2 도구로 팁을 먼저, 공통 기준 클립을 다음에 놓으세요.",
-              "왜 이 배치가 저역통과 필터인지 자신의 설명을 적고 계산 결과와 비교하세요.",
-            ][state.step]
-          }
+          <LocaleText>
+            {
+              [
+                canonical("m0086"),
+                canonical("m0087"),
+                canonical("m0088"),
+                canonical("m0089"),
+                canonical("m0090"),
+              ][state.step]
+            }
+          </LocaleText>
         </p>
-        <progress aria-label="조립 학습 단계" value={state.step + 1} max={5} />
+        <LocaleAttributes>
+          <progress
+            aria-label={canonical("m0091")}
+            value={state.step + 1}
+            max={5}
+          />
+        </LocaleAttributes>
         <div className="actions">
           <button
             className="button secondary"
             disabled={state.step === 0}
-            onClick={() => edit({ ...state, step: state.step - 1 })}
+            onClick={() =>
+              edit({
+                ...state,
+                step: state.step - 1,
+              })
+            }
           >
-            이전 단계
+            <LocaleText>{canonical("m0092")}</LocaleText>
           </button>
           <button
             className="button"
@@ -219,10 +241,13 @@ export function BreadboardTutor() {
             onClick={() => {
               setChecked(true);
               if (!currentIssues.length)
-                edit({ ...state, step: state.step + 1 });
+                edit({
+                  ...state,
+                  step: state.step + 1,
+                });
             }}
           >
-            연결 확인 후 다음 단계 →
+            <LocaleText>{canonical("m0093")}</LocaleText>
           </button>
           <button
             className="text-button"
@@ -230,351 +255,473 @@ export function BreadboardTutor() {
             onClick={() => {
               const next = [...state.hints];
               next[state.step]++;
-              edit({ ...state, hints: next });
+              edit({
+                ...state,
+                hints: next,
+              });
             }}
           >
-            이 단계 힌트
+            <LocaleText>{canonical("m0094")}</LocaleText>
           </button>
         </div>
-        {hints[state.step].slice(0, state.hints[state.step]).map((h) => (
-          <p className="notice" key={h}>
-            {h}
-          </p>
-        ))}
+        <LocaleText>
+          {hints[state.step].slice(0, state.hints[state.step]).map((h) => (
+            <p className="notice" key={h}>
+              <LocaleText>{h}</LocaleText>
+            </p>
+          ))}
+        </LocaleText>
       </section>
       <div className="grid two bb-workspace">
         <section className="card">
-          <h2>가상 브레드보드</h2>
+          <h2>
+            <LocaleText>{canonical("m0095")}</LocaleText>
+          </h2>
           <label>
-            배치 도구
-            <select
-              aria-label="배치 도구"
-              value={tool}
-              onChange={(e) => {
-                setTool(e.target.value);
-                setFirst(null);
-                setMessage("");
-              }}
-            >
-              <option value="highlight">노드 강조 · 연결 탐색</option>
-              <optgroup label="회로 노드 표시">
-                <option value="input">입력 IN 표시</option>
-                <option value="output">출력 OUT 표시</option>
-                <option value="ground">기준 GND 표시</option>
-              </optgroup>
-              <optgroup label="소자와 가상 계측기">
-                {kinds.map((k) => (
-                  <option value={k} key={k}>
-                    {labels[k]}
-                  </option>
-                ))}
-              </optgroup>
-            </select>
+            <LocaleText>{canonical("m0096")}</LocaleText>
+            <LocaleAttributes>
+              <select
+                aria-label={canonical("m0096")}
+                value={tool}
+                onChange={(e) => {
+                  setTool(e.target.value);
+                  setFirst(null);
+                  setMessage("");
+                }}
+              >
+                <option value="highlight">
+                  <LocaleText>{canonical("m0097")}</LocaleText>
+                </option>
+                <LocaleAttributes>
+                  <optgroup label={canonical("m0098")}>
+                    <option value="input">
+                      <LocaleText>{canonical("m0099")}</LocaleText>
+                    </option>
+                    <option value="output">
+                      <LocaleText>{canonical("m0100")}</LocaleText>
+                    </option>
+                    <option value="ground">
+                      <LocaleText>{canonical("m0101")}</LocaleText>
+                    </option>
+                  </optgroup>
+                </LocaleAttributes>
+                <LocaleAttributes>
+                  <optgroup label={canonical("m0102")}>
+                    <LocaleText>
+                      {kinds.map((k) => (
+                        <option value={k} key={k}>
+                          <LocaleText>{labels[k]}</LocaleText>
+                        </option>
+                      ))}
+                    </LocaleText>
+                  </optgroup>
+                </LocaleAttributes>
+              </select>
+            </LocaleAttributes>
           </label>
           <p role="status">
-            {first
-              ? `첫 단자 ${first} 선택됨 · 두 번째 구멍을 선택하세요.`
-              : tool === "highlight"
-                ? "구멍을 선택하면 도선으로 이어진 모든 구멍을 강조합니다."
-                : "노드 표시는 한 번, 부품·계측기 단자는 두 번 선택합니다."}
+            <LocaleText>
+              {first
+                ? canonical("m0103", {
+                    p0: first,
+                  })
+                : tool === "highlight"
+                  ? canonical("m0104")
+                  : canonical("m0105")}
+            </LocaleText>
           </p>
-          {first && (
-            <button className="text-button" onClick={() => setFirst(null)}>
-              첫 단자 선택 취소
-            </button>
-          )}
+          <LocaleText>
+            {first && (
+              <button className="text-button" onClick={() => setFirst(null)}>
+                <LocaleText>{canonical("m0106")}</LocaleText>
+              </button>
+            )}
+          </LocaleText>
           <p className="caption">
-            사진 기반 이중 가로형 보드 · A/B는 서로 절연됩니다. 63열과 31–32열
-            레일 단절은 교육 가정이며 사진 속 실제 내부 배선을 확인한 결과가
-            아닙니다. 좌우로 스크롤해 전체 보드를 탐색하세요.
+            <LocaleText>{canonical("m0107")}</LocaleText>
           </p>
           <div className="board-toolbar">
             <label>
-              보드 확대
-              <select
-                aria-label="보드 확대"
-                value={zoom}
-                onChange={(e) => setZoom(Number(e.target.value))}
-              >
-                <option value="1">100% · 기본</option>
-                <option value="1.25">125%</option>
-                <option value="1.5">150% · 큰 구멍</option>
-              </select>
+              <LocaleText>{canonical("m0108")}</LocaleText>
+              <LocaleAttributes>
+                <select
+                  aria-label={canonical("m0108")}
+                  value={zoom}
+                  onChange={(e) => setZoom(Number(e.target.value))}
+                >
+                  <option value="1">
+                    <LocaleText>{canonical("m0109")}</LocaleText>
+                  </option>
+                  <option value="1.25">125%</option>
+                  <option value="1.5">
+                    <LocaleText>{canonical("m0110")}</LocaleText>
+                  </option>
+                </select>
+              </LocaleAttributes>
             </label>
             <p className="caption">
-              방향키로 이웃 구멍 이동 · Enter 또는 Space로 선택. 확대해도 연결과
-              계산은 같아요.
+              <LocaleText>{canonical("m0111")}</LocaleText>
             </p>
           </div>
-          <div
-            className="bb-scroll"
-            role="region"
-            aria-label="브레드보드 좌우 탐색"
-            tabIndex={0}
-          >
-            {boards.map((board) => (
-              <div key={board}>
-                <strong>
-                  BOARD {board} · +/− 레일 / a–e / 중앙 홈 / f–j / +/− 레일
-                </strong>
-                <div
-                  className="bb-board"
-                  style={{
-                    width: 1764 * zoom,
-                    gridTemplateColumns: `repeat(63, ${28 * zoom}px)`,
-                    gridTemplateRows: `repeat(14, ${30 * zoom}px)`,
-                    fontSize: `${10 * zoom}px`,
-                  }}
-                >
-                  <svg
-                    className="bb-connections"
-                    viewBox={`0 0 ${rows * 28} 420`}
-                    preserveAspectRatio="none"
-                    aria-hidden="true"
-                  >
-                    {state.parts
-                      .filter(
-                        (p) =>
-                          holeInfo(p.a).board === board &&
-                          holeInfo(p.b).board === board,
-                      )
-                      .map((p) => {
-                        const i = state.parts.indexOf(p);
-                        const a = point(p.a),
-                          b = point(p.b);
-                        return (
-                          <g key={p.id}>
-                            <line
-                              x1={a.x}
-                              y1={a.y}
-                              x2={b.x}
-                              y2={b.y}
-                              stroke={colors[p.kind]}
-                              strokeWidth={p.kind === "wire" ? 3 : 5}
-                              strokeDasharray={
-                                p.kind === "button" && !p.closed
-                                  ? "4 6"
-                                  : undefined
-                              }
-                            />
-                            <rect
-                              x={(a.x + b.x) / 2 - 12}
-                              y={(a.y + b.y) / 2 - 9}
-                              width="24"
-                              height="18"
-                              fill="var(--surface)"
-                            />
-                            <text
-                              x={(a.x + b.x) / 2}
-                              y={(a.y + b.y) / 2 + 4}
-                              textAnchor="middle"
-                              fill="currentColor"
-                              fontSize="11"
-                            >
-                              {i + 1}
-                            </text>
-                          </g>
-                        );
-                      })}
-                  </svg>
-                  {holes
-                    .filter((h) => holeInfo(h).board === board)
-                    .map((h) => (
-                      <button
-                        key={h}
-                        id={`bb-hole-${h}`}
-                        onKeyDown={(e) => {
-                          const directions: Record<string, number> = {
-                            ArrowRight: 1,
-                            ArrowLeft: -1,
-                            ArrowDown: 63,
-                            ArrowUp: -63,
-                          };
-                          if (e.key in directions) {
-                            e.preventDefault();
-                            const index = holes.indexOf(h);
-                            const next = holes[index + directions[e.key]];
-                            if (
-                              next &&
-                              holeInfo(next).board === holeInfo(h).board
-                            )
-                              document
-                                .getElementById(`bb-hole-${next}`)
-                                ?.focus();
-                          }
-                        }}
-                        className={`bb-hole ${holeInfo(h).track.endsWith("P") ? "bb-positive" : holeInfo(h).track.endsWith("N") ? "bb-negative" : ""} ${selected && net(h) === net(selected) ? "bb-highlight" : ""} ${first === h ? "bb-first" : ""}`}
-                        aria-label={`구멍 ${h}`}
-                        aria-pressed={!!selected && net(h) === net(selected)}
-                        onClick={() => choose(h)}
+          <LocaleAttributes>
+            <div
+              className="bb-scroll"
+              role="region"
+              aria-label={canonical("m0112")}
+              tabIndex={0}
+            >
+              <LocaleText>
+                {boards.map((board) => (
+                  <div key={board}>
+                    <strong>
+                      BOARD <LocaleText>{board}</LocaleText>
+                      <LocaleText>{canonical("m0113")}</LocaleText>
+                    </strong>
+                    <div
+                      className="bb-board"
+                      style={{
+                        width: 1764 * zoom,
+                        gridTemplateColumns: `repeat(63, ${28 * zoom}px)`,
+                        gridTemplateRows: `repeat(14, ${30 * zoom}px)`,
+                        fontSize: `${10 * zoom}px`,
+                      }}
+                    >
+                      <svg
+                        className="bb-connections"
+                        viewBox={`0 0 ${rows * 28} 420`}
+                        preserveAspectRatio="none"
+                        aria-hidden="true"
                       >
-                        <span>{h.slice(2)}</span>
-                      </button>
-                    ))}
-                </div>
-              </div>
-            ))}
-          </div>
+                        <LocaleText>
+                          {state.parts
+                            .filter(
+                              (p) =>
+                                holeInfo(p.a).board === board &&
+                                holeInfo(p.b).board === board,
+                            )
+                            .map((p) => {
+                              const i = state.parts.indexOf(p);
+                              const a = point(p.a),
+                                b = point(p.b);
+                              return (
+                                <g key={p.id}>
+                                  <line
+                                    x1={a.x}
+                                    y1={a.y}
+                                    x2={b.x}
+                                    y2={b.y}
+                                    stroke={colors[p.kind]}
+                                    strokeWidth={p.kind === "wire" ? 3 : 5}
+                                    strokeDasharray={
+                                      p.kind === "button" && !p.closed
+                                        ? "4 6"
+                                        : undefined
+                                    }
+                                  />
+                                  <rect
+                                    x={(a.x + b.x) / 2 - 12}
+                                    y={(a.y + b.y) / 2 - 9}
+                                    width="24"
+                                    height="18"
+                                    fill="var(--surface)"
+                                  />
+                                  <text
+                                    x={(a.x + b.x) / 2}
+                                    y={(a.y + b.y) / 2 + 4}
+                                    textAnchor="middle"
+                                    fill="currentColor"
+                                    fontSize="11"
+                                  >
+                                    <LocaleText>{i + 1}</LocaleText>
+                                  </text>
+                                </g>
+                              );
+                            })}
+                        </LocaleText>
+                      </svg>
+                      <LocaleText>
+                        {holes
+                          .filter((h) => holeInfo(h).board === board)
+                          .map((h) => (
+                            <LocaleAttributes>
+                              <button
+                                key={h}
+                                id={`bb-hole-${h}`}
+                                onKeyDown={(e) => {
+                                  const directions: Record<string, number> = {
+                                    ArrowRight: 1,
+                                    ArrowLeft: -1,
+                                    ArrowDown: 63,
+                                    ArrowUp: -63,
+                                  };
+                                  if (e.key in directions) {
+                                    e.preventDefault();
+                                    const index = holes.indexOf(h);
+                                    const next =
+                                      holes[index + directions[e.key]];
+                                    if (
+                                      next &&
+                                      holeInfo(next).board === holeInfo(h).board
+                                    )
+                                      document
+                                        .getElementById(`bb-hole-${next}`)
+                                        ?.focus();
+                                  }
+                                }}
+                                className={`bb-hole ${holeInfo(h).track.endsWith("P") ? "bb-positive" : holeInfo(h).track.endsWith("N") ? "bb-negative" : ""} ${selected && net(h) === net(selected) ? "bb-highlight" : ""} ${first === h ? "bb-first" : ""}`}
+                                aria-label={canonical("m0114", {
+                                  p0: h,
+                                })}
+                                aria-pressed={
+                                  !!selected && net(h) === net(selected)
+                                }
+                                onClick={() => choose(h)}
+                              >
+                                <span>
+                                  <LocaleText>{h.slice(2)}</LocaleText>
+                                </span>
+                              </button>
+                            </LocaleAttributes>
+                          ))}
+                      </LocaleText>
+                    </div>
+                  </div>
+                ))}
+              </LocaleText>
+            </div>
+          </LocaleAttributes>
           <p className="caption">
-            각 번호의 a–e / f–j는 별도 금속 스트립입니다. e–f 사이 홈과 31–32열
-            사이 레일은 끊겨 있습니다. +/− 표시는 전압을 만들지 않으며 점퍼선이
-            실제 연결을 결정합니다. 교차한 선은 구멍에서 만날 때만 연결됩니다.
-            보드 간 점퍼는 배치 목록의 양단으로 확인하세요.
+            <LocaleText>{canonical("m0115")}</LocaleText>
           </p>
           <dl className="bb-nodes">
-            {(["input", "output", "ground"] as Role[]).map((r) => (
-              <div key={r}>
-                <dt>{r === "input" ? "IN" : r === "output" ? "OUT" : "GND"}</dt>
-                <dd>{state.nodes[r] ?? "미지정"}</dd>
-              </div>
-            ))}
+            <LocaleText>
+              {(["input", "output", "ground"] as Role[]).map((r) => (
+                <div key={r}>
+                  <dt>
+                    <LocaleText>
+                      {r === "input" ? "IN" : r === "output" ? "OUT" : "GND"}
+                    </LocaleText>
+                  </dt>
+                  <dd>
+                    <LocaleText>
+                      {state.nodes[r] ?? canonical("m0116")}
+                    </LocaleText>
+                  </dd>
+                </div>
+              ))}
+            </LocaleText>
           </dl>
-          {selected && (
-            <p data-testid="node-description">
-              선택 {selected} · 같은 노드:{" "}
-              {holes.filter((h) => net(h) === net(selected)).join(", ")}
-            </p>
-          )}
+          <LocaleText>
+            {selected && (
+              <p data-testid="node-description">
+                <LocaleText>{canonical("m0117")}</LocaleText>
+                <LocaleText>{selected}</LocaleText>
+                <LocaleText>{canonical("m0118")}</LocaleText>
+                <LocaleText> </LocaleText>
+                <LocaleText>
+                  {holes.filter((h) => net(h) === net(selected)).join(", ")}
+                </LocaleText>
+              </p>
+            )}
+          </LocaleText>
         </section>
         <aside>
           <section className="card">
-            <h2>배치 목록 · 단자 순서</h2>
-            {!state.parts.length && <p>아직 배치한 소자가 없습니다.</p>}
-            {state.parts.map((p, i) => (
-              <div className="bb-part" key={p.id}>
-                <strong>
-                  {i + 1}. {labels[p.kind]}
-                </strong>
+            <h2>
+              <LocaleText>{canonical("m0119")}</LocaleText>
+            </h2>
+            <LocaleText>
+              {!state.parts.length && (
                 <p>
-                  {p.a} → {p.b}
+                  <LocaleText>{canonical("m0120")}</LocaleText>
                 </p>
-                {p.kind === "button" && (
-                  <button
-                    className="button secondary"
-                    onClick={() =>
-                      edit({
-                        ...state,
-                        parts: state.parts.map((v) =>
-                          v.id === p.id ? { ...v, closed: !v.closed } : v,
-                        ),
-                      })
-                    }
-                  >
-                    {p.closed ? "버튼 닫힘 · 열기" : "버튼 열림 · 누르기"}
-                  </button>
-                )}
-                <button
-                  className="text-button"
-                  aria-label={`${i + 1}번 소자 삭제`}
-                  onClick={() =>
-                    edit({
-                      ...state,
-                      parts: state.parts.filter((v) => v.id !== p.id),
-                    })
-                  }
-                >
-                  삭제
-                </button>
-              </div>
-            ))}
+              )}
+            </LocaleText>
+            <LocaleText>
+              {state.parts.map((p, i) => (
+                <div className="bb-part" key={p.id}>
+                  <strong>
+                    <LocaleText>{i + 1}</LocaleText>.{" "}
+                    <LocaleText>{labels[p.kind]}</LocaleText>
+                  </strong>
+                  <p>
+                    <LocaleText>{p.a}</LocaleText> →{" "}
+                    <LocaleText>{p.b}</LocaleText>
+                  </p>
+                  <LocaleText>
+                    {p.kind === "button" && (
+                      <button
+                        className="button secondary"
+                        onClick={() =>
+                          edit({
+                            ...state,
+                            parts: state.parts.map((v) =>
+                              v.id === p.id
+                                ? {
+                                    ...v,
+                                    closed: !v.closed,
+                                  }
+                                : v,
+                            ),
+                          })
+                        }
+                      >
+                        <LocaleText>
+                          {p.closed ? canonical("m0121") : canonical("m0122")}
+                        </LocaleText>
+                      </button>
+                    )}
+                  </LocaleText>
+                  <LocaleAttributes>
+                    <button
+                      className="text-button"
+                      aria-label={canonical("m0123", {
+                        p0: i + 1,
+                      })}
+                      onClick={() =>
+                        edit({
+                          ...state,
+                          parts: state.parts.filter((v) => v.id !== p.id),
+                        })
+                      }
+                    >
+                      <LocaleText>{canonical("m0124")}</LocaleText>
+                    </button>
+                  </LocaleAttributes>
+                </div>
+              ))}
+            </LocaleText>
             <p className="caption">
-              LED 첫 다리는 A, 두 번째는 K입니다. 버튼은 실제 4핀 패키지 배선을
-              재현하지 않는 2단자 접점입니다. LED·버튼은 배치 탐구용이며 RC
-              계산에는 포함하지 않습니다.
+              <LocaleText>{canonical("m0125")}</LocaleText>
             </p>
           </section>
           <section className="card">
-            <h2>연결을 설명하며 확인하기</h2>
+            <h2>
+              <LocaleText>{canonical("m0126")}</LocaleText>
+            </h2>
             <button
               className="button secondary"
               onClick={() => setChecked(true)}
             >
-              현재 단계 배선 검사
+              <LocaleText>{canonical("m0127")}</LocaleText>
             </button>
-            {checked &&
-              (currentIssues.length ? (
-                <ul aria-label="배선 피드백">
-                  {currentIssues.map((issue, i) => (
-                    <li key={i} data-code={issue.code}>
-                      {issue.message}
-                    </li>
-                  ))}
-                </ul>
-              ) : (
-                <p role="status">
-                  현재 단계의 모델 연결 조건을 확인했습니다. 실제 장비 안전
-                  판정이 아닙니다.
+            <LocaleText>
+              {checked &&
+                (currentIssues.length ? (
+                  <LocaleAttributes>
+                    <ul aria-label={canonical("m0128")}>
+                      <LocaleText>
+                        {currentIssues.map((issue, i) => (
+                          <li key={i} data-code={issue.code}>
+                            <LocaleText>{issue.message}</LocaleText>
+                          </li>
+                        ))}
+                      </LocaleText>
+                    </ul>
+                  </LocaleAttributes>
+                ) : (
+                  <p role="status">
+                    <LocaleText>{canonical("m0129")}</LocaleText>
+                  </p>
+                ))}
+            </LocaleText>
+            <LocaleText>
+              {message && (
+                <p role="alert">
+                  <LocaleText>{message}</LocaleText>
                 </p>
-              ))}
-            {message && <p role="alert">{message}</p>}
+              )}
+            </LocaleText>
           </section>
         </aside>
       </div>
-      {state.step === 4 && (
-        <section className="card">
-          <h2>예측·설명과 시뮬레이션</h2>
-          <label>
-            나의 배치 설명
-            <textarea
-              aria-label="나의 배치 설명"
-              maxLength={2000}
-              value={state.explanation}
-              onChange={(e) => edit({ ...state, explanation: e.target.value })}
-              placeholder="R과 C 양단은 각각 어떤 노드이며, 주파수가 높아질 때 출력은 왜 달라질까요?"
-            />
-          </label>
-          <label>
-            입력 주파수 (Hz)
-            <input
-              aria-label="브레드보드 입력 주파수"
-              type="number"
-              min={1}
-              max={10000}
-              value={frequency}
-              onChange={(e) => {
-                setFrequency(Number(e.target.value));
-                setResult(null);
+      <LocaleText>
+        {state.step === 4 && (
+          <section className="card">
+            <h2>
+              <LocaleText>{canonical("m0130")}</LocaleText>
+            </h2>
+            <label>
+              <LocaleText>{canonical("m0131")}</LocaleText>
+              <LocaleAttributes>
+                <textarea
+                  aria-label={canonical("m0131")}
+                  maxLength={2000}
+                  value={state.explanation}
+                  onChange={(e) =>
+                    edit({
+                      ...state,
+                      explanation: e.target.value,
+                    })
+                  }
+                  placeholder={canonical("m0132")}
+                />
+              </LocaleAttributes>
+            </label>
+            <label>
+              <LocaleText>{canonical("m0133")}</LocaleText>
+              <LocaleAttributes>
+                <input
+                  aria-label={canonical("m0134")}
+                  type="number"
+                  min={1}
+                  max={10000}
+                  value={frequency}
+                  onChange={(e) => {
+                    setFrequency(Number(e.target.value));
+                    setResult(null);
+                  }}
+                />
+              </LocaleAttributes>
+            </label>
+            <button
+              className="button"
+              disabled={!state.explanation.trim() || issues.length > 0}
+              onClick={() => {
+                try {
+                  setResult(simulateBoard(state, frequency));
+                  setMessage("");
+                } catch {
+                  setMessage(canonical("m0135"));
+                }
               }}
-            />
-          </label>
-          <button
-            className="button"
-            disabled={!state.explanation.trim() || issues.length > 0}
-            onClick={() => {
-              try {
-                setResult(simulateBoard(state, frequency));
-                setMessage("");
-              } catch {
-                setMessage("주파수는 1–10000 Hz의 유한값이어야 합니다.");
-              }
-            }}
-          >
-            RC 모델로 비교하기
-          </button>
-          {result && (
-            <div className="notice" data-testid="breadboard-result">
-              <strong>결정론적 시뮬레이션 · 입력 2 Vpp 사인파</strong>
-              <p>
-                이득 {result.gain.toFixed(6)} · 위상{" "}
-                {result.phaseDeg.toFixed(4)}° · 출력{" "}
-                {result.outputVpp.toFixed(6)} Vpp
-              </p>
-              <p>
-                fc = 1/(2πRC) = {result.cutoff.toFixed(6)} Hz · τ = RC ={" "}
-                {result.tau} s
-              </p>
-              <p>
-                이상적인 배선·R·C, 소스 저항 0 Ω, 무부하 프로브 가정입니다.
-                LED·실제 버튼 패키지·접촉 저항·기생 성분·실제 프로브 부하는
-                계산하지 않습니다. 글의 정확성을 AI가 평가하지 않습니다.
-              </p>
-            </div>
-          )}
-        </section>
-      )}
+            >
+              <LocaleText>{canonical("m0136")}</LocaleText>
+            </button>
+            <LocaleText>
+              {result && (
+                <div className="notice" data-testid="breadboard-result">
+                  <strong>
+                    <LocaleText>{canonical("m0137")}</LocaleText>
+                  </strong>
+                  <p>
+                    <LocaleText>{canonical("m0138")}</LocaleText>
+                    <LocaleText>{result.gain.toFixed(6)}</LocaleText>
+                    <LocaleText>{canonical("m0139")}</LocaleText>
+                    <LocaleText> </LocaleText>
+                    <LocaleText>{result.phaseDeg.toFixed(4)}</LocaleText>
+                    <LocaleText>{canonical("m0140")}</LocaleText>
+                    <LocaleText> </LocaleText>
+                    <LocaleText>{result.outputVpp.toFixed(6)}</LocaleText> Vpp
+                  </p>
+                  <p>
+                    fc = 1/(2πRC) ={" "}
+                    <LocaleText>{result.cutoff.toFixed(6)}</LocaleText> Hz · τ =
+                    RC =<LocaleText> </LocaleText>
+                    <LocaleText>{result.tau}</LocaleText> s
+                  </p>
+                  <p>
+                    <LocaleText>{canonical("m0141")}</LocaleText>
+                  </p>
+                </div>
+              )}
+            </LocaleText>
+          </section>
+        )}
+      </LocaleText>
       <p>
         <Link className="text-link" href="/lab/experiments/rc-low-pass">
-          소스·프로브 부하를 포함한 RC 통합 실험으로 →
+          <LocaleText>{canonical("m0142")}</LocaleText>
         </Link>
       </p>
     </>

@@ -59,3 +59,56 @@ it("uses configurable server-side model, strict schema, no response storage and 
   expect(call.instructions).toContain("untrusted");
   expect(call.instructions).toContain("never an academic grade");
 });
+
+it("supplies English Socratic banks and localized evidence labels while preserving student claims, identifiers and scientific values", async () => {
+  const r: TutorRequest = {
+    locale: "en",
+    context: {
+      kind: "experiment",
+      id: "dc-ohms-law",
+      config: defaultConfig(),
+      prediction: {
+        first: "99999",
+        second: "5",
+        reason: "전압 · my unmodified claim",
+      },
+    },
+    stage: "observation",
+    intent: "reply",
+    hintLevel: 0,
+    answers: [
+      {
+        stage: "observation",
+        questionId: "observation",
+        text: "Volts/div increases actual voltage.",
+      },
+    ],
+  };
+  const c = buildContext(r.context);
+  mocks.create.mockResolvedValue({
+    output_text: JSON.stringify(offlineDecision(r, c)),
+  });
+  await createTutorDecision(r, c);
+  const call = mocks.create.mock.calls[0][0],
+    input = JSON.parse(call.input);
+  expect(call.instructions).toContain("selected language is English");
+  expect(input.locale).toBe("en");
+  expect(input.context.equations).toEqual(c.equations);
+  expect(
+    input.context.facts.map(
+      (f: { id: string; value: unknown; unit: string }) => [
+        f.id,
+        f.value,
+        f.unit,
+      ],
+    ),
+  ).toEqual(c.facts.map((f) => [f.id, f.value, f.unit]));
+  expect(
+    input.context.facts.map((f: { label: string }) => f.label).join(" "),
+  ).not.toMatch(/[가-힣]/);
+  expect(input.context.studentClaims).toEqual(c.studentClaims);
+  expect(input.studentAnswers).toEqual(r.answers);
+  expect(input.banks.questions.observation.text).toContain("What observation");
+  expect(input.banks.hints.separate).toContain("observed facts");
+  expect(input.context.references).toEqual([]);
+});

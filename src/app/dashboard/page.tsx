@@ -1,10 +1,16 @@
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText } from "@/components/locale-text";
 import { Dashboard } from "@/components/dashboard";
 export default function Page() {
   return (
     <>
       <div className="page-label">MY LEARNING</div>
-      <h1>오늘은 어떤 ‘왜’를 탐구할까요?</h1>
-      <p className="lead">작은 관찰이 깊은 이해로 이어지는 나만의 실험 노트.</p>
+      <h1>
+        <LocaleText>{canonical("m0001")}</LocaleText>
+      </h1>
+      <p className="lead">
+        <LocaleText>{canonical("m0002")}</LocaleText>
+      </p>
       <Dashboard />
     </>
   );

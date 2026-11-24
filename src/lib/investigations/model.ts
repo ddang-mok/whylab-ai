@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/i18n/canonical";
 import { defaultConfig, runRC, runDC } from "../experiments/run";
 import type { ExperimentConfig } from "../experiments/types";
 import {
@@ -26,16 +27,20 @@ export function applyTrial(
 ): Parameters {
   const control = s.controls.find((c) => c.id === t.variable);
   if (!control || !control.values.some((o) => o.value === t.value))
-    throw new RangeError("허용되지 않은 조사 변수");
-  if (p[t.variable] === t.value)
-    throw new RangeError("현재와 다른 값을 선택하세요.");
-  return { ...p, [t.variable]: t.value };
+    throw new RangeError(canonical("m1105"));
+  if (p[t.variable] === t.value) throw new RangeError(canonical("m1106"));
+  return {
+    ...p,
+    [t.variable]: t.value,
+  };
 }
 export function resolveParameters(
   s: InvestigationCase,
   history: readonly Trial[],
 ) {
-  return history.reduce((p, t) => applyTrial(s, p, t), { ...s.initial });
+  return history.reduce((p, t) => applyTrial(s, p, t), {
+    ...s.initial,
+  });
 }
 export function caseConfig(
   s: InvestigationCase,
@@ -45,7 +50,7 @@ export function caseConfig(
     Object.keys(p).length !== s.controls.length ||
     s.controls.some((c) => !c.values.some((o) => o.value === p[c.id]))
   )
-    throw new RangeError("조사 조건 범위");
+    throw new RangeError(canonical("m1107"));
   const c = defaultConfig();
   switch (s.id) {
     case "case-01":
@@ -77,12 +82,14 @@ export function caseConfig(
       c.capacitance = 1e-6 * (1 + Number(p.cPercent) / 100);
       break;
     default:
-      throw new RangeError("알 수 없는 사례");
+      throw new RangeError(canonical("m1108"));
   }
   return c;
 }
 export function referenceParameters(s: InvestigationCase): Parameters {
-  const p = { ...s.initial };
+  const p = {
+    ...s.initial,
+  };
   switch (s.id) {
     case "case-01":
       p.probe = 10;
@@ -119,13 +126,13 @@ export function observeCase(s: InvestigationCase, p: Parameters) {
     const fields: ObservationField[] = [
       {
         id: "physical",
-        label: "회로 출력 물리 Vpp",
+        label: canonical("m1109"),
         value: 2 * r.physical.output.peak,
         unit: "V",
       },
       {
         id: "reading",
-        label: s.id === "case-02" ? "입력 전압 읽기 Vpp" : "출력 전압 읽기 Vpp",
+        label: s.id === "case-02" ? canonical("m1110") : canonical("m1111"),
         value:
           s.id === "case-02"
             ? r.acquisition.inputMetrics.vpp
@@ -134,19 +141,19 @@ export function observeCase(s: InvestigationCase, p: Parameters) {
       },
       {
         id: "frequency",
-        label: "물리 주파수",
+        label: canonical("m1112"),
         value: r.acquisition.outputMetrics.frequency,
         unit: "Hz",
       },
       {
         id: "span",
-        label: "화면 파형 높이",
+        label: canonical("m1113"),
         value: r.acquisition.outputMetrics.vpp / config.scope.voltsDiv,
         unit: "div",
       },
       {
         id: "periodDiv",
-        label: "한 주기의 화면 길이",
+        label: canonical("m1114"),
         value:
           r.acquisition.outputMetrics.period === null
             ? null
@@ -155,19 +162,21 @@ export function observeCase(s: InvestigationCase, p: Parameters) {
       },
       {
         id: "trigger",
-        label: "트리거",
-        value: r.acquisition.triggered ? "검출" : "미검출",
+        label: canonical("m1115"),
+        value: r.acquisition.triggered
+          ? canonical("m1116")
+          : canonical("m1117"),
         unit: "",
       },
       {
         id: "gain",
-        label: "출력/입력 이득",
+        label: canonical("m1118"),
         value: r.observedGain,
         unit: "V/V",
       },
       {
         id: "cutoff",
-        label: "회로 모델 차단 주파수",
+        label: canonical("m1119"),
         value: r.theory.cutoff,
         unit: "Hz",
       },
@@ -177,7 +186,7 @@ export function observeCase(s: InvestigationCase, p: Parameters) {
       fields,
       points: r.acquisition.points,
       warning: r.acquisition.points.some((p) => Math.abs(p.output) > 4)
-        ? "파형이 ±4 div 표시 창에서 잘립니다. 물리 전압과 구분하세요."
+        ? canonical("m1120")
         : null,
     };
   }
@@ -185,25 +194,35 @@ export function observeCase(s: InvestigationCase, p: Parameters) {
   const fields: ObservationField[] = [
     {
       id: "physical",
-      label: "회로 실제 출력 전압",
+      label: canonical("m1121"),
       value: r.physical.voltage,
       unit: "V",
     },
     {
       id: "reading",
-      label: "DMM 읽기",
+      label: canonical("m1122"),
       value: r.meter.value,
       unit: r.meter.unit,
     },
     {
       id: "current",
-      label: "회로 실제 전류",
+      label: canonical("m1123"),
       value: r.physical.current * 1000,
       unit: "mA",
     },
-    { id: "state", label: "전원 상태", value: r.physical.state, unit: "" },
+    {
+      id: "state",
+      label: canonical("m1124"),
+      value: r.physical.state,
+      unit: "",
+    },
   ];
-  return { config, fields, points: null, warning: r.meter.warning };
+  return {
+    config,
+    fields,
+    points: null,
+    warning: r.meter.warning,
+  };
 }
 export function materiallyDifferent(
   a: number | string | null,
@@ -223,7 +242,9 @@ export function evidenceSupports(
   const initial = observeCase(s, s.initial).fields.find(
     (f) => f.id === s.primary,
   )!.value;
-  let p = { ...s.initial };
+  let p = {
+    ...s.initial,
+  };
   return history.some((t) => {
     p = applyTrial(s, p, t);
     const next = observeCase(s, p).fields.find(
@@ -234,6 +255,6 @@ export function evidenceSupports(
 }
 export function formatField(f: ObservationField) {
   return f.value === null
-    ? "정보 부족 / 측정 차단"
+    ? canonical("m1125")
     : `${typeof f.value === "number" ? Number(f.value.toPrecision(7)) : f.value}${f.unit ? " " + f.unit : ""}`;
 }

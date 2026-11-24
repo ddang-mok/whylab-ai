@@ -230,5 +230,5 @@ test("tolerance investigation changes one actual component at a time and remains
     fullPage: true,
   });
   await page.goto("/lab/troubleshooting/unknown-case");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByText("페이지를 찾을 수 없습니다.")).toBeVisible();
 });

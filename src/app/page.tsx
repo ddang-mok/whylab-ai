@@ -1,3 +1,5 @@
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText } from "@/components/locale-text";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -17,29 +19,36 @@ export default function Home() {
       <div className="page-label">WHYLAB AI / INTERACTIVE LEARNING</div>
       <section className="hero">
         <div>
-          <span className="eyebrow">호기심을, 과학적 이해로.</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("m0031")}</LocaleText>
+          </span>
           <h1>
-            측정을 넘어,
+            <LocaleText>{canonical("m0032")}</LocaleText>
             <br />
-            <em>‘왜’를 이해하는 실험.</em>
+            <em>
+              <LocaleText>{canonical("m0033")}</LocaleText>
+            </em>
           </h1>
           <p className="tagline">Don't Just Measure. Understand Why.</p>
           <p className="lead">
-            값을 읽는 것과 원리를 아는 것은 다릅니다.
+            <LocaleText>{canonical("m0034")}</LocaleText>
             <br />
-            예측하고, 관찰하고, 근거로 설명하는
+            <LocaleText>{canonical("m0035")}</LocaleText>
             <br />
-            나만의 실험 학습을 시작하세요.
+            <LocaleText>{canonical("m0036")}</LocaleText>
           </p>
           <div className="actions">
             <Link className="button" href="/dashboard">
-              학습 시작하기 <ArrowRight size={17} />
+              <LocaleText>{canonical("m0037")}</LocaleText>
+              <ArrowRight size={17} />
             </Link>
             <a className="text-link" href="#learning">
-              학습 여정 살펴보기 ↓
+              <LocaleText>{canonical("m0038")}</LocaleText>
             </a>
           </div>
-          <p className="caption">전기·전자공학 · 브라우저 기반 개념 실험</p>
+          <p className="caption">
+            <LocaleText>{canonical("m0039")}</LocaleText>
+          </p>
         </div>
         <Waveform />
       </section>
@@ -47,73 +56,96 @@ export default function Home() {
         <div className="section-head">
           <div>
             <span className="eyebrow">THE LEARNING LOOP</span>
-            <h2>결과보다 중요한, 이해의 과정</h2>
+            <h2>
+              <LocaleText>{canonical("m0040")}</LocaleText>
+            </h2>
           </div>
-          <span className="muted">다섯 단계로 연결되는 학습</span>
+          <span className="muted">
+            <LocaleText>{canonical("m0041")}</LocaleText>
+          </span>
         </div>
         <ol className="steps">
-          {ko.steps.map((s, i) => (
-            <li key={s}>
-              <span>0{i + 1}</span>
-              <h3>{s}</h3>
-              <p>
-                {
-                  [
-                    "위험과 보호의 이유를 먼저",
-                    "설정과 측정 원리를 연결",
-                    "가설을 세우고 직접 관찰",
-                    "차이를 비교하고 원인 탐구",
-                    "증거를 나의 언어로 정리",
-                  ][i]
-                }
-              </p>
-            </li>
-          ))}
+          <LocaleText>
+            {ko.steps.map((s, i) => (
+              <li key={s}>
+                <span>
+                  0<LocaleText>{i + 1}</LocaleText>
+                </span>
+                <h3>
+                  <LocaleText>{s}</LocaleText>
+                </h3>
+                <p>
+                  <LocaleText>
+                    {
+                      [
+                        canonical("m0042"),
+                        canonical("m0043"),
+                        canonical("m0044"),
+                        canonical("m0045"),
+                        canonical("m0046"),
+                      ][i]
+                    }
+                  </LocaleText>
+                </p>
+              </li>
+            ))}
+          </LocaleText>
         </ol>
       </section>
       <section className="safety-banner">
         <ShieldCheck />
         <div>
           <span className="eyebrow">SAFETY FIRST</span>
-          <h2>첫 실험은, 안전을 이해하는 것.</h2>
+          <h2>
+            <LocaleText>{canonical("m0047")}</LocaleText>
+          </h2>
           <p>
-            110 V와 220 V를 각각 배우고, 접지와 보호의 의미를 생각해 보세요.
+            <LocaleText>{canonical("m0048")}</LocaleText>
           </p>
           <p className="caption">
-            교육용 분류는 실제 장비 명판을 대신하지 않습니다. 이 학습은 장비
-            안전을 인증하지 않습니다.
+            <LocaleText>{canonical("m0049")}</LocaleText>
           </p>
         </div>
         <Link className="text-link" href="/safety">
-          안전 학습 열기 →
+          <LocaleText>{canonical("m0050")}</LocaleText>
         </Link>
       </section>
       <section>
         <div className="section-head">
           <div>
             <span className="eyebrow">INSTRUMENT ACADEMY</span>
-            <h2>버튼보다 먼저, 원리를.</h2>
+            <h2>
+              <LocaleText>{canonical("m0051")}</LocaleText>
+            </h2>
           </div>
           <Link className="text-link" href="/instruments">
-            전체 보기 →
+            <LocaleText>{canonical("m0052")}</LocaleText>
           </Link>
         </div>
         <div className="grid four">
-          {instruments.map((x, i) => {
-            const Icon = icons[i];
-            return (
-              <Link
-                className="card instrument-card"
-                key={x.id}
-                href={`/instruments/${x.id}`}
-              >
-                <Icon />
-                <h3>{x.name}</h3>
-                <p>{x.quantity}</p>
-                <span className="text-link">개념 살펴보기 ↗</span>
-              </Link>
-            );
-          })}
+          <LocaleText>
+            {instruments.map((x, i) => {
+              const Icon = icons[i];
+              return (
+                <Link
+                  className="card instrument-card"
+                  key={x.id}
+                  href={`/instruments/${x.id}`}
+                >
+                  <Icon />
+                  <h3>
+                    <LocaleText>{x.name}</LocaleText>
+                  </h3>
+                  <p>
+                    <LocaleText>{x.quantity}</LocaleText>
+                  </p>
+                  <span className="text-link">
+                    <LocaleText>{canonical("m0053")}</LocaleText>
+                  </span>
+                </Link>
+              );
+            })}
+          </LocaleText>
         </div>
       </section>
     </>

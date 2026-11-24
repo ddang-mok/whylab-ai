@@ -30,7 +30,7 @@ test("all navigation and instrument destinations work", async ({ page }) => {
     await expect(page.locator("h1")).toHaveText(name);
   }
   await page.goto("/instruments/not-real");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByText("페이지를 찾을 수 없습니다.")).toBeVisible();
 });
 test("only successful concept checks persist and progress survives reload", async ({
   page,

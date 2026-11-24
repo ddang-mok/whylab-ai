@@ -1,10 +1,16 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
+import { useLocale } from "next-intl";
+import { translate } from "@/lib/i18n/translate";
 import { useState } from "react";
 import { allFacts, knowledgeRegistry } from "@/lib/knowledge/registry";
 import { glossary } from "@/lib/knowledge/glossary";
 import { hasVerifiedEvidence } from "@/lib/knowledge/verification";
 import { FactCard } from "./instrument-knowledge";
 export function KnowledgeExplorer() {
+  const locale = useLocale() === "en" ? "en" : "ko";
   const [model, setModel] = useState("all");
   const [status, setStatus] = useState("all");
   const [query, setQuery] = useState("");
@@ -15,7 +21,7 @@ export function KnowledgeExplorer() {
       (status === "all" || (status === "verified") === hasVerifiedEvidence(f)),
   );
   const terms = glossary.filter((t) =>
-    `${t.english} ${t.korean} ${t.explanationKo}`
+    `${t.english} ${translate(t.korean, locale)} ${translate(t.explanationKo, locale)} ${translate(t.limitationKo, locale)}`
       .toLowerCase()
       .includes(query.toLowerCase()),
   );
@@ -23,86 +29,127 @@ export function KnowledgeExplorer() {
     <>
       <section id="knowledge">
         <div className="section-head">
-          <h2>계측기 지식 레지스트리</h2>
+          <h2>
+            <LocaleText>{canonical("m0543")}</LocaleText>
+          </h2>
           <span className="muted">
-            공식 검증 {verified} / {allFacts.length}
+            <LocaleText>{canonical("m0544")}</LocaleText>
+            <LocaleText>{verified}</LocaleText> /{" "}
+            <LocaleText>{allFacts.length}</LocaleText>
           </span>
         </div>
         <div className="notice">
-          공식 원문 접근이 네트워크 정책의 CONNECT 403으로 차단되어 현재 모델별
-          사양은 미검증입니다. 문서명·개정·절·검증일은 확인 전까지 비워 두며,
-          수치 범위를 실제 사양으로 노출하지 않습니다. 제품 자료 탐색 링크는
-          경로 후보이며 유효성이 확인된 문서 인용이 아닙니다.
+          <LocaleText>{canonical("m0545")}</LocaleText>
         </div>
         <div className="knowledge-filters">
           <label>
-            계측기
-            <select
-              aria-label="계측기"
-              value={model}
-              onChange={(e) => setModel(e.target.value)}
-            >
-              <option value="all">모든 계측기</option>
-              {Object.values(knowledgeRegistry).map((p) => (
-                <option key={p.referenceModel} value={p.referenceModel}>
-                  {p.publicCategory}
+            <LocaleText>{canonical("m0546")}</LocaleText>
+            <LocaleAttributes>
+              <select
+                aria-label={canonical("m0546")}
+                value={model}
+                onChange={(e) => setModel(e.target.value)}
+              >
+                <option value="all">
+                  <LocaleText>{canonical("m0547")}</LocaleText>
                 </option>
-              ))}
-            </select>
+                <LocaleText>
+                  {Object.values(knowledgeRegistry).map((p) => (
+                    <option key={p.referenceModel} value={p.referenceModel}>
+                      <LocaleText>{p.publicCategory}</LocaleText>
+                    </option>
+                  ))}
+                </LocaleText>
+              </select>
+            </LocaleAttributes>
           </label>
           <label>
-            검증 상태
-            <select
-              aria-label="검증 상태"
-              value={status}
-              onChange={(e) => setStatus(e.target.value)}
-            >
-              <option value="all">전체</option>
-              <option value="verified">공식 검증 완료</option>
-              <option value="unverified">미검증</option>
-            </select>
+            <LocaleText>{canonical("m0548")}</LocaleText>
+            <LocaleAttributes>
+              <select
+                aria-label={canonical("m0548")}
+                value={status}
+                onChange={(e) => setStatus(e.target.value)}
+              >
+                <option value="all">
+                  <LocaleText>{canonical("m0549")}</LocaleText>
+                </option>
+                <option value="verified">
+                  <LocaleText>{canonical("m0550")}</LocaleText>
+                </option>
+                <option value="unverified">
+                  <LocaleText>{canonical("m0551")}</LocaleText>
+                </option>
+              </select>
+            </LocaleAttributes>
           </label>
         </div>
         <p aria-live="polite" className="caption">
-          표시 항목 {facts.length}개
+          <LocaleText>{canonical("m0552")}</LocaleText>
+          <LocaleText>{facts.length}</LocaleText>
+          <LocaleText>{canonical("m0553")}</LocaleText>
         </p>
         <div className="grid two">
-          {facts.map((f) => (
-            <FactCard key={f.id} fact={f} />
-          ))}
+          <LocaleText>
+            {facts.map((f) => (
+              <FactCard key={f.id} fact={f} />
+            ))}
+          </LocaleText>
         </div>
-        {facts.length === 0 && (
-          <div className="empty">
-            해당 조건의 항목이 없습니다. 검증 완료 사양은 공식 원문 확인 후에만
-            등록합니다.
-          </div>
-        )}
+        <LocaleText>
+          {facts.length === 0 && (
+            <div className="empty">
+              <LocaleText>{canonical("m0554")}</LocaleText>
+            </div>
+          )}
+        </LocaleText>
       </section>
       <section id="glossary">
-        <h2>한국어 교육 용어집</h2>
+        <h2>
+          <LocaleText>{canonical("m0555")}</LocaleText>
+        </h2>
         <p className="caption">
-          일반 원리 설명이며 특정 장비의 지원 기능을 증명하지 않습니다.
+          <LocaleText>{canonical("m0556")}</LocaleText>
         </p>
         <label>
-          용어 검색
-          <input
-            type="search"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="예: 분해능, RMS, 부하 기준"
-          />
+          <LocaleText>{canonical("m0557")}</LocaleText>
+          <LocaleAttributes>
+            <input
+              type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={canonical("m0558")}
+            />
+          </LocaleAttributes>
         </label>
         <div className="grid two">
-          {terms.map((t) => (
-            <article className="card" key={t.id}>
-              <span className="eyebrow">{t.english}</span>
-              <h3>{t.korean}</h3>
-              <p>{t.explanationKo}</p>
-              <p className="caption">주의: {t.limitationKo}</p>
-            </article>
-          ))}
+          <LocaleText>
+            {terms.map((t) => (
+              <article className="card" key={t.id}>
+                <span className="eyebrow">
+                  <LocaleText>{t.english}</LocaleText>
+                </span>
+                <h3>
+                  <LocaleText>{t.korean}</LocaleText>
+                </h3>
+                <p>
+                  <LocaleText>{t.explanationKo}</LocaleText>
+                </p>
+                <p className="caption">
+                  <LocaleText>{canonical("m0559")}</LocaleText>
+                  <LocaleText>{t.limitationKo}</LocaleText>
+                </p>
+              </article>
+            ))}
+          </LocaleText>
         </div>
-        {terms.length === 0 && <p role="status">일치하는 용어가 없습니다.</p>}
+        <LocaleText>
+          {terms.length === 0 && (
+            <p role="status">
+              <LocaleText>{canonical("m0560")}</LocaleText>
+            </p>
+          )}
+        </LocaleText>
       </section>
     </>
   );

@@ -1,4 +1,8 @@
 "use client";
+
+import { LanguageSwitcher } from "./language-switcher";
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
@@ -16,13 +20,13 @@ import {
 } from "lucide-react";
 import { LearningProvider } from "./learning-provider";
 const nav = [
-  ["/dashboard", "대시보드", LayoutDashboard],
-  ["/safety", "안전 아카데미", ShieldCheck],
+  ["/dashboard", canonical("m0711"), LayoutDashboard],
+  ["/safety", canonical("m0712"), ShieldCheck],
   ["/prelab", "Pre-Lab Preview", FlaskConical],
-  ["/lab/breadboard", "브레드보드 연습", CircuitBoard],
-  ["/instruments", "계측기 아카데미", Activity],
-  ["/lab", "가상 실험실", Cpu],
-  ["/reflection", "AI 성찰", MessageSquare],
+  ["/lab/breadboard", canonical("m0713"), CircuitBoard],
+  ["/instruments", canonical("m0714"), Activity],
+  ["/lab", canonical("m0715"), Cpu],
+  ["/reflection", canonical("m0716"), MessageSquare],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -50,7 +54,7 @@ export function Shell({ children }: { children: ReactNode }) {
   return (
     <LearningProvider>
       <a className="skip" href="#main">
-        본문으로 건너뛰기
+        <LocaleText>{canonical("m0717")}</LocaleText>
       </a>
       <div className="app-shell">
         <aside className="sidebar">
@@ -58,59 +62,82 @@ export function Shell({ children }: { children: ReactNode }) {
             <FlaskConical />
             WhyLab<span>AI</span>
           </Link>
-          <div className="workspace-label">나의 학습 공간</div>
-          <nav aria-label="주요 메뉴">
-            {nav.map(([href, name, Icon]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={href === activeHref ? "page" : undefined}
-              >
-                <Icon size={18} />
-                {name}
-                {href === "/lab" && (
-                  <span className="mini" aria-hidden="true">
-                    VIRTUAL
-                  </span>
-                )}
-              </Link>
-            ))}
-          </nav>
+          <div className="workspace-label">
+            <LocaleText>{canonical("m0718")}</LocaleText>
+          </div>
+          <LocaleAttributes>
+            <nav aria-label={canonical("m0719")}>
+              <LocaleText>
+                {nav.map(([href, name, Icon]) => (
+                  <Link
+                    key={href}
+                    href={href}
+                    aria-current={href === activeHref ? "page" : undefined}
+                  >
+                    <Icon size={18} />
+                    <LocaleText>{name}</LocaleText>
+                    <LocaleText>
+                      {href === "/lab" && (
+                        <span className="mini" aria-hidden="true">
+                          VIRTUAL
+                        </span>
+                      )}
+                    </LocaleText>
+                  </Link>
+                ))}
+              </LocaleText>
+            </nav>
+          </LocaleAttributes>
           <p className="mobile-nav-hint">
-            메뉴를 좌우로 넘겨 더 볼 수 있어요 →
+            <LocaleText>{canonical("m0720")}</LocaleText>
           </p>
           <div className="sidebar-note">
             <ShieldCheck size={22} />
-            <strong>이해가 먼저, 실험은 그다음.</strong>
+            <strong>
+              <LocaleText>{canonical("m0721")}</LocaleText>
+            </strong>
             <p>
-              실제 계측기 연결 없음
+              <LocaleText>{canonical("m0722")}</LocaleText>
               <br />
-              안전한 개념 학습을 위한 공간
+              <LocaleText>{canonical("m0723")}</LocaleText>
             </p>
             <Link href="/safety">
-              안전 원칙 살펴보기 <ArrowUpRight size={14} />
+              <LocaleText>{canonical("m0724")}</LocaleText>
+              <ArrowUpRight size={14} />
             </Link>
           </div>
           <button className="theme-button" onClick={toggle}>
-            {dark ? <Sun size={18} /> : <Moon size={18} />}{" "}
-            {dark ? "라이트 모드" : "다크 모드"}
+            <LocaleText>
+              {dark ? <Sun size={18} /> : <Moon size={18} />}
+            </LocaleText>
+            <LocaleText> </LocaleText>
+            <LocaleText>
+              {dark ? canonical("m0725") : canonical("m0726")}
+            </LocaleText>
           </button>
         </aside>
         <div className="main-shell">
           <header className="topbar">
             <span>
-              전기·전자공학 <span className="crumb">/ 학습 워크스페이스</span>
+              <LocaleText>{canonical("m0727")}</LocaleText>
+              <span className="crumb">
+                <LocaleText>{canonical("m0728")}</LocaleText>
+              </span>
             </span>
+            <LanguageSwitcher />
             <span className="status">
-              <i aria-hidden="true" />이 기기에 기록 저장
+              <i aria-hidden="true" />
+              <LocaleText>{canonical("m0729")}</LocaleText>
             </span>
           </header>
           <main id="main" tabIndex={-1}>
-            {children}
+            <LocaleText>{children}</LocaleText>
           </main>
           <footer>
             <span>WhyLab AI · Don't Just Measure. Understand Why.</span>
-            <Link href="/references">모델 가정 및 참고 자료 ↗</Link>
+            <Link href="/references">
+              <LocaleText>{canonical("m0730")}</LocaleText>
+            </Link>
           </footer>
         </div>
       </div>

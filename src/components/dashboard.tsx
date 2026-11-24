@@ -1,4 +1,7 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -26,23 +29,36 @@ export function Dashboard() {
         }),
       );
   }, [state, ready]);
-  if (!ready || !overview) return <p role="status">학습 기록을 불러오는 중…</p>;
+  if (!ready || !overview)
+    return (
+      <p role="status">
+        <LocaleText>{canonical("m0143")}</LocaleText>
+      </p>
+    );
   const count = overview.lessons + overview.completed;
   return (
     <>
       <section className="continue-card" aria-labelledby="continue-title">
         <div>
-          <span className="eyebrow">CONTINUE LEARNING · 다음 한 걸음</span>
-          <h2 id="continue-title">{overview.next.title}</h2>
-          <p>{overview.next.description}</p>
+          <span className="eyebrow">
+            <LocaleText>{canonical("m0144")}</LocaleText>
+          </span>
+          <h2 id="continue-title">
+            <LocaleText>{overview.next.title}</LocaleText>
+          </h2>
+          <p>
+            <LocaleText>{overview.next.description}</LocaleText>
+          </p>
           <Link className="button" href={overview.next.href}>
-            {overview.next.action}
+            <LocaleText>{overview.next.action}</LocaleText>
             <ArrowRight size={17} />
           </Link>
         </div>
         <div className="continue-art" aria-hidden="true">
           <FlaskConical size={52} />
-          <span>예측 → 관찰 → 이해</span>
+          <span>
+            <LocaleText>{canonical("m0145")}</LocaleText>
+          </span>
           <div className="continue-wave">∿∿∿</div>
         </div>
       </section>
@@ -50,147 +66,218 @@ export function Dashboard() {
         <Link className="quick-action" href="/lab/experiments">
           <Plus />
           <span>
-            <strong>새 실험 시작</strong>
-            <small>RC 필터 또는 옴의 법칙</small>
+            <strong>
+              <LocaleText>{canonical("m0146")}</LocaleText>
+            </strong>
+            <small>
+              <LocaleText>{canonical("m0147")}</LocaleText>
+            </small>
           </span>
           <ArrowRight />
         </Link>
         <Link className="quick-action" href="/prelab">
           <FileUp />
           <span>
-            <strong>회로 자료 올리기</strong>
-            <small>관찰과 추정을 구분해요</small>
+            <strong>
+              <LocaleText>{canonical("m0148")}</LocaleText>
+            </strong>
+            <small>
+              <LocaleText>{canonical("m0149")}</LocaleText>
+            </small>
           </span>
           <ArrowRight />
         </Link>
       </div>
-      <section aria-label="실제 학습 기록">
-        <div className="section-head">
-          <h2>내가 쌓은 학습 기록</h2>
-          <span className="muted">이 브라우저에 저장된 기록</span>
-        </div>
-        <div className="stats student-stats">
-          <div className="card">
-            <ShieldCheck size={20} />
-            <span className="eyebrow">안전 개념 확인</span>
-            <strong>
-              {overview.lessons}
-              <small> / {safetyLessons.length}</small>
-            </strong>
-            <p>성공한 개념 확인만 집계합니다.</p>
+      <LocaleAttributes>
+        <section aria-label={canonical("m0150")}>
+          <div className="section-head">
+            <h2>
+              <LocaleText>{canonical("m0151")}</LocaleText>
+            </h2>
+            <span className="muted">
+              <LocaleText>{canonical("m0152")}</LocaleText>
+            </span>
           </div>
-          <div className="card">
-            <FlaskConical size={20} />
-            <span className="eyebrow">통합 실험 실행</span>
-            <strong>
-              {overview.recordedRuns.length}
-              <small> / 2</small>
-            </strong>
-            <p>RC·DC의 저장된 실행 조건 기준</p>
+          <div className="stats student-stats">
+            <div className="card">
+              <ShieldCheck size={20} />
+              <span className="eyebrow">
+                <LocaleText>{canonical("m0153")}</LocaleText>
+              </span>
+              <strong>
+                <LocaleText>{overview.lessons}</LocaleText>
+                <small>
+                  {" "}
+                  / <LocaleText>{safetyLessons.length}</LocaleText>
+                </small>
+              </strong>
+              <p>
+                <LocaleText>{canonical("m0154")}</LocaleText>
+              </p>
+            </div>
+            <div className="card">
+              <FlaskConical size={20} />
+              <span className="eyebrow">
+                <LocaleText>{canonical("m0155")}</LocaleText>
+              </span>
+              <strong>
+                <LocaleText>{overview.recordedRuns.length}</LocaleText>
+                <small> / 2</small>
+              </strong>
+              <p>
+                <LocaleText>{canonical("m0156")}</LocaleText>
+              </p>
+            </div>
+            <div className="card">
+              <BookOpen size={20} />
+              <span className="eyebrow">
+                <LocaleText>{canonical("m0157")}</LocaleText>
+              </span>
+              <strong>
+                <LocaleText>{state.reflections.length}</LocaleText>
+                <small>
+                  <LocaleText>{canonical("m0158")}</LocaleText>
+                </small>
+              </strong>
+              <p>
+                <LocaleText>{canonical("m0159")}</LocaleText>
+              </p>
+            </div>
           </div>
-          <div className="card">
-            <BookOpen size={20} />
-            <span className="eyebrow">나의 성찰</span>
-            <strong>
-              {state.reflections.length}
-              <small> 개</small>
-            </strong>
-            <p>본인이 작성하고 저장한 노트</p>
+          <div className="progress-summary">
+            <label htmlFor="learning-progress">
+              <LocaleText>{canonical("m0160")}</LocaleText>
+              <LocaleText>{count}</LocaleText> /{" "}
+              <LocaleText>{safetyLessons.length + 3}</LocaleText>
+            </label>
+            <progress
+              id="learning-progress"
+              value={count}
+              max={safetyLessons.length + 3}
+            />
+            <p className="caption">
+              <LocaleText>{canonical("m0161")}</LocaleText>
+            </p>
           </div>
-        </div>
-        <div className="progress-summary">
-          <label htmlFor="learning-progress">
-            기록된 학습 완료 {count} / {safetyLessons.length + 3}
-          </label>
-          <progress
-            id="learning-progress"
-            value={count}
-            max={safetyLessons.length + 3}
-          />
-          <p className="caption">
-            안전 수업 6개 + 기초·통합 실험 3개 기준입니다. 탐색한 페이지나
-            배치한 부품을 완료로 세지 않습니다. 실제 장비 안전 승인이나 성적이
-            아닙니다.
-          </p>
-        </div>
-      </section>
+        </section>
+      </LocaleAttributes>
       <LearningJourney />
       <section>
         <div className="section-head">
-          <h2>필요한 학습 바로 찾기</h2>
+          <h2>
+            <LocaleText>{canonical("m0162")}</LocaleText>
+          </h2>
           <Link className="text-link" href="/reflection">
-            AI 성찰·나의 노트 →
+            <LocaleText>{canonical("m0163")}</LocaleText>
           </Link>
         </div>
         <div className="grid three module-cards">
-          {moduleRegistry.map((m) => (
-            <Link className="card" href={m.href} key={m.id}>
-              <span className="eyebrow">
-                {m.id === "electrical-safety"
-                  ? "먼저 이해하기"
-                  : m.id === "prelab-preview"
-                    ? "자료와 질문"
-                    : "직접 탐구하기"}
-              </span>
-              <h3>{m.title}</h3>
-              <p>
-                {m.id === "electrical-safety"
-                  ? `${overview.lessons}/6 학습 완료`
-                  : m.id === "dc-resistor"
-                    ? "예측부터 성찰까지 가상으로"
-                    : m.id === "breadboard-tutor"
-                      ? "연결을 확인하며 RC 회로 조립"
+          <LocaleText>
+            {moduleRegistry.map((m) => (
+              <Link className="card" href={m.href} key={m.id}>
+                <span className="eyebrow">
+                  <LocaleText>
+                    {m.id === "electrical-safety"
+                      ? canonical("m0164")
                       : m.id === "prelab-preview"
-                        ? "PDF·이미지에서 보이는 정보 확인"
-                        : "네 계측기의 설정과 관측 비교"}
-              </p>
-              <span className="text-link">학습 열기 →</span>
-            </Link>
-          ))}
-        </div>
-      </section>
-      {overview.recordedRuns.length > 0 && (
-        <section>
-          <h2>다시 살펴볼 실험</h2>
-          <div className="grid two">
-            {overview.recordedRuns.map((e) => (
-              <Link
-                className="card"
-                href={`/lab/experiments/${e.id}`}
-                key={e.id}
-              >
-                <span className="pill">시뮬레이션 실행 기록</span>
-                <h3>{e.title}</h3>
+                        ? canonical("m0165")
+                        : canonical("m0166")}
+                  </LocaleText>
+                </span>
+                <h3>
+                  <LocaleText>{m.title}</LocaleText>
+                </h3>
                 <p>
-                  {e.state.saved
-                    ? "학생 성찰 저장됨"
-                    : "실행 결과를 분석하고 나의 설명을 남겨 보세요."}
+                  <LocaleText>
+                    {m.id === "electrical-safety"
+                      ? canonical("m0167", {
+                          p0: overview.lessons,
+                        })
+                      : m.id === "dc-resistor"
+                        ? canonical("m0168")
+                        : m.id === "breadboard-tutor"
+                          ? canonical("m0169")
+                          : m.id === "prelab-preview"
+                            ? canonical("m0170")
+                            : canonical("m0171")}
+                  </LocaleText>
                 </p>
-                <span className="text-link">기록 이어보기 →</span>
+                <span className="text-link">
+                  <LocaleText>{canonical("m0172")}</LocaleText>
+                </span>
               </Link>
             ))}
-          </div>
-        </section>
-      )}
-      <section>
-        <h2>이전 성찰 세션</h2>
-        {state.reflections.length ? (
-          state.reflections.slice(0, 3).map((s) => (
-            <article className="card" key={s.id}>
-              <span className="eyebrow">자기 성찰 · AI 평가 아님</span>
-              <h3>{s.hypothesis}</h3>
-              <p>{s.conclusion}</p>
-              <Link href="/reflection" className="text-link">
-                기록 보기 →
-              </Link>
-            </article>
-          ))
-        ) : (
-          <div className="empty">
-            아직 저장한 성찰이 없습니다. 실험 후 관찰과 근거를 남겨 보세요.
-            <Link href="/reflection">성찰 작성하기 →</Link>
-          </div>
+          </LocaleText>
+        </div>
+      </section>
+      <LocaleText>
+        {overview.recordedRuns.length > 0 && (
+          <section>
+            <h2>
+              <LocaleText>{canonical("m0173")}</LocaleText>
+            </h2>
+            <div className="grid two">
+              <LocaleText>
+                {overview.recordedRuns.map((e) => (
+                  <Link
+                    className="card"
+                    href={`/lab/experiments/${e.id}`}
+                    key={e.id}
+                  >
+                    <span className="pill">
+                      <LocaleText>{canonical("m0174")}</LocaleText>
+                    </span>
+                    <h3>
+                      <LocaleText>{e.title}</LocaleText>
+                    </h3>
+                    <p>
+                      <LocaleText>
+                        {e.state.saved
+                          ? canonical("m0175")
+                          : canonical("m0176")}
+                      </LocaleText>
+                    </p>
+                    <span className="text-link">
+                      <LocaleText>{canonical("m0177")}</LocaleText>
+                    </span>
+                  </Link>
+                ))}
+              </LocaleText>
+            </div>
+          </section>
         )}
+      </LocaleText>
+      <section>
+        <h2>
+          <LocaleText>{canonical("m0178")}</LocaleText>
+        </h2>
+        <LocaleText verbatim>
+          {state.reflections.length ? (
+            state.reflections.slice(0, 3).map((s) => (
+              <article className="card" key={s.id}>
+                <span className="eyebrow">
+                  <LocaleText>{canonical("m0179")}</LocaleText>
+                </span>
+                <h3>
+                  <LocaleText verbatim>{s.hypothesis}</LocaleText>
+                </h3>
+                <p>
+                  <LocaleText verbatim>{s.conclusion}</LocaleText>
+                </p>
+                <Link href="/reflection" className="text-link">
+                  <LocaleText>{canonical("m0180")}</LocaleText>
+                </Link>
+              </article>
+            ))
+          ) : (
+            <div className="empty">
+              <LocaleText>{canonical("m0181")}</LocaleText>
+              <Link href="/reflection">
+                <LocaleText>{canonical("m0182")}</LocaleText>
+              </Link>
+            </div>
+          )}
+        </LocaleText>
       </section>
     </>
   );

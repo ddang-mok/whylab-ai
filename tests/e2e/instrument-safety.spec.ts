@@ -128,5 +128,5 @@ test("mobile routes and direct instrument entry expose the learning path", async
     ).toBe(true);
   }
   await page.goto("/safety/instruments/not-real");
-  await expect(page.getByText("This page could not be found.")).toBeVisible();
+  await expect(page.getByText("페이지를 찾을 수 없습니다.")).toBeVisible();
 });

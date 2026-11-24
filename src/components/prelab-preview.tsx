@@ -1,4 +1,7 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
@@ -61,9 +64,7 @@ export function PrelabPreview() {
       selected.size > MAX_FILE_BYTES ||
       selected.name.length > 180
     ) {
-      setError(
-        "PDF·PNG·JPEG·WebP 파일을 2 MiB 이하로 선택하세요. SVG·빈 파일은 지원하지 않습니다.",
-      );
+      setError(canonical("m0580"));
       return;
     }
     setFile(selected);
@@ -76,8 +77,14 @@ export function PrelabPreview() {
     try {
       const r = await fetch("/api/tutor/session", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ username, password, consent: true }),
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username,
+          password,
+          consent: true,
+        }),
         signal: AbortSignal.timeout(20000),
       });
       if (!r.ok) throw new Error();
@@ -86,9 +93,7 @@ export function PrelabPreview() {
       setCsrf(d.csrf);
       setPassword("");
     } catch {
-      setError(
-        "인증하지 못했습니다. 발급받은 학습 계정과 요청 제한을 확인하세요. 직접 관찰 모드는 계속 사용할 수 있습니다.",
-      );
+      setError(canonical("m0581"));
     } finally {
       setBusy(false);
     }
@@ -107,7 +112,10 @@ export function PrelabPreview() {
       });
       const r = await fetch("/api/tutor/prelab", {
         method: "POST",
-        headers: { "Content-Type": "application/json", "x-tutor-csrf": csrf },
+        headers: {
+          "Content-Type": "application/json",
+          "x-tutor-csrf": csrf,
+        },
         body: JSON.stringify({
           name: file.name,
           mime: file.type,
@@ -125,9 +133,7 @@ export function PrelabPreview() {
       setCircuit(extracted.circuit);
       setMode("online");
     } catch {
-      setError(
-        "AI 분석을 완료하지 못했습니다. 파일·인증·요청 제한·API 설정을 확인하세요. 추출 결과를 만들지 않았습니다. 직접 관찰 정보를 입력해 계속할 수 있습니다.",
-      );
+      setError(canonical("m0582"));
     } finally {
       setBusy(false);
     }
@@ -137,365 +143,472 @@ export function PrelabPreview() {
   return (
     <>
       <div className="page-label">PRE-LAB PREVIEW</div>
-      <h1>만들기 전에, 회로의 의미부터.</h1>
+      <h1>
+        <LocaleText>{canonical("m0583")}</LocaleText>
+      </h1>
       <p className="lead">
-        PDF·회로도·브레드보드 사진에서 보이는 정보와 추정을 나누고, 실험 전
-        질문을 준비합니다.
+        <LocaleText>{canonical("m0584")}</LocaleText>
       </p>
-      <ol className="upload-steps" aria-label="자료 검토 순서">
-        <li aria-current={!file ? "step" : undefined}>
-          <span>1</span>자료 선택
-        </li>
-        <li aria-current={file && !analysis ? "step" : undefined}>
-          <span>2</span>관찰·추정 비교
-        </li>
-        <li aria-current={analysis ? "step" : undefined}>
-          <span>3</span>질문 확인 후 가상 학습
-        </li>
-      </ol>
+      <LocaleAttributes>
+        <ol className="upload-steps" aria-label={canonical("m0585")}>
+          <li aria-current={!file ? "step" : undefined}>
+            <span>1</span>
+            <LocaleText>{canonical("m0586")}</LocaleText>
+          </li>
+          <li aria-current={file && !analysis ? "step" : undefined}>
+            <span>2</span>
+            <LocaleText>{canonical("m0587")}</LocaleText>
+          </li>
+          <li aria-current={analysis ? "step" : undefined}>
+            <span>3</span>
+            <LocaleText>{canonical("m0588")}</LocaleText>
+          </li>
+        </ol>
+      </LocaleAttributes>
       <div className="notice">
-        <strong>교육용 사전 검토 · 안전 검사나 실험 허가가 아닙니다</strong>
+        <strong>
+          <LocaleText>{canonical("m0589")}</LocaleText>
+        </strong>
         <p>
-          흐린 이미지·복잡한 회로·숨겨진 연결은 확인할 수 없습니다. 실제
-          측정값·장비 정격·보호 성능을 사진에서 만들어내지 않습니다. 아래
-          측정점은 가상 개념 안내이며 실제 활선 측정 지침이 아닙니다.
+          <LocaleText>{canonical("m0590")}</LocaleText>
         </p>
       </div>
-      {error && (
-        <p role="alert" aria-label="사전 검토 안내">
-          {error}
-        </p>
-      )}
+      <LocaleText>
+        {error && (
+          <LocaleAttributes>
+            <p role="alert" aria-label={canonical("m0591")}>
+              <LocaleText>{error}</LocaleText>
+            </p>
+          </LocaleAttributes>
+        )}
+      </LocaleText>
       <div className="grid two">
         <section className="card">
-          <h2>1. 자료 올리기</h2>
+          <h2>
+            <LocaleText>{canonical("m0592")}</LocaleText>
+          </h2>
           <label className="upload-zone">
-            <strong>회로 자료를 선택하세요</strong>
-            <span>PDF · 회로도 이미지 · 브레드보드 사진</span>
-            회로 PDF 또는 이미지
-            <input
-              aria-label="회로 파일"
-              type="file"
-              accept="application/pdf,image/png,image/jpeg,image/webp"
-              disabled={busy}
-              onChange={(e) => {
-                void upload(e.target.files?.[0] ?? null);
-                e.target.value = "";
-              }}
-            />
+            <strong>
+              <LocaleText>{canonical("m0593")}</LocaleText>
+            </strong>
+            <span>
+              <LocaleText>{canonical("m0594")}</LocaleText>
+            </span>
+            <LocaleText>{canonical("m0595")}</LocaleText>
+            <LocaleAttributes>
+              <input
+                aria-label={canonical("m0596")}
+                type="file"
+                accept="application/pdf,image/png,image/jpeg,image/webp"
+                disabled={busy}
+                onChange={(e) => {
+                  void upload(e.target.files?.[0] ?? null);
+                  e.target.value = "";
+                }}
+              />
+            </LocaleAttributes>
           </label>
           <p className="caption">
-            최대 2 MiB · 단순 회로 하나가 보이는 자료를 사용하세요. PDF는 첫
-            페이지 분석을 요청하며 원본 문서 전체가 전송됩니다. 암호화·복잡한
-            다중 페이지 자료는 지원하지 않습니다. 파일은 서버에 보관하지
-            않습니다.
+            <LocaleText>{canonical("m0597")}</LocaleText>
           </p>
-          {file && (
-            <>
-              <p>
-                선택한 자료: {file.name} · {(file.size / 1024).toFixed(1)} KiB
-              </p>
-              {file.type.startsWith("image/") ? (
-                <figure>
-                  <img
-                    className="prelab-image"
-                    src={url}
-                    alt="사용자가 업로드한 회로 자료 · 분석 결과 아님"
-                  />
-                </figure>
-              ) : (
+          <LocaleText verbatim>
+            {file && (
+              <>
                 <p>
-                  <a
-                    className="text-link"
-                    href={url}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    선택한 PDF를 브라우저에서 열기 ↗
-                  </a>
+                  <LocaleText>{canonical("m0598")}</LocaleText>
+                  <LocaleText verbatim>{file.name}</LocaleText> ·{" "}
+                  <LocaleText verbatim>
+                    {(file.size / 1024).toFixed(1)}
+                  </LocaleText>{" "}
+                  KiB
                 </p>
-              )}
-              <button
-                className="text-button"
+                <LocaleText>
+                  {file.type.startsWith("image/") ? (
+                    <figure>
+                      <LocaleAttributes>
+                        <img
+                          className="prelab-image"
+                          src={url}
+                          alt={canonical("m0599")}
+                        />
+                      </LocaleAttributes>
+                    </figure>
+                  ) : (
+                    <p>
+                      <a
+                        className="text-link"
+                        href={url}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        <LocaleText>{canonical("m0600")}</LocaleText>
+                      </a>
+                    </p>
+                  )}
+                </LocaleText>
+                <button
+                  className="text-button"
+                  disabled={busy}
+                  onClick={() => {
+                    setFile(null);
+                    resetResult();
+                  }}
+                >
+                  <LocaleText>{canonical("m0601")}</LocaleText>
+                </button>
+              </>
+            )}
+          </LocaleText>
+          <label>
+            <LocaleText>{canonical("m0602")}</LocaleText>
+            <LocaleAttributes>
+              <textarea
+                aria-label={canonical("m0603")}
+                maxLength={2000}
                 disabled={busy}
-                onClick={() => {
-                  setFile(null);
+                value={notes}
+                onChange={(e) => {
+                  setNotes(e.target.value);
                   resetResult();
                 }}
-              >
-                자료 제거
-              </button>
-            </>
-          )}
-          <label>
-            관찰·불명확한 점
-            <textarea
-              aria-label="회로 관찰 메모"
-              maxLength={2000}
-              disabled={busy}
-              value={notes}
-              onChange={(e) => {
-                setNotes(e.target.value);
-                resetResult();
-              }}
-              placeholder="보이는 소자, 전원 종류, 읽기 어려운 값, 궁금한 연결을 적으세요. 개인정보·비공개 문서는 올리지 마세요."
-            />
+                placeholder={canonical("m0604")}
+              />
+            </LocaleAttributes>
           </label>
         </section>
         <section className="card">
-          <h2>2. 분석 방식 선택</h2>
+          <h2>
+            <LocaleText>{canonical("m0605")}</LocaleText>
+          </h2>
           <p className="notice">
-            {available
-              ? "온라인 AI 시각 추정은 인증·전송 동의 후 사용할 수 있습니다."
-              : "오프라인 직접 관찰 모드 · 자동 이미지/PDF 추출은 실행되지 않습니다."}
+            <LocaleText>
+              {available ? canonical("m0606") : canonical("m0607")}
+            </LocaleText>
           </p>
-          {available && (
-            <>
-              <label className="option">
-                <input
-                  type="checkbox"
-                  disabled={busy}
-                  checked={consent}
-                  onChange={(e) => {
-                    setConsent(e.target.checked);
-                    if (!e.target.checked) setCsrf("");
-                  }}
-                />
-                선택한 파일 전체와 메모를 외부 OpenAI API로 전송하는 데
-                동의합니다.
-              </label>
-              <p className="caption">
-                제공자 데이터 처리 정책이 적용됩니다. API 키·비밀번호는 분석
-                문맥에 포함하지 않습니다.
-              </p>
-              {!csrf ? (
-                <form onSubmit={login}>
-                  <label>
-                    학습 계정
-                    <input
-                      aria-label="미리보기 학습 계정"
-                      autoComplete="username"
-                      value={username}
-                      maxLength={32}
-                      onChange={(e) => setUsername(e.target.value)}
-                    />
-                  </label>
-                  <label>
-                    비밀번호
-                    <input
-                      aria-label="미리보기 비밀번호"
-                      type="password"
-                      autoComplete="current-password"
-                      value={password}
-                      maxLength={128}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
-                  </label>
-                  <button
-                    className="button secondary"
-                    disabled={busy || !consent || !username || !password}
-                  >
-                    미리보기 인증
-                  </button>
-                </form>
-              ) : (
-                <button
-                  className="button"
-                  disabled={busy || !file || !consent}
-                  onClick={() => void analyze()}
-                >
-                  AI로 보이는 정보 추출
-                </button>
-              )}
-            </>
-          )}
+          <LocaleText>
+            {available && (
+              <>
+                <label className="option">
+                  <input
+                    type="checkbox"
+                    disabled={busy}
+                    checked={consent}
+                    onChange={(e) => {
+                      setConsent(e.target.checked);
+                      if (!e.target.checked) setCsrf("");
+                    }}
+                  />
+                  <LocaleText>{canonical("m0608")}</LocaleText>
+                </label>
+                <p className="caption">
+                  <LocaleText>{canonical("m0609")}</LocaleText>
+                </p>
+                <LocaleText>
+                  {!csrf ? (
+                    <form onSubmit={login}>
+                      <label>
+                        <LocaleText>{canonical("m0610")}</LocaleText>
+                        <LocaleAttributes>
+                          <input
+                            aria-label={canonical("m0611")}
+                            autoComplete="username"
+                            value={username}
+                            maxLength={32}
+                            onChange={(e) => setUsername(e.target.value)}
+                          />
+                        </LocaleAttributes>
+                      </label>
+                      <label>
+                        <LocaleText>{canonical("m0612")}</LocaleText>
+                        <LocaleAttributes>
+                          <input
+                            aria-label={canonical("m0613")}
+                            type="password"
+                            autoComplete="current-password"
+                            value={password}
+                            maxLength={128}
+                            onChange={(e) => setPassword(e.target.value)}
+                          />
+                        </LocaleAttributes>
+                      </label>
+                      <button
+                        className="button secondary"
+                        disabled={busy || !consent || !username || !password}
+                      >
+                        <LocaleText>{canonical("m0614")}</LocaleText>
+                      </button>
+                    </form>
+                  ) : (
+                    <button
+                      className="button"
+                      disabled={busy || !file || !consent}
+                      onClick={() => void analyze()}
+                    >
+                      <LocaleText>{canonical("m0615")}</LocaleText>
+                    </button>
+                  )}
+                </LocaleText>
+              </>
+            )}
+          </LocaleText>
           <label>
-            학생이 확인·추정한 회로 유형
-            <select
-              aria-label="회로 유형"
-              disabled={busy}
-              value={circuit}
-              onChange={(e) => {
-                setCircuit(e.target.value as CircuitId);
-                setConfirmed(false);
-              }}
-            >
-              {circuitIds.map((id) => (
-                <option key={id} value={id}>
-                  {circuitNames[id]}
-                </option>
-              ))}
-            </select>
+            <LocaleText>{canonical("m0616")}</LocaleText>
+            <LocaleAttributes>
+              <select
+                aria-label={canonical("m0617")}
+                disabled={busy}
+                value={circuit}
+                onChange={(e) => {
+                  setCircuit(e.target.value as CircuitId);
+                  setConfirmed(false);
+                }}
+              >
+                <LocaleText>
+                  {circuitIds.map((id) => (
+                    <option key={id} value={id}>
+                      <LocaleText>{circuitNames[id]}</LocaleText>
+                    </option>
+                  ))}
+                </LocaleText>
+              </select>
+            </LocaleAttributes>
           </label>
           <button
             className="button secondary"
             disabled={busy || !file || !notes.trim()}
             onClick={() => {
               setMode("student");
-              setAnalysis({ ...emptyExtraction(), circuit });
+              setAnalysis({
+                ...emptyExtraction(),
+                circuit,
+              });
               setConfirmed(false);
             }}
           >
-            직접 관찰 내용으로 안내 보기
+            <LocaleText>{canonical("m0618")}</LocaleText>
           </button>
           <p className="caption">
-            직접 관찰 모드의 회로 유형은 학생 입력입니다. 자동 인식·검증 결과로
-            표시하지 않습니다.
+            <LocaleText>{canonical("m0619")}</LocaleText>
           </p>
-          {busy && (
-            <div className="upload-processing" role="status">
-              <progress aria-label="인증 또는 분석 요청 처리 중" />
-              <p>
-                자료와 요청을 처리하고 있습니다… 예상 진행률은 표시하지
-                않습니다.
-              </p>
-            </div>
-          )}
+          <LocaleText>
+            {busy && (
+              <div className="upload-processing" role="status">
+                <LocaleAttributes>
+                  <progress aria-label={canonical("m0620")} />
+                </LocaleAttributes>
+                <p>
+                  <LocaleText>{canonical("m0621")}</LocaleText>
+                </p>
+              </div>
+            )}
+          </LocaleText>
         </section>
       </div>
-      {analysis && (
-        <>
-          <section className="card" data-testid="prelab-summary">
-            <h2>3. 회로 요약과 불확실성</h2>
-            <strong>
-              {mode === "online"
-                ? "온라인 AI 시각 추정 · 검증되지 않음"
-                : "학생 직접 관찰 · AI 분석 아님"}
-            </strong>
-            <p>
-              후보: {circuitNames[analysis.circuit]}
-              {analysis.circuit !== circuit &&
-                ` · 학생 수정 후보: ${circuitNames[circuit]}`}
-            </p>
-            {mode === "online" && (
-              <>
-                <p>
-                  소자 후보:{" "}
-                  {analysis.components
-                    .map((c) => componentNames[c])
-                    .join(" · ") || "식별 근거 부족"}
-                </p>
-                <p>
-                  읽힌 값 후보:{" "}
-                  {analysis.visibleValues.join(" · ") ||
-                    "확실하게 읽힌 값 없음"}{" "}
-                  · 정격이나 측정값이 아닙니다.
-                </p>
-                <p>
-                  노드 표시 후보:{" "}
-                  {(["input", "output", "ground"] as const)
-                    .map(
-                      (r) =>
-                        `${r === "input" ? "입력" : r === "output" ? "출력" : "기준"}: ${analysis.nodes[r] ? "후보 표시 있음" : "미확인"}`,
-                    )
-                    .join(" · ")}
-                </p>
-              </>
-            )}
-            <p>
-              {analysis.ambiguous
-                ? "연결·값에 불확실성이 있습니다. 추가 확인 없이 회로를 단정하지 마세요."
-                : "단순 회로 후보로 추정했지만 실제 도통·극성·정격은 검증하지 않았습니다."}{" "}
-              사진의 레일 색·교차선·부품 외형만으로 연결을 확정할 수 없습니다.
-            </p>
-            <h3>학생이 보충할 질문</h3>
-            <ul>
-              {Array.from(
-                new Set([
-                  ...analysis.questions,
-                  "topology",
-                  "values",
-                  "reference",
-                  ...(circuit === "led-resistor" ? ["polarity" as const] : []),
-                  "rails",
-                  "energy",
-                ] as const),
-              ).map((q) => (
-                <li key={q}>{questionBank[q]}</li>
-              ))}
-            </ul>
-            <label className="option">
-              <input
-                type="checkbox"
-                checked={confirmed}
-                onChange={(e) => setConfirmed(e.target.checked)}
-              />
-              자료와 질문을 비교했습니다. 아래 내용은 선택한 회로 구조가 맞다는
-              가정의 교육 안내임을 이해합니다.
-            </label>
-          </section>
-          <section className="card">
-            <h2>4. 예상 동작 · 고정된 교육 모델</h2>
-            <p>{guide.behavior}</p>
-            <p>{guide.equations.join(" · ")}</p>
-            <h3>필요한 계측기 후보</h3>
-            <p>
-              {guide.equipment.join(" · ") ||
-                "회로와 전원 정보를 먼저 확인하세요."}
-            </p>
-            <h3>가상 측정점 후보</h3>
-            <ul>
-              {guide.points.map((p) => (
-                <li key={p}>{p}</li>
-              ))}
-            </ul>
-            <p className="caption">
-              업로드 값으로 시뮬레이션을 실행하거나 실측값을 생성하지
-              않았습니다. 수치 계산은 가상 실험에서 학생이 조건을 확인한 뒤
-              수행합니다.
-            </p>
-          </section>
-          <section className="card">
-            <h2>5. 실험 전 주의사항 · 결정론적 규칙</h2>
-            <strong>
-              {cautions.instructor ? "강사 검토 필요" : "추가 정보 확인 필요"}
-            </strong>
-            <ul>
-              {cautions.messages.map((m) => (
-                <li key={m}>{m}</li>
-              ))}
-            </ul>
-            <Link className="text-link" href="/safety/prelab">
-              실험 전 학습 체크리스트 →
-            </Link>
-          </section>
-          {confirmed && !cautions.instructor && circuit !== "unknown" && (
-            <section className="card">
-              <h2>6. 가상 학습으로 이어가기</h2>
-              {circuit === "rc-low-pass" ? (
-                <>
-                  <p>
-                    <Link className="button" href="/lab/breadboard">
-                      RC Breadboard Tutor →
-                    </Link>
-                  </p>
-                  <Link className="button" href="/lab/experiments/rc-low-pass">
-                    RC 가상 실험에서 조건 확인 →
-                  </Link>
-                </>
-              ) : circuit === "dc-load" ? (
-                <Link className="button" href="/lab/experiments/dc-ohms-law">
-                  DC 가상 실험에서 조건 확인 →
-                </Link>
-              ) : (
-                <p>
-                  분압기·LED 회로는 예상 동작 안내를 제공합니다. 전용 가상
-                  시뮬레이터는 아직 구현하지 않았습니다.
-                </p>
-              )}
+      <LocaleText>
+        {analysis && (
+          <>
+            <section className="card" data-testid="prelab-summary">
+              <h2>
+                <LocaleText>{canonical("m0622")}</LocaleText>
+              </h2>
+              <strong>
+                <LocaleText>
+                  {mode === "online" ? canonical("m0623") : canonical("m0624")}
+                </LocaleText>
+              </strong>
               <p>
-                <Link className="text-link" href="/reflection/tutor">
-                  실제로 실행한 가상 실험 기록으로 성찰하기 →
-                </Link>
+                <LocaleText>{canonical("m0625")}</LocaleText>
+                <LocaleText>{circuitNames[analysis.circuit]}</LocaleText>
+                <LocaleText>
+                  {analysis.circuit !== circuit &&
+                    canonical("m0626", {
+                      p0: circuitNames[circuit],
+                    })}
+                </LocaleText>
               </p>
+              <LocaleText>
+                {mode === "online" && (
+                  <>
+                    <p>
+                      <LocaleText>{canonical("m0627")}</LocaleText>
+                      <LocaleText> </LocaleText>
+                      <LocaleText>
+                        {analysis.components
+                          .map((c) => componentNames[c])
+                          .join(" · ") || canonical("m0628")}
+                      </LocaleText>
+                    </p>
+                    <p>
+                      <LocaleText>{canonical("m0629")}</LocaleText>
+                      <LocaleText> </LocaleText>
+                      <LocaleText>
+                        {analysis.visibleValues.join(" · ") ||
+                          canonical("m0630")}
+                      </LocaleText>
+                      <LocaleText> </LocaleText>
+                      <LocaleText>{canonical("m0631")}</LocaleText>
+                    </p>
+                    <p>
+                      <LocaleText>{canonical("m0632")}</LocaleText>
+                      <LocaleText> </LocaleText>
+                      <LocaleText>
+                        {(["input", "output", "ground"] as const)
+                          .map(
+                            (r) =>
+                              `${r === "input" ? canonical("m0327") : r === "output" ? canonical("m0328") : canonical("m0633")}: ${analysis.nodes[r] ? canonical("m0634") : canonical("m0409")}`,
+                          )
+                          .join(" · ")}
+                      </LocaleText>
+                    </p>
+                  </>
+                )}
+              </LocaleText>
+              <p>
+                <LocaleText>
+                  {analysis.ambiguous ? canonical("m0635") : canonical("m0636")}
+                </LocaleText>
+                <LocaleText> </LocaleText>
+                <LocaleText>{canonical("m0637")}</LocaleText>
+              </p>
+              <h3>
+                <LocaleText>{canonical("m0638")}</LocaleText>
+              </h3>
+              <ul>
+                <LocaleText>
+                  {Array.from(
+                    new Set([
+                      ...analysis.questions,
+                      "topology",
+                      "values",
+                      "reference",
+                      ...(circuit === "led-resistor"
+                        ? ["polarity" as const]
+                        : []),
+                      "rails",
+                      "energy",
+                    ] as const),
+                  ).map((q) => (
+                    <li key={q}>
+                      <LocaleText>{questionBank[q]}</LocaleText>
+                    </li>
+                  ))}
+                </LocaleText>
+              </ul>
+              <label className="option">
+                <input
+                  type="checkbox"
+                  checked={confirmed}
+                  onChange={(e) => setConfirmed(e.target.checked)}
+                />
+                <LocaleText>{canonical("m0639")}</LocaleText>
+              </label>
+            </section>
+            <section className="card">
+              <h2>
+                <LocaleText>{canonical("m0640")}</LocaleText>
+              </h2>
+              <p>
+                <LocaleText>{guide.behavior}</LocaleText>
+              </p>
+              <p>
+                <LocaleText>{guide.equations.join(" · ")}</LocaleText>
+              </p>
+              <h3>
+                <LocaleText>{canonical("m0641")}</LocaleText>
+              </h3>
+              <p>
+                <LocaleText>
+                  {guide.equipment.join(" · ") || canonical("m0642")}
+                </LocaleText>
+              </p>
+              <h3>
+                <LocaleText>{canonical("m0643")}</LocaleText>
+              </h3>
+              <ul>
+                <LocaleText>
+                  {guide.points.map((p) => (
+                    <li key={p}>
+                      <LocaleText>{p}</LocaleText>
+                    </li>
+                  ))}
+                </LocaleText>
+              </ul>
               <p className="caption">
-                업로드 추정은 검증된 실험 문맥으로 전달하지 않습니다. 성찰
-                튜터는 가상 실험 실행 기록을 사용합니다.
+                <LocaleText>{canonical("m0644")}</LocaleText>
               </p>
             </section>
-          )}
-        </>
-      )}
+            <section className="card">
+              <h2>
+                <LocaleText>{canonical("m0645")}</LocaleText>
+              </h2>
+              <strong>
+                <LocaleText>
+                  {cautions.instructor
+                    ? canonical("m0646")
+                    : canonical("m0647")}
+                </LocaleText>
+              </strong>
+              <ul>
+                <LocaleText>
+                  {cautions.messages.map((m) => (
+                    <li key={m}>
+                      <LocaleText>{m}</LocaleText>
+                    </li>
+                  ))}
+                </LocaleText>
+              </ul>
+              <Link className="text-link" href="/safety/prelab">
+                <LocaleText>{canonical("m0069")}</LocaleText>
+              </Link>
+            </section>
+            <LocaleText>
+              {confirmed && !cautions.instructor && circuit !== "unknown" && (
+                <section className="card">
+                  <h2>
+                    <LocaleText>{canonical("m0648")}</LocaleText>
+                  </h2>
+                  <LocaleText>
+                    {circuit === "rc-low-pass" ? (
+                      <>
+                        <p>
+                          <Link className="button" href="/lab/breadboard">
+                            RC Breadboard Tutor →
+                          </Link>
+                        </p>
+                        <Link
+                          className="button"
+                          href="/lab/experiments/rc-low-pass"
+                        >
+                          <LocaleText>{canonical("m0649")}</LocaleText>
+                        </Link>
+                      </>
+                    ) : circuit === "dc-load" ? (
+                      <Link
+                        className="button"
+                        href="/lab/experiments/dc-ohms-law"
+                      >
+                        <LocaleText>{canonical("m0650")}</LocaleText>
+                      </Link>
+                    ) : (
+                      <p>
+                        <LocaleText>{canonical("m0651")}</LocaleText>
+                      </p>
+                    )}
+                  </LocaleText>
+                  <p>
+                    <Link className="text-link" href="/reflection/tutor">
+                      <LocaleText>{canonical("m0652")}</LocaleText>
+                    </Link>
+                  </p>
+                  <p className="caption">
+                    <LocaleText>{canonical("m0653")}</LocaleText>
+                  </p>
+                </section>
+              )}
+            </LocaleText>
+          </>
+        )}
+      </LocaleText>
     </>
   );
 }

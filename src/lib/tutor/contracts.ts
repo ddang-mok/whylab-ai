@@ -149,6 +149,7 @@ export const decisionSchema = z
   .strict();
 export const requestSchema = z
   .object({
+    locale: z.enum(["ko", "en"]).optional(),
     context: contextSchema,
     stage: z.enum(stages),
     intent: z.enum(["start", "reply", "hint", "advance"]),

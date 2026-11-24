@@ -1,3 +1,4 @@
+import { canonical } from "@/lib/i18n/canonical";
 import {
   supplyReadings,
   defaultSupplies,
@@ -22,21 +23,34 @@ export function validateConfig(c: ExperimentConfig) {
       (v) => typeof v !== "boolean",
     )
   )
-    throw new RangeError("상태 값");
+    throw new RangeError(canonical("m0975"));
   validateScope(c.scope);
-  triggerTime({ shape: "sine", frequency: 100, peak: 1, offset: 0 }, c.trigger);
-  bounded(c.voltage, 0, 12, "전압 V");
-  bounded(c.currentLimit, 0, 0.5, "전류 A");
+  triggerTime(
+    {
+      shape: "sine",
+      frequency: 100,
+      peak: 1,
+      offset: 0,
+    },
+    c.trigger,
+  );
+  bounded(c.voltage, 0, 12, canonical("m0976"));
+  bounded(c.currentLimit, 0, 0.5, canonical("m0977"));
   experimentSource(c);
   meterReading(
-    { shape: "sine", frequency: 0, peak: 0, offset: 0 },
+    {
+      shape: "sine",
+      frequency: 0,
+      peak: 0,
+      offset: 0,
+    },
     c.resistance,
     c.meter,
   );
-  bounded(c.resistance, 100, 10000, "저항 Ω");
-  bounded(c.capacitance, 1e-8, 1e-5, "커패시턴스 F");
+  bounded(c.resistance, 100, 10000, canonical("m0978"));
+  bounded(c.capacitance, 1e-8, 1e-5, canonical("m0979"));
   if (c.sourceResistance !== 0 && c.sourceResistance !== 50)
-    throw new RangeError("소스 모델");
+    throw new RangeError(canonical("m0980"));
 }
 export function runRC(c: ExperimentConfig) {
   validateConfig(c);
@@ -104,7 +118,10 @@ export function runDC(c: ExperimentConfig) {
       enabled: c.enabled,
       loadOhm: c.resistance,
     },
-    { ...defaultSupplies[1], enabled: false },
+    {
+      ...defaultSupplies[1],
+      enabled: false,
+    },
   ])[0];
   const signal: Signal = {
     shape: "sine",
@@ -118,7 +135,10 @@ export function runDC(c: ExperimentConfig) {
   });
   return {
     kind: "dc" as const,
-    theory: { voltage: c.voltage, current: c.voltage / c.resistance },
+    theory: {
+      voltage: c.voltage,
+      current: c.voltage / c.resistance,
+    },
     physical: reading,
     meter,
   };
@@ -139,8 +159,14 @@ export function defaultConfig(): ExperimentConfig {
     scopeLoading: false,
     voltage: 5,
     currentLimit: 0.05,
-    scope: { ...defaultScope },
-    trigger: { source: 0, level: 0, slope: "rising" },
+    scope: {
+      ...defaultScope,
+    },
+    trigger: {
+      source: 0,
+      level: 0,
+      slope: "rising",
+    },
     meter: {
       mode: "DCV",
       terminal: "VΩ",

@@ -1,4 +1,6 @@
 "use client";
+
+import { canonical } from "@/lib/i18n/canonical";
 import { useEffect, useState } from "react";
 import {
   TRAINING_KEY,
@@ -13,7 +15,7 @@ export function useSafetyTraining() {
     try {
       setState(decodeTrainingState(localStorage.getItem(TRAINING_KEY)));
     } catch {
-      setError("학습 기록을 읽을 수 없습니다. 임시 상태로 시작합니다.");
+      setError(canonical("m0793"));
     }
     setReady(true);
   }, []);
@@ -22,10 +24,13 @@ export function useSafetyTraining() {
       try {
         localStorage.setItem(TRAINING_KEY, JSON.stringify(state));
       } catch {
-        setError(
-          "학습 기록을 저장할 수 없습니다. 새로고침하면 기록이 사라질 수 있습니다.",
-        );
+        setError(canonical("m0794"));
       }
   }, [ready, state]);
-  return { state, setState, ready, error };
+  return {
+    state,
+    setState,
+    ready,
+    error,
+  };
 }

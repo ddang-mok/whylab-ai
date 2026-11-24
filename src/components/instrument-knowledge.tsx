@@ -1,3 +1,5 @@
+import { canonical } from "@/lib/i18n/canonical";
+import { LocaleText } from "@/components/locale-text";
 import Link from "next/link";
 import type { AnyTechnicalFact } from "@/lib/knowledge/types";
 import { sourceRegistry } from "@/lib/knowledge/sources";
@@ -12,61 +14,119 @@ export function FactCard({ fact }: { fact: AnyTechnicalFact }) {
   return (
     <article className="card knowledge-fact">
       <div className="section-head">
-        <h3>{fact.labelKo}</h3>
+        <h3>
+          <LocaleText>{fact.labelKo}</LocaleText>
+        </h3>
         <span className={`verification-badge ${verified ? "verified" : ""}`}>
-          {verified ? "공식 자료 검증 완료" : "미검증 · 실제 사양 주장 아님"}
+          <LocaleText>
+            {verified ? canonical("m0394") : canonical("m0395")}
+          </LocaleText>
         </span>
       </div>
-      <p>{fact.educationKo}</p>
+      <p>
+        <LocaleText>{fact.educationKo}</LocaleText>
+      </p>
       <p className="spec-value">
-        <b>모델별 사양: </b>
-        {verified && fact.value
-          ? formatSpecification(fact.value)
-          : "지원 여부·수치 범위 미확인"}
+        <b>
+          <LocaleText>{canonical("m0396")}</LocaleText>
+        </b>
+        <LocaleText>
+          {verified && fact.value
+            ? formatSpecification(fact.value)
+            : canonical("m0397")}
+        </LocaleText>
       </p>
       <details>
-        <summary>출처와 적용 한계</summary>
+        <summary>
+          <LocaleText>{canonical("m0398")}</LocaleText>
+        </summary>
         <dl className="evidence-list">
-          <dt>내부 참고 모델</dt>
-          <dd>{fact.referenceModel}</dd>
-          <dt>검증일</dt>
-          <dd>{fact.verificationDate ?? "없음 · 미검증"}</dd>
-          <dt>적용 조건</dt>
-          <dd>{fact.conditions}</dd>
-          <dt>시뮬레이션 한계</dt>
-          <dd>{fact.simulationLimitations}</dd>
-          <dt>공식 자료</dt>
+          <dt>
+            <LocaleText>{canonical("m0399")}</LocaleText>
+          </dt>
           <dd>
-            {source ? (
-              <>
-                <a
-                  className="text-link"
-                  href={source.officialURL}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  {source.kind === "discovery"
-                    ? "공식 제품 자료 탐색 경로 후보 ↗"
-                    : "공식 원문 ↗"}
-                </a>
-                <p>{source.note}</p>
-              </>
-            ) : (
-              "출처 미등록"
-            )}
+            <LocaleText>{fact.referenceModel}</LocaleText>
           </dd>
-          <dt>문서명</dt>
-          <dd>{source?.documentTitle ?? "미확인"}</dd>
-          <dt>개정 / 페이지·절</dt>
+          <dt>
+            <LocaleText>{canonical("m0400")}</LocaleText>
+          </dt>
           <dd>
-            {source?.revision ?? "미확인"} /{" "}
-            {fact.sourceSection ?? source?.section ?? "미확인"}
+            <LocaleText>
+              {fact.verificationDate ?? canonical("m0401")}
+            </LocaleText>
           </dd>
-          <dt>접근 시도일</dt>
-          <dd>{source?.accessedOn ?? "없음"}</dd>
-          <dt>검증 보류 사유</dt>
+          <dt>
+            <LocaleText>{canonical("m0402")}</LocaleText>
+          </dt>
           <dd>
-            {fact.reason ?? (verified ? "해당 없음" : "검증 메타데이터 불충분")}
+            <LocaleText>{fact.conditions}</LocaleText>
+          </dd>
+          <dt>
+            <LocaleText>{canonical("m0403")}</LocaleText>
+          </dt>
+          <dd>
+            <LocaleText>{fact.simulationLimitations}</LocaleText>
+          </dd>
+          <dt>
+            <LocaleText>{canonical("m0404")}</LocaleText>
+          </dt>
+          <dd>
+            <LocaleText>
+              {source ? (
+                <>
+                  <a
+                    className="text-link"
+                    href={source.officialURL}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <LocaleText>
+                      {source.kind === "discovery"
+                        ? canonical("m0405")
+                        : canonical("m0406")}
+                    </LocaleText>
+                  </a>
+                  <p>
+                    <LocaleText>{source.note}</LocaleText>
+                  </p>
+                </>
+              ) : (
+                canonical("m0407")
+              )}
+            </LocaleText>
+          </dd>
+          <dt>
+            <LocaleText>{canonical("m0408")}</LocaleText>
+          </dt>
+          <dd>
+            <LocaleText>
+              {source?.documentTitle ?? canonical("m0409")}
+            </LocaleText>
+          </dd>
+          <dt>
+            <LocaleText>{canonical("m0410")}</LocaleText>
+          </dt>
+          <dd>
+            <LocaleText>{source?.revision ?? canonical("m0409")}</LocaleText> /
+            <LocaleText> </LocaleText>
+            <LocaleText>
+              {fact.sourceSection ?? source?.section ?? canonical("m0409")}
+            </LocaleText>
+          </dd>
+          <dt>
+            <LocaleText>{canonical("m0411")}</LocaleText>
+          </dt>
+          <dd>
+            <LocaleText>{source?.accessedOn ?? canonical("m0281")}</LocaleText>
+          </dd>
+          <dt>
+            <LocaleText>{canonical("m0412")}</LocaleText>
+          </dt>
+          <dd>
+            <LocaleText>
+              {fact.reason ??
+                (verified ? canonical("m0413") : canonical("m0414"))}
+            </LocaleText>
           </dd>
         </dl>
       </details>
@@ -85,20 +145,23 @@ export function InstrumentKnowledgePanel({
       <div className="section-head">
         <div>
           <span className="eyebrow">KNOWLEDGE & EVIDENCE</span>
-          <h2>설정의 의미와 검증 상태</h2>
+          <h2>
+            <LocaleText>{canonical("m0415")}</LocaleText>
+          </h2>
         </div>
         <Link className="text-link" href="/references">
-          전체 출처·용어집 →
+          <LocaleText>{canonical("m0416")}</LocaleText>
         </Link>
       </div>
       <p className="caption">
-        아래는 일반 교육 개념입니다. 미검증 항목을 실제 장비의 기능·사양·안전
-        한계로 사용하지 마세요.
+        <LocaleText>{canonical("m0417")}</LocaleText>
       </p>
       <div className="grid two">
-        {profile.facts.map((f) => (
-          <FactCard key={f.id} fact={f} />
-        ))}
+        <LocaleText>
+          {profile.facts.map((f) => (
+            <FactCard key={f.id} fact={f} />
+          ))}
+        </LocaleText>
       </div>
     </section>
   );

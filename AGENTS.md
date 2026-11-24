@@ -2,7 +2,7 @@
 
 Mission: Don't Just Measure. Understand Why. Teach prediction, observation, explanation, investigation, and reflection; do not simply supply answers.
 
-- Korean-first UI and educational explanations; English code, variables, and API contracts. Keep copy separable for future localization.
+- Maintain equivalent Korean (ko) and English (en) UI, safety content, accessibility labels and tutoring. Keep English code, identifiers and API contracts. Use the centralized message resources and docs/I18N.md workflow; run npm run check:i18n. Never translate student-written content, storage keys, equations, units or scientific values. Language switching must preserve current routes and all learning records.
 - Stack: Next.js App Router, React, strict TypeScript, Tailwind CSS, Recharts, Lucide, Vitest, Playwright, server-side OpenAI.
 - Preserve existing features and user changes. Inspect before editing. Never commit keys, private documents, generated builds, or dependency directories.
 - Separate deterministic physical models, visualization, and AI tutoring. Never ask an LLM to generate measurements. State units, model validity, and simplified assumptions.
