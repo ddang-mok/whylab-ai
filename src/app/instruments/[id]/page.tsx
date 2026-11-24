@@ -26,7 +26,9 @@ export default async function Page({
       <Link className="text-link" href="/instruments">
         <LocaleText>{canonical("m0003")}</LocaleText>
       </Link>
-      <div className="page-label">INSTRUMENT PRINCIPLES</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0002")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{instrument.name}</LocaleText>
       </h1>
@@ -38,7 +40,9 @@ export default async function Page({
       </p>
       <div className="grid two">
         <article className="card">
-          <span className="eyebrow">WHAT & WHY</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0003")}</LocaleText>
+          </span>
           <h2>
             <LocaleText>{instrument.quantity}</LocaleText>
           </h2>

@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText } from "@/components/locale-text";
 import Link from "next/link";
@@ -7,7 +8,9 @@ export function LearningJourney() {
     <section className="journey-section" aria-labelledby="journey-title">
       <div className="section-head">
         <div>
-          <span className="eyebrow">YOUR LEARNING PATH</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0033")}</LocaleText>
+          </span>
           <h2 id="journey-title">
             <LocaleText>{canonical("m0561")}</LocaleText>
           </h2>
@@ -31,7 +34,7 @@ export function LearningJourney() {
                   <LocaleText>{s.description}</LocaleText>
                 </span>
                 <span className="path-arrow" aria-hidden="true">
-                  ↗
+                  <ArrowUpRight size={16} />
                 </span>
               </Link>
             </li>

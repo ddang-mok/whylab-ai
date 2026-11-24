@@ -5,7 +5,9 @@ import { experiments } from "@/lib/experiments/types";
 export default function Page() {
   return (
     <>
-      <div className="page-label">INTEGRATED VIRTUAL ELECTRONICS LAB</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0007")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0015")}</LocaleText>
       </h1>
@@ -21,7 +23,9 @@ export default function Page() {
         <LocaleText>
           {experiments.map((e) => (
             <Link className="card" href={`/lab/experiments/${e.id}`} key={e.id}>
-              <span className="eyebrow">SIX-STEP EXPERIMENT</span>
+              <span className="eyebrow">
+                <LocaleText>{canonical("qa0008")}</LocaleText>
+              </span>
               <h2>
                 <LocaleText>{e.title}</LocaleText>
               </h2>

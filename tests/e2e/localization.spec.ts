@@ -250,7 +250,17 @@ test("English RC experiment connects real simulation data to bilingual offline S
   await expect(
     page.getByText("Volts/div increases actual voltage.", { exact: true }),
   ).toBeVisible();
+  await expect(page.locator(".tutor-question").last()).toContainText("관찰");
+  await page
+    .getByRole("button", { name: "단계별 힌트 요청", exact: true })
+    .click();
+  await expect(page.locator(".tutor-question").last()).toContainText(
+    "한 변수만",
+  );
   await switchTo(page, "en");
+  await expect(page.locator(".tutor-question").last()).not.toContainText(
+    "관찰",
+  );
   await page.reload();
   await expect(
     page.getByText("Volts/div increases actual voltage.", { exact: true }),
@@ -259,7 +269,7 @@ test("English RC experiment connects real simulation data to bilingual offline S
 test("English mobile and tablet layouts keep the language controls and learning content accessible", async ({
   page,
 }) => {
-  for (const width of [390, 820, 1440]) {
+  for (const width of [390, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     for (const route of [
       "/dashboard",

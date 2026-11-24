@@ -41,7 +41,9 @@ export function Reflection() {
       </div>
       <div className="grid two">
         <form className="card" onSubmit={submit}>
-          <span className="eyebrow">YOUR SCIENTIFIC NOTEBOOK</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0037")}</LocaleText>
+          </span>
           <h2>
             <LocaleText>{canonical("m0655")}</LocaleText>
           </h2>

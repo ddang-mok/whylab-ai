@@ -47,6 +47,10 @@ export function BreadboardTutor() {
     [ready, setReady] = useState(false),
     [dirty, setDirty] = useState(false);
   const [zoom, setZoom] = useState(1);
+  const [focusHoles, setFocusHoles] = useState<Record<string, string>>({
+    A: "A.TP1",
+    B: "B.TP1",
+  });
   const [tool, setTool] = useState<string>("highlight"),
     [first, setFirst] = useState<string | null>(null),
     [selected, setSelected] = useState<string | null>(null);
@@ -134,7 +138,9 @@ export function BreadboardTutor() {
     );
   return (
     <>
-      <div className="page-label">BREADBOARD TUTOR / RC LOW-PASS</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0017")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0076")}</LocaleText>
       </h1>
@@ -374,7 +380,9 @@ export function BreadboardTutor() {
                 {boards.map((board) => (
                   <div key={board}>
                     <strong>
-                      BOARD <LocaleText>{board}</LocaleText>
+                      {" "}
+                      <LocaleText>{canonical("qa0018")}</LocaleText>{" "}
+                      <LocaleText>{board}</LocaleText>
                       <LocaleText>{canonical("m0113")}</LocaleText>
                     </strong>
                     <div
@@ -443,28 +451,46 @@ export function BreadboardTutor() {
                         {holes
                           .filter((h) => holeInfo(h).board === board)
                           .map((h) => (
-                            <LocaleAttributes>
+                            <LocaleAttributes key={h}>
                               <button
-                                key={h}
                                 id={`bb-hole-${h}`}
+                                tabIndex={focusHoles[board] === h ? 0 : -1}
+                                onFocus={() =>
+                                  setFocusHoles((previous) => ({
+                                    ...previous,
+                                    [board]: h,
+                                  }))
+                                }
                                 onKeyDown={(e) => {
-                                  const directions: Record<string, number> = {
-                                    ArrowRight: 1,
-                                    ArrowLeft: -1,
-                                    ArrowDown: 63,
-                                    ArrowUp: -63,
+                                  const current = holeInfo(h);
+                                  const row = tracks.indexOf(
+                                    current.track as (typeof tracks)[number],
+                                  );
+                                  const moves: Record<
+                                    string,
+                                    [number, number]
+                                  > = {
+                                    ArrowRight: [row, current.column + 1],
+                                    ArrowLeft: [row, current.column - 1],
+                                    ArrowDown: [row + 1, current.column],
+                                    ArrowUp: [row - 1, current.column],
+                                    Home: [row, 1],
+                                    End: [row, rows],
                                   };
-                                  if (e.key in directions) {
+                                  const target = moves[e.key];
+                                  if (target) {
                                     e.preventDefault();
-                                    const index = holes.indexOf(h);
-                                    const next =
-                                      holes[index + directions[e.key]];
+                                    const [nextRow, column] = target;
                                     if (
-                                      next &&
-                                      holeInfo(next).board === holeInfo(h).board
+                                      nextRow >= 0 &&
+                                      nextRow < tracks.length &&
+                                      column >= 1 &&
+                                      column <= rows
                                     )
                                       document
-                                        .getElementById(`bb-hole-${next}`)
+                                        .getElementById(
+                                          `bb-hole-${board}.${tracks[nextRow]}${column}`,
+                                        )
                                         ?.focus();
                                   }
                                 }}

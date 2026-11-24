@@ -4,7 +4,9 @@ import { KnowledgeExplorer } from "@/components/knowledge-explorer";
 export default function Page() {
   return (
     <>
-      <div className="page-label">TRANSPARENCY / REFERENCES</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0014")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0054")}</LocaleText>
       </h1>

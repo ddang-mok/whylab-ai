@@ -7,7 +7,7 @@ import {
   EngineeringTerms,
   controlHelp,
 } from "./instrument-guide";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
   ResponsiveContainer,
@@ -196,6 +196,7 @@ function Plot({
               />
               <Line
                 dataKey="input"
+                strokeDasharray="7 4"
                 stroke="#9470bd"
                 dot={false}
                 strokeWidth={1.5}
@@ -219,6 +220,8 @@ function Plot({
   );
 }
 export function VirtualInstruments() {
+  const [interactiveReady, setInteractiveReady] = useState(false);
+  useEffect(() => setInteractiveReady(true), []);
   const [tab, setTab] = useState("dc-power-supply");
   const [supplies, setSupplies] = useState(defaultSupplies);
   const [supplyChannel, setSupplyChannel] = useState<0 | 1>(0);
@@ -318,9 +321,17 @@ export function VirtualInstruments() {
     };
   }
   return (
-    <>
+    <fieldset
+      className="instrument-readiness"
+      disabled={!interactiveReady}
+      aria-busy={!interactiveReady}
+    >
+      <legend className="sr-only">
+        <LocaleText>{canonical("qa0041")}</LocaleText>
+      </legend>
       <div className="page-label">
-        VIRTUAL INSTRUMENT BENCH / TEACHING PROFILE
+        {" "}
+        <LocaleText>{canonical("qa0041")}</LocaleText>{" "}
       </div>
       <h1>
         <LocaleText>{canonical("m0804")}</LocaleText>
@@ -453,7 +464,8 @@ export function VirtualInstruments() {
                     {(r) => (
                       <>
                         <span className="eyebrow">
-                          SIMULATED READBACK / CH
+                          {" "}
+                          <LocaleText>{canonical("qa0042")}</LocaleText>{" "}
                           <LocaleText>{supplyChannel + 1}</LocaleText>
                         </span>
                         <dl className="virtual-metrics">
@@ -1118,11 +1130,11 @@ export function VirtualInstruments() {
                                 <LocaleText>
                                   {
                                     {
-                                      DCV: "DC Voltage",
-                                      ACV: "AC Voltage",
-                                      DCI: "DC Current",
-                                      ACI: "AC Current",
-                                      RES: "Resistance",
+                                      DCV: canonical("qa0019"),
+                                      ACV: canonical("qa0021"),
+                                      DCI: canonical("qa0020"),
+                                      ACI: canonical("qa0022"),
+                                      RES: canonical("qa0023"),
                                     }[m]
                                   }
                                 </LocaleText>
@@ -1222,8 +1234,12 @@ export function VirtualInstruments() {
                                 }))
                               }
                             >
-                              <option value="2">2-wire</option>
-                              <option value="4">4-wire</option>
+                              <option value="2">
+                                <LocaleText>{canonical("qa0043")}</LocaleText>
+                              </option>
+                              <option value="4">
+                                <LocaleText>{canonical("qa0044")}</LocaleText>
+                              </option>
                             </select>
                           </LocaleAttributes>
                         </label>
@@ -1294,7 +1310,9 @@ export function VirtualInstruments() {
                   >
                     {(r) => (
                       <>
-                        <span className="eyebrow">SIMULATED READING</span>
+                        <span className="eyebrow">
+                          <LocaleText>{canonical("qa0045")}</LocaleText>
+                        </span>
                         <p
                           className="meter-display"
                           data-testid="meter-reading"
@@ -1366,6 +1384,6 @@ export function VirtualInstruments() {
           <LocaleText>{canonical("m0898")}</LocaleText>
         </p>
       </section>
-    </>
+    </fieldset>
   );
 }

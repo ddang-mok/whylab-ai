@@ -17,49 +17,6 @@ export function SafetyDiagram({ lesson }: { lesson: SafetyLesson }) {
         <p>
           <LocaleText>{lesson.visual}</LocaleText>
         </p>
-        <LocaleAttributes>
-          <svg
-            viewBox={`0 0 600 ${lesson.concepts.length > 3 ? 150 : 80}`}
-            className="concept-svg"
-            role="img"
-            aria-label={canonical("m0693", {
-              p0: lesson.title,
-              p1: concept.label,
-            })}
-          >
-            <LocaleText>
-              {lesson.concepts.map((c, i) => {
-                const x = (i % 3) * 200 + 5;
-                const y = Math.floor(i / 3) * 74 + 5;
-                return (
-                  <g key={c.label}>
-                    <rect
-                      x={x}
-                      y={y}
-                      width="188"
-                      height="60"
-                      rx="8"
-                      fill={i === selected ? "var(--soft)" : "var(--surface)"}
-                      stroke={
-                        i === selected ? "var(--accent)" : "var(--border)"
-                      }
-                      strokeWidth="2"
-                    />
-                    <text
-                      x={x + 94}
-                      y={y + 35}
-                      textAnchor="middle"
-                      fill="var(--ink)"
-                      fontSize="13"
-                    >
-                      <LocaleText>{c.label}</LocaleText>
-                    </text>
-                  </g>
-                );
-              })}
-            </LocaleText>
-          </svg>
-        </LocaleAttributes>
         <LocaleText>
           {lesson.id === "110v-r2" && (
             <figure className="ac-concept">
@@ -83,7 +40,13 @@ export function SafetyDiagram({ lesson }: { lesson: SafetyLesson }) {
                   <text x="40" y="17" fontSize="12" fill="var(--ink)">
                     <LocaleText>{canonical("m0697")}</LocaleText>
                   </text>
-                  <text x="510" y="165" fontSize="12" fill="var(--ink)">
+                  <text
+                    x="570"
+                    y="165"
+                    textAnchor="end"
+                    fontSize="12"
+                    fill="var(--ink)"
+                  >
                     <LocaleText>{canonical("m0698")}</LocaleText>
                   </text>
                   <text x="18" y="89" fontSize="12" fill="var(--ink)">
@@ -112,7 +75,13 @@ export function SafetyDiagram({ lesson }: { lesson: SafetyLesson }) {
                           stroke="var(--ink)"
                           strokeDasharray="6 4"
                         />
-                        <text x="380" y="39" fill="var(--ink)" fontSize="12">
+                        <text
+                          x="570"
+                          y="39"
+                          textAnchor="end"
+                          fill="var(--ink)"
+                          fontSize="12"
+                        >
                           <LocaleText>{canonical("m0699")}</LocaleText>
                         </text>
                       </>
@@ -127,7 +96,11 @@ export function SafetyDiagram({ lesson }: { lesson: SafetyLesson }) {
           )}
         </LocaleText>
         <LocaleAttributes>
-          <div className="concept-buttons" aria-label={canonical("m0701")}>
+          <div
+            className="concept-buttons"
+            role="group"
+            aria-label={canonical("m0701")}
+          >
             <LocaleText>
               {lesson.concepts.map((c, i) => (
                 <button
@@ -137,6 +110,9 @@ export function SafetyDiagram({ lesson }: { lesson: SafetyLesson }) {
                   aria-controls="concept-explanation"
                   onClick={() => setSelected(i)}
                 >
+                  <span className="concept-selected" aria-hidden="true">
+                    {selected === i ? "✓" : String(i + 1).padStart(2, "0")}
+                  </span>
                   <LocaleText>{c.label}</LocaleText>
                 </button>
               ))}

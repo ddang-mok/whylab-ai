@@ -9,7 +9,9 @@ export function InstrumentSafetyHub() {
   const { state, ready, error } = useSafetyTraining();
   return (
     <>
-      <div className="page-label">INSTRUMENT SAFETY ACADEMY</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0026")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0418")}</LocaleText>
       </h1>
@@ -42,7 +44,9 @@ export function InstrumentSafetyHub() {
               key={m.id}
               href={`/safety/instruments/${m.id}`}
             >
-              <span className="eyebrow">VIRTUAL SCENARIO</span>
+              <span className="eyebrow">
+                <LocaleText>{canonical("qa0027")}</LocaleText>
+              </span>
               <h2>
                 <LocaleText>{m.title}</LocaleText>
               </h2>

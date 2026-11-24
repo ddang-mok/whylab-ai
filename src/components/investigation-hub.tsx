@@ -40,7 +40,9 @@ export function InvestigationHub() {
   }, []);
   return (
     <>
-      <div className="page-label">MEASUREMENT TROUBLESHOOTING</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0030")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0450")}</LocaleText>
       </h1>
@@ -66,7 +68,9 @@ export function InvestigationHub() {
               key={s.id}
             >
               <span className="eyebrow">
-                INVESTIGATION <LocaleText>{i + 1}</LocaleText>
+                {" "}
+                <LocaleText>{canonical("qa0031")}</LocaleText>{" "}
+                <LocaleText>{i + 1}</LocaleText>
               </span>
               <h2>
                 <LocaleText>{s.title}</LocaleText>

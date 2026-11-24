@@ -25,7 +25,9 @@ export function PrelabCheck() {
   );
   return (
     <>
-      <div className="page-label">PRE-LAB / LEARNING CHECKLIST</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0034")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0565")}</LocaleText>
       </h1>

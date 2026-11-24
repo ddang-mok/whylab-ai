@@ -79,7 +79,8 @@ export function Shell({ children }: { children: ReactNode }) {
                     <LocaleText>
                       {href === "/lab" && (
                         <span className="mini" aria-hidden="true">
-                          VIRTUAL
+                          {" "}
+                          <LocaleText>{canonical("qa0039")}</LocaleText>{" "}
                         </span>
                       )}
                     </LocaleText>
@@ -136,7 +137,12 @@ export function Shell({ children }: { children: ReactNode }) {
           <footer>
             <span>WhyLab AI · Don't Just Measure. Understand Why.</span>
             <Link href="/references">
-              <LocaleText>{canonical("m0730")}</LocaleText>
+              <LocaleText>{canonical("m0730")}</LocaleText>{" "}
+              <ArrowUpRight
+                size={14}
+                aria-hidden="true"
+                className="inline-icon"
+              />
             </Link>
           </footer>
         </div>

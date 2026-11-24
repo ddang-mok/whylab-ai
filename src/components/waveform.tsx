@@ -23,7 +23,7 @@ export function Waveform() {
     <div className="wave-panel">
       <div className="wave-heading">
         <span>
-          <i /> SIGNAL EXPLORER
+          <i /> <LocaleText>{canonical("qa0049")}</LocaleText>{" "}
         </span>
         <span>
           <LocaleText>{canonical("m0924")}</LocaleText>

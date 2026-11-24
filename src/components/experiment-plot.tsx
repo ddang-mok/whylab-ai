@@ -64,6 +64,7 @@ export function ExperimentPlot({
               />
               <Line
                 dataKey="input"
+                strokeDasharray="7 4"
                 stroke="#9470bd"
                 dot={false}
                 isAnimationActive={false}

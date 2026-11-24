@@ -6,7 +6,9 @@ import { instruments } from "@/lib/registry";
 export default function Page() {
   return (
     <>
-      <div className="page-label">02 / INSTRUMENT ACADEMY</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0004")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0012")}</LocaleText>
       </h1>
@@ -24,14 +26,17 @@ export default function Page() {
             >
               <div className="equipment-display">
                 <span>
-                  0<LocaleText>{i + 1}</LocaleText> / CONCEPT
+                  0<LocaleText>{i + 1}</LocaleText>{" "}
+                  <LocaleText>{canonical("qa0005")}</LocaleText>{" "}
                 </span>
                 <strong>
                   <LocaleText>
                     {["V · A", "V / t", "V · A · Ω", "A · f"][i]}
                   </LocaleText>
                 </strong>
-                <span>GENERIC INSTRUMENT</span>
+                <span>
+                  <LocaleText>{canonical("qa0006")}</LocaleText>
+                </span>
               </div>
               <h2>
                 <LocaleText>{x.name}</LocaleText>

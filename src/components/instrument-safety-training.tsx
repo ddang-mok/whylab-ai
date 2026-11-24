@@ -63,7 +63,9 @@ export function InstrumentSafetyTraining({
       <Link className="text-link" href="/safety/instruments">
         <LocaleText>{canonical("m0424")}</LocaleText>
       </Link>
-      <div className="page-label">INSTRUMENT SAFETY / CONCEPT TRAINING</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0028")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{module.title}</LocaleText>
       </h1>
@@ -130,7 +132,9 @@ export function InstrumentSafetyTraining({
       </LocaleAttributes>
       <article className="card">
         <span className="eyebrow">
-          SCENARIO <LocaleText>{index + 1}</LocaleText> /{" "}
+          {" "}
+          <LocaleText>{canonical("qa0029")}</LocaleText>{" "}
+          <LocaleText>{index + 1}</LocaleText> /{" "}
           <LocaleText>{module.scenarios.length}</LocaleText>
         </span>
         <h2>

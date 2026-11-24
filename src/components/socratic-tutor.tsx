@@ -244,7 +244,9 @@ export function SocraticTutor() {
     );
   return (
     <>
-      <div className="page-label">WHYLAB AI / SOCRATIC REFLECTION</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0040")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0741")}</LocaleText>
       </h1>

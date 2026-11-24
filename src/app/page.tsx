@@ -16,7 +16,9 @@ const icons = [Zap, Activity, Gauge, Waves];
 export default function Home() {
   return (
     <>
-      <div className="page-label">WHYLAB AI / INTERACTIVE LEARNING</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0010")}</LocaleText>
+      </div>
       <section className="hero">
         <div>
           <span className="eyebrow">
@@ -55,7 +57,9 @@ export default function Home() {
       <section id="learning">
         <div className="section-head">
           <div>
-            <span className="eyebrow">THE LEARNING LOOP</span>
+            <span className="eyebrow">
+              <LocaleText>{canonical("qa0011")}</LocaleText>
+            </span>
             <h2>
               <LocaleText>{canonical("m0040")}</LocaleText>
             </h2>
@@ -95,7 +99,9 @@ export default function Home() {
       <section className="safety-banner">
         <ShieldCheck />
         <div>
-          <span className="eyebrow">SAFETY FIRST</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0012")}</LocaleText>
+          </span>
           <h2>
             <LocaleText>{canonical("m0047")}</LocaleText>
           </h2>
@@ -113,7 +119,9 @@ export default function Home() {
       <section>
         <div className="section-head">
           <div>
-            <span className="eyebrow">INSTRUMENT ACADEMY</span>
+            <span className="eyebrow">
+              <LocaleText>{canonical("qa0013")}</LocaleText>
+            </span>
             <h2>
               <LocaleText>{canonical("m0051")}</LocaleText>
             </h2>

@@ -456,8 +456,12 @@ export function ExperimentControls({
                       })
                     }
                   >
-                    <option value="DCV">DC Voltage</option>
-                    <option value="DCI">DC Current</option>
+                    <option value="DCV">
+                      <LocaleText>{canonical("qa0019")}</LocaleText>
+                    </option>
+                    <option value="DCI">
+                      <LocaleText>{canonical("qa0020")}</LocaleText>
+                    </option>
                   </select>
                 </LocaleAttributes>
               </label>

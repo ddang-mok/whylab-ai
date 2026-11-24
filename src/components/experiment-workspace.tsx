@@ -115,7 +115,9 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
         <LocaleText>{canonical("m0286")}</LocaleText>
       </Link>
       <div className="page-label">
-        SHARED VIRTUAL LAB / <LocaleText>{id.toUpperCase()}</LocaleText>
+        {" "}
+        <LocaleText>{canonical("qa0024")}</LocaleText>{" "}
+        <LocaleText>{id.toUpperCase()}</LocaleText>
       </div>
       <h1>
         <LocaleText>{experiment.title}</LocaleText>

@@ -170,7 +170,8 @@ export function InvestigationWorkspace({
         <LocaleText>{canonical("m0472")}</LocaleText>
       </Link>
       <div className="page-label">
-        MEASUREMENT INVESTIGATION /{" "}
+        {" "}
+        <LocaleText>{canonical("qa0032")}</LocaleText>{" "}
         <LocaleText>{s.id.toUpperCase()}</LocaleText>
       </div>
       <h1>

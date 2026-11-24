@@ -4,7 +4,9 @@ import { Dashboard } from "@/components/dashboard";
 export default function Page() {
   return (
     <>
-      <div className="page-label">MY LEARNING</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0001")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0001")}</LocaleText>
       </h1>

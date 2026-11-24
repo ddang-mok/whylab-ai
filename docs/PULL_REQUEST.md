@@ -30,3 +30,12 @@ Adds next-intl request/provider integration with centralized matching catalogs, 
 Missing translation/key/placeholder checks now gate production builds. English reasoning and deterministic pre-lab caution recognition extend the existing safety/tutoring rules without duplicating physical models. A structural comparison confirmed unchanged numerical calculation logic in the RC/DC circuit, run, acquisition, instrument and Ohm's-law modules after message extraction.
 
 Final Phase 11 validation: reproducible npm ci, strict typecheck, 130 unit tests across 18 files, all 71 Chromium tests, production build and 1,568-message translation coverage passed. English mobile safety-title overflow was fixed. Tests cover all implemented English routes, bilingual state/draft preservation, actual RC-data tutor context, misconceptions, browser/saved preferences, chart tooltips and mobile/tablet/desktop layouts alongside the existing Korean suite. Live provider operation and independent bilingual editorial review remain unverified; no credentials or deployments were enabled. See docs/I18N.md.
+
+
+## Bilingual UX and accessibility QA
+
+Fixes mobile concept text that scaled to roughly 6px, excessive breadboard Tab stops, font-dependent arrow glyphs, color-only waveform distinctions, 49 untranslated secondary labels and an initial-hydration slider interaction race. Native controls now wait for client readiness; physical models, safety rules, tutor grounding, numerical values and learning storage remain unchanged.
+
+Adds bilingual 390/768/1440px route/axe checks, delayed-script hydration regression, roving keyboard/focus and reduced-motion checks, full bilingual safety quizzes, four-panel language/measurement invariance and localized 429/503 tutor fallback tests. Translation coverage now includes English JSX leaves and ambiguous canonical meanings.
+
+Final validation: strict typecheck, 130 unit tests, all 89 Chromium tests, 102 automated WCAG A/AA scans with zero detected violations, 1,617-message coverage gate, production build and diff checks passed. Ten final screenshots were captured and opened for inspection. No lint script is configured. Full accessibility conformance, actual screen-reader user trials, live OpenAI operation, manufacturer verification and deployment are not claimed. See docs/QA_PHASE12.md and PROGRESS.md.

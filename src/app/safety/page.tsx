@@ -5,7 +5,9 @@ import { SafetyAcademy } from "@/components/safety-academy";
 export default function Page() {
   return (
     <>
-      <div className="page-label">01 / SAFETY ACADEMY</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0016")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0066")}</LocaleText>
       </h1>

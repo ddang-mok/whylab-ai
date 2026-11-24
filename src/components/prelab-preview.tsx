@@ -142,7 +142,9 @@ export function PrelabPreview() {
     guide = guidance[circuit];
   return (
     <>
-      <div className="page-label">PRE-LAB PREVIEW</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0035")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0583")}</LocaleText>
       </h1>
@@ -572,7 +574,8 @@ export function PrelabPreview() {
                       <>
                         <p>
                           <Link className="button" href="/lab/breadboard">
-                            RC Breadboard Tutor →
+                            {" "}
+                            <LocaleText>{canonical("qa0036")}</LocaleText>{" "}
                           </Link>
                         </p>
                         <Link

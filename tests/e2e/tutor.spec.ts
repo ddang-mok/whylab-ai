@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { message, translate } from "../../src/lib/i18n/translate";
 async function runRC(page: Page) {
   await page.goto("/lab/experiments/rc-low-pass");
   await page
@@ -54,7 +55,9 @@ test("offline Socratic dialogue uses a real RC run, detects misconceptions, prog
   await page
     .getByRole("button", { name: "이 기록으로 새 튜터 세션", exact: true })
     .click();
-  await expect(page.getByRole("listitem").filter({ hasText: "출력 전압 읽기" })).toContainText("1.693466");
+  await expect(
+    page.getByRole("listitem").filter({ hasText: "출력 전압 읽기" }),
+  ).toContainText("1.693466");
   await expect(page.locator(".tutor-question")).toHaveCount(1);
   await page
     .getByRole("button", { name: "단계별 힌트 요청", exact: true })
@@ -116,61 +119,85 @@ test("offline Socratic dialogue uses a real RC run, detects misconceptions, prog
     .click();
   await expect(page.locator(".tutor-dialog")).toHaveCount(0);
 });
-for (const status of [429, 503])
-  test(`explicit online consent and failure ${status} produce honestly labelled offline fallback`, async ({
-    page,
-  }) => {
-    await runRC(page);
-    await page.route("**/api/tutor/session", async (route) =>
-      route.request().method() === "GET"
-        ? route.fulfill({ json: { onlineAvailable: true } })
-        : route.fulfill({ json: { csrf: "test-only-csrf" } }),
-    );
-    await page.route("**/api/tutor", async (route) =>
-      route.fulfill({ status, json: { error: "PROVIDER_UNAVAILABLE" } }),
-    );
-    await page.goto("/reflection/tutor");
-    await page
-      .getByRole("button", { name: "이 기록으로 새 튜터 세션", exact: true })
-      .click();
-    await page.getByLabel("학습 계정", { exact: true }).fill("test-learner");
-    await page
-      .getByLabel("학습 계정 비밀번호", { exact: true })
-      .fill("not-a-real-password-test");
-    await expect(
-      page.getByRole("button", {
-        name: "인증하고 온라인 모드 선택",
+for (const locale of ["ko", "en"] as const)
+  for (const status of [429, 503])
+    test(`${locale}: consent and failure ${status} preserve localized offline fallback`, async ({
+      page,
+    }) => {
+      const t = (text: string) => translate(text, locale);
+      await runRC(page);
+      await page.route("**/api/tutor/session", async (route) =>
+        route.request().method() === "GET"
+          ? route.fulfill({ json: { onlineAvailable: true } })
+          : route.fulfill({ json: { csrf: "test-only-csrf" } }),
+      );
+      await page.route("**/api/tutor", async (route) => {
+        expect(route.request().postDataJSON().locale).toBe(locale);
+        await route.fulfill({
+          status,
+          json: { error: "PROVIDER_UNAVAILABLE" },
+        });
+      });
+      await page.goto("/reflection/tutor");
+      if (locale === "en") {
+        await page
+          .getByRole("button", { name: "English", exact: true })
+          .click();
+        await expect(page.locator("html")).toHaveAttribute("lang", "en");
+      }
+      await page
+        .getByRole("button", {
+          name: t("이 기록으로 새 튜터 세션"),
+          exact: true,
+        })
+        .click();
+      await page
+        .getByLabel(t("학습 계정"), { exact: true })
+        .fill("test-learner");
+      await page
+        .getByLabel(t("학습 계정 비밀번호"), { exact: true })
+        .fill("not-a-real-password-test");
+      const login = page.getByRole("button", {
+        name: t("인증하고 온라인 모드 선택"),
         exact: true,
-      }),
-    ).toBeDisabled();
-    await page
-      .getByLabel(
-        "선택한 실험 조건·예측·가설·대화가 외부 OpenAI API로 전송됨을 이해하고 동의합니다.",
-        { exact: true },
-      )
-      .check();
-    await page
-      .getByRole("button", { name: "인증하고 온라인 모드 선택", exact: true })
-      .click();
-    await expect(page.getByTestId("tutor-mode")).toContainText(
-      "온라인 AI 모드",
-    );
-    await page
-      .getByLabel("나의 답변", { exact: true })
-      .fill("예측과 관찰의 차이를 확인하고 싶다");
-    await page
-      .getByRole("button", { name: "답변하고 질문 이어가기", exact: true })
-      .click();
-    await expect(page.getByTestId("tutor-mode")).toContainText(
-      "오프라인 연습 · 실제 AI 응답 아님",
-    );
-    await expect(page.locator(".tutor-question").last()).toContainText(
-      "오프라인 연습 질문 · 실제 AI 아님",
-    );
-    await expect(page.getByRole("alert", { name: "튜터 안내" })).toContainText(
-      status === 429 ? "요청 제한" : "오프라인",
-    );
-  });
+      });
+      await expect(login).toBeDisabled();
+      await page
+        .getByLabel(
+          t(
+            "선택한 실험 조건·예측·가설·대화가 외부 OpenAI API로 전송됨을 이해하고 동의합니다.",
+          ),
+          { exact: true },
+        )
+        .check();
+      await login.click();
+      await expect(page.getByTestId("tutor-mode")).toContainText(
+        message("m0743", locale),
+      );
+      const original = "예측과 관찰의 차이를 확인하고 싶다";
+      await page.getByLabel(t("나의 답변"), { exact: true }).fill(original);
+      await page
+        .getByRole("button", { name: t("답변하고 질문 이어가기"), exact: true })
+        .click();
+      await expect(page.getByTestId("tutor-mode")).toContainText(
+        message("m0744", locale),
+      );
+      await expect(page.locator(".tutor-question").last()).toContainText(
+        message("m0766", locale),
+      );
+      const alert = page.getByRole("alert", {
+        name: t("튜터 안내"),
+        exact: true,
+      });
+      await expect(alert).toContainText(
+        message(status === 429 ? "m0736" : "m0737", locale),
+      );
+      await expect(page.locator(".tutor-student").last()).toContainText(
+        original,
+      );
+      if (locale === "en")
+        expect(await alert.textContent()).not.toMatch(/[가-힣]/);
+    });
 test("tutor responsive layout and original self-reflection notes remain accessible", async ({
   page,
 }) => {

@@ -5,7 +5,9 @@ import { Reflection } from "@/components/reflection";
 export default function Page() {
   return (
     <>
-      <div className="page-label">05 / AI REFLECTION</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0015")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0063")}</LocaleText>
       </h1>

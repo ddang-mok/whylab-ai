@@ -87,7 +87,9 @@ export function SafetyAcademy() {
         </LocaleAttributes>
         <article className="card lesson-content">
           <span className="eyebrow">
-            LESSON <LocaleText>{index + 1}</LocaleText> /{" "}
+            {" "}
+            <LocaleText>{canonical("qa0038")}</LocaleText>{" "}
+            <LocaleText>{index + 1}</LocaleText> /{" "}
             <LocaleText>{safetyLessons.length}</LocaleText>
           </span>
           <h2>

@@ -144,7 +144,9 @@ export function InstrumentKnowledgePanel({
     <section id="instrument-evidence" className="knowledge-section">
       <div className="section-head">
         <div>
-          <span className="eyebrow">KNOWLEDGE & EVIDENCE</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0025")}</LocaleText>
+          </span>
           <h2>
             <LocaleText>{canonical("m0415")}</LocaleText>
           </h2>

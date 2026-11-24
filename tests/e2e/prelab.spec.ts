@@ -36,13 +36,13 @@ test("offline upload never pretends to extract, asks questions and leads to RC a
     page.getByRole("heading", { name: "학생이 보충할 질문", exact: true }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "RC Breadboard Tutor →", exact: true }),
+    page.getByRole("link", { name: "RC 브레드보드 학습 →", exact: true }),
   ).toHaveCount(0);
   await page
     .getByLabel("자료와 질문을 비교했습니다.", { exact: false })
     .check();
   await page
-    .getByRole("link", { name: "RC Breadboard Tutor →", exact: true })
+    .getByRole("link", { name: "RC 브레드보드 학습 →", exact: true })
     .click();
   await expect(page).toHaveURL(/\/lab\/breadboard$/);
   expect(calls).toBe(0);

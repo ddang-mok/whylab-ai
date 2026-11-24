@@ -5,7 +5,9 @@ import { VirtualLab } from "@/components/virtual-lab";
 export default function Page() {
   return (
     <>
-      <div className="page-label">03 / VIRTUAL LAB</div>
+      <div className="page-label">
+        <LocaleText>{canonical("qa0009")}</LocaleText>
+      </div>
       <h1>
         <LocaleText>{canonical("m0021")}</LocaleText>
       </h1>

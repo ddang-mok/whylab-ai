@@ -6,6 +6,26 @@ const traverse = traverseModule.default ?? traverseModule;
 const ko = JSON.parse(fs.readFileSync("src/lib/i18n/messages/ko.json")),
   en = JSON.parse(fs.readFileSync("src/lib/i18n/messages/en.json"));
 const errors = [];
+// Public names, abbreviations, units, equations and native language labels are shared.
+const sharedJsxCopy = new Set([
+  "Don't Just Measure. Understand Why.",
+  "WhyLab AI · Don't Just Measure. Understand Why.",
+  "WhyLab",
+  "English",
+  "DC Power Supply",
+  "Oscilloscope",
+  "Digital Multimeter",
+  "Function Generator",
+  "Vpp",
+  "High-Z",
+  "V/div",
+  "ms/div",
+  "div",
+  "KiB",
+  "Volts/div",
+  "Time/div",
+  "|H| = 1/√(1+(ωRC)²) · ∠H = −atan(ωRC)",
+]);
 const placeholders = (v) =>
   Array.from(v.matchAll(/\{p\d+\}/g), (m) => m[0])
     .sort()
@@ -24,6 +44,13 @@ for (const id of new Set([...Object.keys(ko), ...Object.keys(en)])) {
     if (placeholders(ko[id]) !== placeholders(en[id]))
       errors.push(`Placeholder mismatch ${id}`);
   }
+}
+const englishBySource = new Map();
+for (const [id, source] of Object.entries(ko)) {
+  const english = en[id]?.trim().toLowerCase();
+  if (englishBySource.has(source) && englishBySource.get(source) !== english)
+    errors.push(`Ambiguous canonical translation ${id}`);
+  englishBySource.set(source, english);
 }
 const walk = (p) =>
   fs
@@ -45,6 +72,11 @@ for (const file of walk("src").filter(
         errors.push(`Uncatalogued text ${file}:${p.node.loc?.start.line}`);
     },
     JSXText(p) {
+      const text = p.node.value.replace(/\s+/g, " ").trim();
+      if (/[A-Za-z]{3}/.test(text) && !sharedJsxCopy.has(text))
+        errors.push(
+          `Uncatalogued English JSX copy ${file}:${p.node.loc?.start.line}: ${text}`,
+        );
       if (/[가-힣]/.test(p.node.value) && p.node.value.trim() !== "한국어")
         errors.push(`Uncatalogued JSX text ${file}:${p.node.loc?.start.line}`);
     },

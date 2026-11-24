@@ -51,7 +51,9 @@ export function VirtualLab() {
       </div>
       <div className="lab-grid">
         <section className="card">
-          <span className="eyebrow">01 / PREDICT</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0046")}</LocaleText>
+          </span>
           <h2>
             <LocaleText>{canonical("m0901")}</LocaleText>
           </h2>
@@ -89,7 +91,9 @@ export function VirtualLab() {
               />
             </LocaleAttributes>
           </label>
-          <span className="eyebrow">02 / CONFIGURE</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0047")}</LocaleText>
+          </span>
           <h3>
             <LocaleText>{canonical("m0905")}</LocaleText>
           </h3>
@@ -141,7 +145,9 @@ export function VirtualLab() {
           </button>
         </section>
         <section className="card">
-          <span className="eyebrow">03 / OBSERVE</span>
+          <span className="eyebrow">
+            <LocaleText>{canonical("qa0048")}</LocaleText>
+          </span>
           <h2>
             <LocaleText>{canonical("m0911")}</LocaleText>
           </h2>

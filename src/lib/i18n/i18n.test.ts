@@ -18,6 +18,12 @@ it("keeps complete bilingual resources, matching placeholders, exact identifiers
       [...value.matchAll(/\{p\d+\}/g)].map((m) => m[0]).sort(),
     );
   }
+  const meanings = new Map<string, string>();
+  for (const [id, source] of Object.entries(ko)) {
+    const english = en[id as keyof typeof en].toLowerCase().trim();
+    if (meanings.has(source)) expect(english, id).toBe(meanings.get(source));
+    meanings.set(source, english);
+  }
   expect(() => message("missing", "en")).toThrow("MISSING_TRANSLATION");
   expect(translate(canonical("m0114", { p0: "A.a5" }), "en")).toBe("Hole A.a5");
   expect(
