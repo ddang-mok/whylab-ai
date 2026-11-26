@@ -1,5 +1,7 @@
 # WhyLab AI — Final Demo and Submission Readiness
 
+> Historical pre-commit review. The later [real-world readiness report](REAL_WORLD_READINESS.md) records the actual Phase16–19 implementation commit and verified branch push, fresh checks and remaining live-AI/physical/deployment blockers. Statements below about an uncommitted working tree describe this report's original snapshot, not the current Git state.
+
 Review date:2026-11-26 (Asia/Seoul). **Review complete: the local manual/simulation/offline path passes; live-AI-plus-real-measurement submission is not yet demonstrated.** This is an engineering/scripted review, not observed student usability testing or physical equipment verification. No deployment, merge, provider enablement or paid call is authorized/performed by this report.
 
 ## 1. Reviewed repository and implementation boundary

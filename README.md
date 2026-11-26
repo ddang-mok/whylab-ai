@@ -4,6 +4,10 @@ AI-powered interactive STEM laboratory learning platform
 
 Don't Just Measure. Understand Why.
 
+최신 [실환경 준비 현황](docs/REAL_WORLD_READINESS.md): 16–19단계 구현은 검증된 개발 브랜치에 커밋·푸시되었습니다. 실제 AI 호출·실측·배포 검증은 아직 BLOCKED입니다.
+
+Latest [real-world readiness evidence](docs/REAL_WORLD_READINESS.md): Phase16–19 implementation is committed and pushed on a tested development branch. Live inference, genuine physical measurement validation and deployed-site QA remain BLOCKED.
+
 한국어·영어로 사용할 수 있는 실험 학습 플랫폼입니다. 안전교육, 가상 계측기, RC/DC 실험, 측정 오류 탐구, 브레드보드 연습, Pre-Lab Preview와 근거 기반 성찰 튜터를 제공합니다. 가상 계측기의 값은 시뮬레이션이며, My Lab Memory의 사용자 입력 실측값은 별도 출처로 구분합니다. 온라인 AI는 별도의 서버 설정·인증·동의가 필요하며 기본 모드는 오프라인 연습입니다.
 
 A bilingual Korean/English laboratory learning platform with safety lessons, virtual instruments, RC/DC experiments, troubleshooting, breadboard practice, Pre-Lab Preview and grounded Socratic reflection. Virtual instrument readings are simulated; user-entered physical readings in My Lab Memory have a separate declared origin. Live AI requires separate server configuration, authentication and consent; offline practice is the default.
