@@ -1,5 +1,59 @@
 # WhyLab AI — Real-world readiness evidence
 
+## Current Preview and post-Publish retest —2026-11-27 (Asia/Seoul)
+
+**Deployment: Ready — owner reported. Remote functional verification: BLOCKED by the active cloud network policy.** Use the existing Preview; do not redeploy or enable online AI. Lack of `VERCEL_TOKEN` is not a blocker for testing an accessible public URL.
+
+| Owner-provided deployment metadata | Value |
+| --- | --- |
+| Team / project | MOKSTUDIO / whylab-ai |
+| Dashboard | <https://vercel.com/mokstudio/whylab-ai> |
+| Environment / state | Preview / Ready |
+| Branch / commit | `feat/phase16-19-real-world-readiness-20261126` / `8ec78c3` |
+| Existing URL | <https://whylab-cq80f3xa6-mokstudio.vercel.app> |
+
+This metadata is attributed to the owner, not relabelled as independent dashboard/runtime verification. No new deployment was created.
+
+### Network and version checks actually performed
+
+The owner completed adding the Preview domain and Publish. Readback now shows a new configuration draft based on published version ending`6b085ae24ee8819caed2be43b49a3db9`, with the exact Preview hostname present. **Do not repeat Publish or rewrite this correct rule.**
+
+The selected running environment still reports source version ending`6b042a33d708819c9561b62a0af35b28`. Its spec/observed revision is`6`, observations are current, network enforcement is active, but custom allowed hosts remain empty and the Preview hostname is absent. The startup policy also lacks it. These are observed configuration/version differences; a runtime revision change alone does not verify the desired hostname grant.
+
+Fresh requests to `/` and `/api/tutor/session` both failed with curl exit56, proxy CONNECT403, final HTTPS status000 (`server:envoy`). A further homepage probe after a workspace reconnection had the same result. **These are cloud-proxy failures, not Vercel/app HTTP403, a Vercel login diagnosis or an expected offline503.** No application response or student file reached the site; no provider call was made. HTTP headers/results and version evidence are under `/tmp/whylab-publish-retest/`.
+
+The saved environment is named `whylab-ai`. The available tools expose status/draft operations but no live environment-switch/reattach/new-instance operation. Next action is to select/connect an execution environment using the latest published version, or apply the hostname to this current instance through supported runtime settings if offered. Then recheck the live host rule and the same existing URL. No proxy/TLS/protection bypass or additional token is required/requested. Legitimate Preview authentication, if subsequently encountered, must be recorded separately.
+
+| Requested remote check | Result |
+| --- | --- |
+| Existing website access | **BLOCKED** — actual proxy connection denial |
+| Korean/English switching/state | **BLOCKED** — UI not reached |
+| Mobile390px / desktop1440px | **BLOCKED** — no layout interaction/screenshot obtained |
+| Actual PDF upload/manual confirmation | **BLOCKED** — neither file uploaded to the site |
+| Breadboard / RC / W1 / stale-output clearing | **BLOCKED** — no remote simulation executed |
+| My Lab Memory save/reload | **BLOCKED** — no record written or physical reading fabricated |
+| Actual application API behavior/errors | **BLOCKED; app responses NOT TESTED** — transport denied before app |
+
+Ready and remote functional PASS remain separate. Previous local unit/build/browser results below are historical and were not rerun or counted as remote evidence. No online AI activation or production/main/domain change occurred.
+
+### Owner-browser checks while cloud access is unresolved
+
+1. Open the existing URL and home/dashboard/pre-lab/lab/memory routes. Record protection/login pages separately from application errors.
+2. Switch 한국어↔English; save a clearly labelled QA note and reload. Route, selected language, authored text and scientific values must persist as applicable.
+3. Inspect390px mobile and1440px desktop widths for clipped controls/page-wide overflow, usable menu/keyboard focus, PDF original view/zoom and contained board scrolling. These are proposed checks, not executed results.
+4. Upload original PDF01 and PDF02; inspect their originals, keep AI unavailable, and manually confirm explicit topology/values/source conditions. Manual entries are not image-recognition results. Normal QA topology: R1=1000ohm Vin→Vout, C1=1e-6F Vout→GND, source Vin→GND, sine100Hz/2Vpp/offset0V, labelled ideal0ohm source/no probe loading. High-Z is an explicit QA amplitude-reference assumption, not a verified equipment setting.
+5. Under those ideal assumptions, expect fc≈159.154943Hz, gain≈0.846733, Vout≈1.693466Vpp; all are simulated. Prepare/open the imported board and inspect virtual Vin/Vout/GND/probes. Enter PDF02's W1 Vout→GND and reconfirm: normal output must be blocked. Adding that wire to a previously run virtual normal graph should clear stale numeric results; label that edit counterfactual and leave the original file unchanged.
+6. Register a clearly named synthetic QA scope, copy the actual displayed simulated Vpp into memory with **simulation** origin/functionVpp/unitV, notes and no characterized reference. Save/reload/switch language; preserve raw values/writing. Delete only dedicated QA records if testing deletion; never clear existing student data or label synthetic values actual.
+7. Open `/api/tutor/session`: expected200 JSON `onlineAvailable:false`. Same-origin no-file `POST /api/tutor/prelab` and `POST /api/tutor` are expected503 `ONLINE_UNAVAILABLE` in offline mode. These expected503s are not application defects; record actual results, unexpected500/HTML/console errors and sanitized hosting logs. Do not enable AI or share credentials/cookies.
+
+### Workspace continuity
+
+During this follow-up the selected filesystem was observed as a clean initial checkout on branch`work`, commit`2a6d4b6`; previous uncommitted reports/templates, attachments, dependency caches and artifacts were not present. No agent deletion/reset was performed. The requested remote branch still held`8ec78c3`; fetched it and safely checked out the exact requested branch. The first automatic tracking attempt failed; checking out the verified remote reference without tracking succeeded, with a clean tree. The full committed Phase16–19 application is recovered unchanged. Earlier uncommitted artifacts are not claimed restored. This current note and progress entry are newly recorded; prior task logs referenced below are not available in this fresh workspace and are not new-run evidence.
+
+---
+
+## Historical local review —2026-11-26
+
 Review: **2026-11-26, Asia/Seoul**. Scope: the four requested Phase16–19 release requirements. **Overall: BLOCKED.** Code is committed, pushed and locally tested; live inference, genuine physical measurements and deployed-site QA remain unevidenced. This is not physical safety approval or submission acceptance.
 
 요약: 코드 커밋·푸시와 로컬 검사는 완료했습니다. 실제 AI 호출, 실물 계측값 검증, 배포 사이트 검증은 각각 필요한 설정·자료·접근이 없어 BLOCKED입니다. 수동 입력과 시뮬레이션을 실제 AI 인식이나 실측으로 대체하지 않았습니다.
@@ -11,7 +65,7 @@ Review: **2026-11-26, Asia/Seoul**. Scope: the four requested Phase16–19 relea
 | **A. Git commit** | **PASS** | Branch `feat/phase16-19-real-world-readiness-20261126`; implementation SHA `a33ab9130b50fe7a7c4db632b9c20845bebc948a`; actual non-force push succeeded, matching remote SHA verified. A documentation-only follow-up records this review. |
 | **B. Live AI inference** | **BLOCKED** | Both actual PDFs upload, but session reports `onlineAvailable:false`; local analysis endpoint returns HTTP503 `ONLINE_UNAVAILABLE`. No provider request, response, request ID, token usage, parsed circuit or automatic handoff exists. |
 | **C. Physical measurement** | **BLOCKED — REAL DATA REQUIRED** | No authorized human supplied instrument identity, conditions or raw physical Vin/Vout readings. No actual-data comparison, bias estimate or correction is claimed. |
-| **D. Deployment** | **BLOCKED** | No deployed URL/version, hosting-account access or publishing authorization supplied/discovered. Deployed browser tests and deployment runtime logs: **NOT TESTED**. Local build success is separate evidence. |
+| **D. Deployment / remote verification** | **Ready — owner reported; remote QA BLOCKED** | Owner supplied the existing Preview URL and reported commit`8ec78c3`; current live network policy denies that host. Actual deployed functionality/logs remain NOT TESTED. See current update above; no new deployment/token is required for public URL checks. |
 
 ## A. Reproducible Git snapshot
 
@@ -88,7 +142,7 @@ Preserve originals and unknowns. Compare under matched explicit assumptions. A t
 
 ## D. Deployment, security and privacy
 
-**BLOCKED.** No deployed URL/version or Vercel project binding was found or supplied; hosting-account/CLI access was unavailable. Cloud portal discovery exposes SSH only, no HTTP preview URL. No preview/production publishing, main merge, paid provider activation or public AI enabling occurred. Actual deployment logs, deployment-origin authentication/cookies/API behavior and deployed browser journeys are **NOT TESTED**.
+**Current update:** the owner has completed a Ready Preview and supplied its URL/project/branch/commit. Creating a deployment is no longer pending. Remote functional QA is blocked by this instance's hostname policy/version binding. The original audit lacked a URL; that historical limitation has been resolved. Actual app responses/logs remain NOT TESTED; lack of management credentials does not prohibit testing an accessible public website. No redeployment or online AI activation occurred.
 
 Local deployment preparation **PASS**: production build, Node24/npm11 constraints, Next.js/Vercel install/build configuration, blank `.env.example`, bilingual and responsive regressions. The local production server on port 3000 is not a deployment.
 
@@ -121,6 +175,6 @@ Remaining steps:
 1. Review the pushed commits, create the PR and observe remote CI; no PR/merge success claimed.
 2. In a separately authorized authenticated host, provision secure settings and approved provider access/quotas/privacy. Execute actual inference on both PDFs, preserve original candidates/sanitized metadata, then test confirmation/handoff separately. Live inference stays **BLOCKED** until evidenced.
 3. Obtain genuine operator readings/conditions, preserve their provenance and compare with theory. Until then **BLOCKED — REAL DATA REQUIRED**; no correction without characterized-reference evidence.
-4. Obtain explicit deployment authorization/access, deploy an offline preview and perform actual URL/log/browser QA. Production publishing and live AI enabling are separate decisions.
+4. Connect an execution environment using the latest published configuration, or apply the exact host to the current runtime through supported settings, then validate the existing Preview. Do not redeploy or ask for another Publish/token merely to test a public URL. Production publishing and live AI enabling remain separate decisions.
 
 Local evidence supports an honest offline/manual teaching demonstration. **The four-part real-world readiness request is not fully complete.**
