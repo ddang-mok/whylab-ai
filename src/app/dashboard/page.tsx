@@ -8,10 +8,10 @@ export default function Page() {
         <LocaleText>{canonical("qa0001")}</LocaleText>
       </div>
       <h1>
-        <LocaleText>{canonical("m0001")}</LocaleText>
+        <LocaleText>{canonical("u_today")}</LocaleText>
       </h1>
       <p className="lead">
-        <LocaleText>{canonical("m0002")}</LocaleText>
+        <LocaleText>{canonical("u_intro")}</LocaleText>
       </p>
       <Dashboard />
     </>

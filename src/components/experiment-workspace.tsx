@@ -13,6 +13,7 @@ import { runExperiment, physicalKey } from "@/lib/experiments/run";
 import { validPrediction, canRun } from "@/lib/experiments/storage";
 import { useExperiment } from "./use-experiment";
 import { useLearning } from "./learning-provider";
+import { CircuitUnderstanding, WaveformSettingsHelp } from "./circuit-understanding";
 import { ExperimentControls } from "./experiment-controls";
 import { ExperimentResults } from "./experiment-results";
 const steps = [
@@ -204,6 +205,8 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
             <p>
               <LocaleText>{experiment.objective}</LocaleText>
             </p>
+            <CircuitUnderstanding id={id} />
+            <details className="theory-panel"><summary><LocaleText>{canonical("l_theory")}</LocaleText></summary>
             <LocaleText>
               {id === "rc-low-pass" ? (
                 <>
@@ -234,6 +237,7 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
                 </>
               )}
             </LocaleText>
+            </details>
             <p className="caption">
               <LocaleText>{canonical("m0306")}</LocaleText>
             </p>
@@ -367,6 +371,7 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
             <h2>
               <LocaleText>{canonical("m0319")}</LocaleText>
             </h2>
+            {id === "rc-low-pass" && <WaveformSettingsHelp />}
             <ExperimentControls id={id} c={s.config} change={change} />
             <LocaleText>
               {configError && (
@@ -550,6 +555,14 @@ export function ExperimentWorkspace({ id }: { id: ExperimentId }) {
               prediction={s.runPrediction}
               analyze
             />
+            <section className="investigation-next">
+              <h3><LocaleText>{canonical("q_investigate")}</LocaleText></h3>
+              <p><LocaleText>{canonical("q_investigate_desc")}</LocaleText></p>
+              <div className="actions">
+                <Link className="text-link" href={`/lab/troubleshooting/${id === "rc-low-pass" ? "case-01" : "case-06"}`}><LocaleText>{canonical(id === "rc-low-pass" ? "q_reading" : "q_current")}</LocaleText> →</Link>
+                <Link className="text-link" href={`/reflection/tutor#${id}`}><LocaleText>{canonical("q_tutor")}</LocaleText> →</Link>
+              </div>
+            </section>
             <button className="button" onClick={() => navigate(5)}>
               <LocaleText>{canonical("m0339")}</LocaleText>
             </button>

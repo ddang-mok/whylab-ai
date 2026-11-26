@@ -1,6 +1,9 @@
 import { canonical } from "@/lib/i18n/canonical";
 import { z } from "zod";
+import { conductorConnectivity } from "../circuit-import/connectivity";
 import { rcTransfer } from "../experiments/circuits";
+import { runRC } from "../experiments/run";
+import type { ExperimentConfig } from "../experiments/types";
 export const rows = 63;
 export const columns = [
   "a",
@@ -107,18 +110,12 @@ export function strip(h: string): string {
   return `${board}:${columns.indexOf(track as (typeof columns)[number]) < 5 ? "upper" : "lower"}:${column}`;
 }
 export function connectivity(parts: readonly Part[]) {
-  const parent = new Map(holes.map((h) => [strip(h), strip(h)]));
-  function find(n: string): string {
-    const p = parent.get(n)!;
-    if (p === n) return n;
-    const root = find(p);
-    parent.set(n, root);
-    return root;
-  }
-  for (const p of parts)
-    if (p.kind === "wire" || (p.kind === "button" && p.closed))
-      parent.set(find(strip(p.a)), find(strip(p.b)));
-  return (h: string) => find(strip(h));
+  const node = conductorConnectivity(
+    [...new Set(holes.map(strip))],
+    parts.filter(p => p.kind === "wire" || (p.kind === "button" && p.closed))
+      .map(p => [strip(p.a),strip(p.b)] as const),
+  );
+  return (h: string) => node(strip(h));
 }
 export function decodeBoard(raw: string | null): BoardState {
   try {
@@ -138,15 +135,17 @@ export interface Issue {
   code: string;
   message: string;
   step: number;
+  relatedHoles: string[];
 }
 export function inspectBoard(s: BoardState): Issue[] {
   const node = connectivity(s.parts),
     issues: Issue[] = [];
-  const add = (code: string, message: string, step: number) =>
+  const add = (code: string, message: string, step: number, relatedHoles: string[] = []) =>
     issues.push({
       code,
       message,
       step,
+      relatedHoles: [...new Set(relatedHoles)],
     });
   const roles = ["input", "output", "ground"] as const;
   const net = (r: Role) => (s.nodes[r] ? node(s.nodes[r]!) : null);
@@ -172,7 +171,7 @@ export function inspectBoard(s: BoardState): Issue[] {
         .some((other) => net(r) !== null && net(r) === net(other)),
     )
   )
-    add("short-circuit", canonical("m0939"), 0);
+    add("short-circuit", canonical("m0939"), 0, roles.flatMap(r => s.nodes[r] ? [s.nodes[r]!] : []));
   for (const p of s.parts) {
     if (
       ["resistor", "capacitor", "led"].includes(p.kind) &&
@@ -184,13 +183,14 @@ export function inspectBoard(s: BoardState): Issue[] {
           p0: labels[p.kind],
         }),
         1,
+        [p.a, p.b],
       );
     if (
       p.kind === "led" &&
       on(p.a, "ground") &&
       (on(p.b, "input") || on(p.b, "output"))
     )
-      add("incorrect-polarity", canonical("m0941"), 1);
+      add("incorrect-polarity", canonical("m0941"), 1, [p.a, p.b]);
   }
   const between = (p: Part, x: Role, y: Role) =>
     (on(p.a, x) && on(p.b, y)) || (on(p.b, x) && on(p.a, y));
@@ -206,6 +206,7 @@ export function inspectBoard(s: BoardState): Issue[] {
           p0: kind === "resistor" ? canonical("m0943") : canonical("m0944"),
         }),
         1,
+        [...ps.flatMap(p => [p.a,p.b]), ...[s.nodes[x],s.nodes[y]].filter((h): h is string => !!h)],
       );
   }
   for (const [kind, role] of [
@@ -222,24 +223,37 @@ export function inspectBoard(s: BoardState): Issue[] {
           p1: role === "input" ? canonical("m0327") : canonical("m0328"),
         }),
         kind === "generator" ? 2 : 3,
+        [...ps.flatMap(p => [p.a,p.b]), ...[s.nodes[role],s.nodes.ground].filter((h): h is string => !!h)],
       );
   }
-  // Rail names are labels, never voltage sources. Detect an intended ground rail with an isolated segment in use.
-  if (s.nodes.ground && holeInfo(s.nodes.ground).track.endsWith("N")) {
-    for (const p of s.parts)
-      for (const h of [p.a, p.b])
-        if (holeInfo(h).track.endsWith("N") && !on(h, "ground"))
-          add("power-rail", canonical("m0946"), 1);
+  // Rail markings do not determine signal role. Diagnose an isolated rail only
+  // where this RC exercise actually requires the component's reference endpoint.
+  if (s.nodes.ground) {
+    const references = s.parts.flatMap(p => {
+      if (["generator", "probe-input", "probe-output"].includes(p.kind)) return [p.b];
+      if (p.kind === "capacitor") {
+        if (on(p.a, "output")) return [p.b];
+        if (on(p.b, "output")) return [p.a];
+      }
+      return [];
+    });
+    for (const h of references)
+      if (holeInfo(h).track.endsWith("N") && !on(h, "ground"))
+        add("power-rail", canonical("m0946"), 1, [h,s.nodes.ground]);
   }
   if (s.parts.some((p) => p.kind === "led" || p.kind === "button"))
-    add("unsupported-topology", canonical("m0947"), 1);
+    add("unsupported-topology", canonical("m0947"), 1, s.parts.filter(p => p.kind === "led" || p.kind === "button").flatMap(p => [p.a,p.b]));
   return issues;
 }
-export function simulateBoard(s: BoardState, frequency: number) {
+export function simulateBoard(s: BoardState, frequency: number, importedConfig?: ExperimentConfig) {
   if (inspectBoard(s).length || !s.explanation.trim())
     throw new Error("ASSEMBLY_INCOMPLETE");
   if (!Number.isFinite(frequency) || frequency < 1 || frequency > 10000)
     throw new Error("INVALID_FREQUENCY");
+  if(importedConfig) {
+    const r=runRC({...importedConfig,frequency});
+    return {cutoff:r.theory.cutoff,tau:r.theory.tau,gain:r.physical.gain,phaseDeg:r.physical.phaseDeg,outputVpp:r.acquisition.outputMetrics.vpp};
+  }
   const h = rcTransfer(1000, 1e-6, frequency);
   return {
     cutoff: h.cutoff,

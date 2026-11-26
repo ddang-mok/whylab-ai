@@ -48,3 +48,16 @@ it("handles corrupt or inaccessible storage without creating records or changing
     }),
   ).not.toThrow();
 });
+it("separates a saved experiment continuation from the safety-first recommendation without fabricating activity", () => {
+  expect(learningOverview(emptyState(), { getItem: () => null }).resume).toBeNull();
+  const run = emptyExperiment();
+  run.step = 1;
+  run.prediction.reason = "My original reasoning";
+  const key = experimentStorageKey("rc-low-pass");
+  const raw = JSON.stringify(run);
+  const overview = learningOverview(emptyState(), {getItem: k => k === key ? raw : null});
+  expect(overview.next.href).toBe("/safety");
+  expect(overview.resume?.href).toBe("/lab/experiments/rc-low-pass");
+  expect(overview.completed).toBe(0);
+  expect(JSON.stringify(run)).toBe(raw);
+});

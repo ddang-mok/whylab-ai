@@ -32,7 +32,20 @@ export function addressKey(request: Request) {
 }
 export function sameOrigin(request: Request) {
   const origin = request.headers.get("origin");
-  return origin === new URL(request.url).origin;
+  if (!origin) return false;
+  try {
+    const url = new URL(request.url);
+    const host = request.headers.get("host");
+    // Next can construct request.url using its internal 0.0.0.0 bind address.
+    // Browser Origin must match the actual HTTP Host, preserving the request scheme.
+    // Do not infer public origins from untrusted X-Forwarded-* headers here.
+    if (host) {
+      const target = new URL(`${url.protocol}//${host}`);
+      if (target.username || target.password || target.pathname !== "/" || target.search || target.hash) return false;
+      return origin === target.origin;
+    }
+    return origin === url.origin;
+  } catch { return false; }
 }
 export async function boundedJSON(request: Request, limit = 65536) {
   if (Number(request.headers.get("content-length") || 0) > limit)

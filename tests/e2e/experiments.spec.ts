@@ -22,11 +22,17 @@ async function predict(
     .getByRole("button", { name: "예측 확인 후 설정하기 →", exact: true })
     .click();
 }
+async function advancedControls(page:Page){
+ for(const id of ['experiment-source-advanced','experiment-scope-advanced']){
+  const details=page.getByTestId(id);if(await details.count()&&!await details.evaluate(e=>(e as HTMLDetailsElement).open))await details.locator(':scope > summary').click();
+ }
+}
 async function configure(page: Page) {
   await page
     .getByRole("navigation", { name: "실험 학습 단계" })
     .getByRole("button", { name: "3. 설정하기", exact: true })
     .click();
+  await advancedControls(page);
 }
 async function run(page: Page) {
   await page
@@ -176,6 +182,7 @@ test("RC source and probe loading changes use explicit circuit conditions and re
     .getByRole("button", { name: "예측 단계로 →", exact: true })
     .click();
   await predict(page, "rc", ".8", "-30");
+  await advancedControls(page);
   await page.getByLabel("소스 저항 모델", { exact: true }).selectOption("50");
   await page
     .getByLabel("입출력 프로브의 유한 저항 부하 포함", { exact: true })

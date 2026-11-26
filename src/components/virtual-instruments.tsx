@@ -1,5 +1,6 @@
 "use client";
 
+import { WaveformSettingsHelp } from "./circuit-understanding";
 import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import {
@@ -758,6 +759,7 @@ export function VirtualInstruments() {
                 id="oscilloscope"
                 settings={`CH${scopeChannel + 1} · ${scope.voltsDiv} V/div · ${scope.timeDiv * 1000} ms/div · ${scope.coupling}`}
               />
+              <WaveformSettingsHelp />
               <div className="lab-grid instrument-layout">
                 <div className="card instrument-settings">
                   <h3>

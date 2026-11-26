@@ -1,3 +1,4 @@
+import { GuidanceExplanation } from "./learning-guidance";
 import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText } from "@/components/locale-text";
 export const controlHelp: Record<string, string> = {
@@ -62,9 +63,9 @@ export function InstrumentGuide({
   const guide = guides[id];
   return (
     <div className="instrument-guide">
-      <p className="instrument-purpose">
+      <GuidanceExplanation title={guide.question}><p className="instrument-purpose">
         <LocaleText>{guide.purpose}</LocaleText>
-      </p>
+      </p></GuidanceExplanation>
       <div className="setting-summary">
         <span className="pill">
           <LocaleText>{canonical("m0384")}</LocaleText>

@@ -62,3 +62,7 @@ Phase 11 language support: optional validated request `locale` (`ko`/`en`, defau
 
 
 Final integration: newly captured investigation contexts can include optional student-written hypothesis/evidence/revised explanation alongside the trial snapshot. Older contexts without these fields remain valid; missing old notes are not filled from a newer investigation. Reports preserve the selected tutor context and original student text without auto-linking another run. Vercel (`VERCEL=1`) now forces online configuration unavailable while quotas are process-local, including image/PDF analysis. Offline practice and report export remain available. See DEPLOYMENT.md and REPORTS.md.
+
+## HTTP origin boundary (quality audit)
+
+The browser Origin is compared with the actual HTTP Host and the request URL scheme; Next.js may use its internal bind address in request.url. Malformed hosts and cross-site origins are rejected. The application does not treat X-Forwarded-Host/Proto as an allowlist. A reviewed reverse proxy must preserve the original Host and correctly convey the external scheme through trusted ingress handling; target deployment behavior still needs a smoke test. Authentication, signed session/CSRF, quotas, consent and Vercel fail-closed controls are unchanged.

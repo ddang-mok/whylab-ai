@@ -1,6 +1,6 @@
 # WhyLab AI: local setup and Vercel deployment
 
-This release is deployable as an **offline educational MVP**. All instruments/measurements are mathematical simulations, not hardware. Korean and English share the same functionality. The live OpenAI connection and official manufacturer facts remain unverified; do not represent them as verified demo capabilities.
+This release is deployable as an **offline educational MVP**. All virtual-instrument readings are mathematical simulations. Separately entered physical readings in My Lab Memory are user declarations, not authenticated hardware acquisition. Korean and English share the same functionality. The live OpenAI connection and official manufacturer facts remain unverified; do not represent them as verified demo capabilities.
 
 ## Local production preview
 
@@ -30,7 +30,7 @@ This cloud machine uses `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH=/usr/bin/chromium n
 2. `vercel.json` supplies `npm ci` and `npm run build`. Use Next.js's default output detection. Do not enable static export: locale cookies require dynamic server rendering, and APIs require a server runtime.
 3. Leave all API keys, accounts and signing secrets unset. Keep `ENABLE_AI_REFLECTION=false`. No `NEXT_PUBLIC_` secret is allowed.
 4. Deploy the preview through your Vercel account. This task prepares configuration; it does not create an account, claim a published URL or deploy production.
-5. On the actual preview URL, verify `/`, `/dashboard`, `/safety`, all four instrument links, `/lab/instruments`, RC/DC experiments, `/lab/troubleshooting`, `/reflection/tutor`, `/reports` and `/references` at mobile/desktop widths. Switch language, reload, and confirm progress/student writing remain. Complete a real virtual run before expecting a report source.
+5. On the actual preview URL, verify `/`, `/dashboard`, `/safety`, all four instrument links, `/prelab`, `/lab/breadboard?import=reviewed` after confirmation, `/lab/instruments`, RC/DC experiments, `/lab/troubleshooting`, `/memory`, `/reflection/memory` with a selected local record, `/reflection/tutor`, `/reports` and `/references` at mobile/desktop widths. Switch language, reload, and confirm progress/student writing remain. Complete a real virtual run before expecting a report source.
 6. Export a report JSON, verify the original student text and numerical facts against the screen, and confirm offline practice is explicitly labelled. An empty browser correctly starts with no completed lessons or reports.
 
 Do not globally cache localized HTML across users/languages or change versioned learning namespaces. Local progress is origin-specific: localhost, preview subdomains and production each have separate browser storage. Previewing a different origin will not carry earlier progress automatically. Exported reports are local files, not an import/migration or cloud-sync feature.
@@ -54,3 +54,7 @@ Use the checks in `PROGRESS.md` and CI. Local tests verify code and simulated fl
 - `SOCRATIC_TUTOR.md`, `BREADBOARD_AND_PRELAB.md`: AI selector/schema/grounding, offline provenance, upload limitations and privacy.
 - `REPORTS.md`: report snapshots, numerical provenance, student-written content, export and persistence.
 - `package.json`/lockfile: Next.js, React, next-intl, Tailwind, Recharts, Lucide, OpenAI SDK, Zod and test/lint dependencies. Package licenses remain their respective authors' licenses; this repository's application code remains UNLICENSED.
+
+## Phases16–19 submission snapshot
+
+Check `git status` and the actual deployment commit before importing into Vercel. A working-tree build can include uncommitted/untracked Phase16–19 files that are absent from HEAD and therefore absent from a Git-based deployment. Do not claim that a successful local build verifies the deployed commit. Stage only reviewed application/docs/test files, retain `.env.example` with empty credentials, exclude uploads/local records/build outputs, and obtain a reviewed reproducible commit before the authorized deployment. See [current readiness evidence](FINAL_DEMO_READINESS.md).

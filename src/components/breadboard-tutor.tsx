@@ -3,6 +3,9 @@
 import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
+import { HANDOFF_KEY,IMPORT_BOARD_KEY,readHandoff,boardProjectSchema } from "@/lib/circuit-import/handoff";
+import { assertConfirmation,type ConfirmedCircuitGraph } from "@/lib/circuit-import/confirmation";
+import type {ExperimentConfig} from "@/lib/experiments/types";
 import { useEffect, useState } from "react";
 import {
   boards,
@@ -43,9 +46,12 @@ function point(h: string) {
   };
 }
 export function BreadboardTutor() {
+  const [imported,setImported]=useState<{confirmed:ConfirmedCircuitGraph;config:ExperimentConfig}|null>(null);
+  const [importError,setImportError]=useState(false);
   const [state, setState] = useState<BoardState>(emptyBoard),
     [ready, setReady] = useState(false),
     [dirty, setDirty] = useState(false);
+  const [diagnosticHoles, setDiagnosticHoles] = useState<string[]>([]);
   const [zoom, setZoom] = useState(1);
   const [focusHoles, setFocusHoles] = useState<Record<string, string>>({
     A: "A.TP1",
@@ -62,8 +68,24 @@ export function BreadboardTutor() {
     );
   useEffect(() => {
     try {
-      setState(decodeBoard(localStorage.getItem(STORAGE_KEY)));
+      if(new URLSearchParams(window.location.search).get("import")==="reviewed") {
+        const project=readHandoff(localStorage.getItem(HANDOFF_KEY));
+        setImported({confirmed:project.confirmed,config:project.config});
+        const raw=localStorage.getItem(IMPORT_BOARD_KEY);
+        let board=project.board, freq=project.config.frequency;
+        if(raw) {
+          const saved=boardProjectSchema.parse(JSON.parse(raw));
+          assertConfirmation(saved.confirmed);
+          if(saved.confirmed.revision===project.confirmed.revision && saved.confirmed.fileHash===project.confirmed.fileHash) {
+            const terminals=saved.board.parts.flatMap(p=>[p.a,p.b]);
+            if(new Set(terminals).size!==terminals.length || new Set(saved.board.parts.map(p=>p.id)).size!==saved.board.parts.length)throw Error("INVALID_BOARD_RECORD");
+            board=saved.board;freq=saved.frequency;
+          }
+        }
+        setState(board);setFrequency(freq);
+      }else setState(decodeBoard(localStorage.getItem(STORAGE_KEY)));
     } catch {
+      if(new URLSearchParams(window.location.search).has("import"))setImportError(true);
       setMessage(canonical("m0070"));
     }
     setReady(true);
@@ -71,22 +93,35 @@ export function BreadboardTutor() {
   useEffect(() => {
     if (ready && dirty)
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        if(imported) {
+          const active=readHandoff(localStorage.getItem(HANDOFF_KEY));
+          if(active.confirmed.revision!==imported.confirmed.revision||active.confirmed.fileHash!==imported.confirmed.fileHash)throw Error("STALE_GRAPH_REVISION");
+          localStorage.setItem(IMPORT_BOARD_KEY,JSON.stringify({version:1,confirmed:imported.confirmed,board:state,frequency}));
+        }else localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch {
         setMessage(canonical("m0071"));
       }
-  }, [state, ready, dirty]);
+  }, [state, ready, dirty,imported,frequency]);
+  useEffect(()=>{
+    if(!imported)return;
+    const changed=()=>{try{const active=readHandoff(localStorage.getItem(HANDOFF_KEY));if(active.confirmed.revision!==imported.confirmed.revision||active.confirmed.fileHash!==imported.confirmed.fileHash)throw Error();}catch{setImportError(true);setResult(null)}};
+    window.addEventListener("storage",changed);return()=>window.removeEventListener("storage",changed);
+  },[imported]);
+  const partLabel=(kind:Kind)=>imported && kind==="resistor"?canonical("p16_r_label",{p0:imported.config.resistance}):imported&&kind==="capacitor"?canonical("p16_c_label",{p0:imported.config.capacitance*1e6}):labels[kind];
   function edit(next: BoardState) {
     setState(next);
+    setDiagnosticHoles([]);
     setDirty(true);
     setResult(null);
     setChecked(false);
     setMessage("");
   }
+  const passiveFocus = !state.parts.some(p=>p.kind==="resistor") ? "resistor" : !state.parts.some(p=>p.kind==="capacitor") ? "capacitor" : null;
   const net = connectivity(state.parts),
     issues = inspectBoard(state),
     currentIssues = issues.filter((i) => i.step <= state.step);
   function choose(h: string) {
+    setDiagnosticHoles([]);
     setSelected(h);
     if (tool === "highlight") return;
     if (["input", "output", "ground"].includes(tool)) {
@@ -130,6 +165,7 @@ export function BreadboardTutor() {
     });
     setFirst(null);
   }
+  if (importError) return <div role="alert"><LocaleText>{canonical("p16_stale_board")}</LocaleText><p><Link href="/prelab"><LocaleText>{canonical("p16_review")}</LocaleText></Link></p></div>;
   if (!ready)
     return (
       <p role="status">
@@ -148,6 +184,7 @@ export function BreadboardTutor() {
         <LocaleText>{canonical("m0077")}</LocaleText>
       </p>
       <SafetyPrerequisite />
+      {imported&&<section className="notice" data-testid="imported-board"><strong><LocaleText>{canonical("p16_layout_notice")}</LocaleText></strong><p><LocaleText>{canonical("p16_board_values",{p0:imported.config.resistance,p1:imported.config.capacitance*1e6,p2:imported.config.vpp,p3:frequency,p4:imported.config.offset})}</LocaleText></p><p><LocaleText>{canonical("ci_assumptions")}</LocaleText></p></section>}
       <div className="notice">
         <strong>
           <LocaleText>{canonical("m0078")}</LocaleText>
@@ -156,53 +193,6 @@ export function BreadboardTutor() {
           <LocaleText>{canonical("m0079")}</LocaleText>
         </p>
       </div>
-      <section className="card bb-schematic">
-        <h2>
-          <LocaleText>{canonical("m0080")}</LocaleText>
-        </h2>
-        <LocaleAttributes>
-          <svg viewBox="0 0 600 140" role="img" aria-label={canonical("m0081")}>
-            <path
-              d="M55 40 H190 M290 40 H455 M375 40 V72 M375 88 V120 H55 M55 120 H455"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <rect
-              x="190"
-              y="28"
-              width="100"
-              height="24"
-              fill="var(--soft)"
-              stroke="currentColor"
-              strokeWidth="2"
-            />
-            <path
-              d="M350 72 H400 M350 88 H400"
-              stroke="currentColor"
-              strokeWidth="3"
-            />
-            <text x="55" y="25">
-              <LocaleText>{canonical("m0082")}</LocaleText>
-            </text>
-            <text x="205" y="20">
-              R · 1 kΩ
-            </text>
-            <text x="420" y="25">
-              <LocaleText>{canonical("m0083")}</LocaleText>
-            </text>
-            <text x="410" y="85">
-              C · 1 μF
-            </text>
-            <text x="65" y="110">
-              <LocaleText>{canonical("m0084")}</LocaleText>
-            </text>
-          </svg>
-        </LocaleAttributes>
-        <p className="caption">
-          <LocaleText>{canonical("m0085")}</LocaleText>
-        </p>
-      </section>
       <section className="card">
         <h2>
           <LocaleText>{state.step + 1}</LocaleText>.{" "}
@@ -213,7 +203,7 @@ export function BreadboardTutor() {
             {
               [
                 canonical("m0086"),
-                canonical("m0087"),
+                canonical(passiveFocus === "resistor" ? "p19_resistor_task" : passiveFocus === "capacitor" ? "p19_capacitor_task" : "p19_passives_task"),
                 canonical("m0088"),
                 canonical("m0089"),
                 canonical("m0090"),
@@ -221,6 +211,7 @@ export function BreadboardTutor() {
             }
           </LocaleText>
         </p>
+        {state.step===1 && passiveFocus && <button className="text-button" onClick={()=>{setTool(passiveFocus);setFirst(null);}}><LocaleText>{canonical(passiveFocus==="resistor"?"p19_select_resistor":"p19_select_capacitor")}</LocaleText></button>}
         <LocaleAttributes>
           <progress
             aria-label={canonical("m0091")}
@@ -279,6 +270,71 @@ export function BreadboardTutor() {
         </LocaleText>
       </section>
       <div className="grid two bb-workspace">
+      <section className="card bb-schematic">
+        <h2>
+          <LocaleText>{canonical("m0080")}</LocaleText>
+        </h2>
+        <LocaleAttributes>
+          <svg viewBox="0 0 600 140" role="img" aria-label={canonical("m0081")}>
+            <path
+              d="M55 40 H190 M290 40 H455 M375 40 V72 M375 88 V120 H55 M55 120 H455"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <rect
+              x="190"
+              y="28"
+              width="100"
+              height="24"
+              fill="var(--soft)"
+              stroke="currentColor"
+              strokeWidth="2"
+            />
+            <path
+              d="M350 72 H400 M350 88 H400"
+              stroke="currentColor"
+              strokeWidth="3"
+            />
+            {([['input',55,40], ['output',455,40], ['ground',55,120]] as const).map(([role,x,y]) => {
+              const active = !!state.nodes[role] && selected === state.nodes[role] && !issues.some(issue => issue.step === 0);
+              return <circle key={role} cx={x} cy={y} r={active ? 9 : 4} fill={active ? "var(--accent)" : "var(--surface)"} stroke="currentColor" strokeWidth={active ? 3 : 2} />;
+            })}
+            <text x="55" y="25">
+              <LocaleText>{canonical("m0082")}</LocaleText>
+            </text>
+            <text x="205" y="20">
+              <LocaleText>{imported?canonical("p16_r_label",{p0:imported.config.resistance}):"R · 1 kΩ"}</LocaleText>
+            </text>
+            <text x="420" y="25">
+              <LocaleText>{canonical("m0083")}</LocaleText>
+            </text>
+            <text x="410" y="85">
+              <LocaleText>{imported?canonical("p16_c_label",{p0:imported.config.capacitance*1e6}):"C · 1 μF"}</LocaleText>
+            </text>
+            <text x="65" y="110">
+              <LocaleText>{canonical("m0084")}</LocaleText>
+            </text>
+          </svg>
+        </LocaleAttributes>
+        <h3><LocaleText>{canonical("l_node_select")}</LocaleText></h3>
+        <div className="actions" role="group" aria-labelledby="mapped-nodes-title">
+          <span id="mapped-nodes-title" className="sr-only"><LocaleText>{canonical("l_node_select")}</LocaleText></span>
+          {(["input", "output", "ground"] as const).map(role => <button
+            key={role} type="button" className="button secondary"
+            disabled={issues.some(issue => issue.step === 0)}
+            aria-pressed={!!state.nodes[role] && selected === state.nodes[role]}
+            onClick={() => {setSelected(state.nodes[role]); setTool("highlight"); setFirst(null);}}
+          >{role === "input" ? "IN" : role === "output" ? "OUT" : "GND"}</button>)}
+        </div>
+        <p className="mapping-feedback"><LocaleText>{canonical(issues.some(issue => issue.step === 0) ? "l_node_missing" : "l_node_mapping")}</LocaleText></p>
+        <p><LocaleText>{canonical("l_topology")}</LocaleText></p>
+        <details><summary><LocaleText>{canonical("m0386")}</LocaleText></summary><p><LocaleText>{canonical("l_probe")}</LocaleText></p></details>
+        <p className="caption">
+          <LocaleText>{canonical("m0085")}</LocaleText>
+        </p>
+      </section>
+
         <section className="card">
           <h2>
             <LocaleText>{canonical("m0095")}</LocaleText>
@@ -316,7 +372,7 @@ export function BreadboardTutor() {
                     <LocaleText>
                       {kinds.map((k) => (
                         <option value={k} key={k}>
-                          <LocaleText>{labels[k]}</LocaleText>
+                          <LocaleText>{partLabel(k)}</LocaleText>
                         </option>
                       ))}
                     </LocaleText>
@@ -494,10 +550,11 @@ export function BreadboardTutor() {
                                         ?.focus();
                                   }
                                 }}
-                                className={`bb-hole ${holeInfo(h).track.endsWith("P") ? "bb-positive" : holeInfo(h).track.endsWith("N") ? "bb-negative" : ""} ${selected && net(h) === net(selected) ? "bb-highlight" : ""} ${first === h ? "bb-first" : ""}`}
+                                className={`bb-hole ${holeInfo(h).track.endsWith("P") ? "bb-positive" : holeInfo(h).track.endsWith("N") ? "bb-negative" : ""} ${selected && net(h) === net(selected) ? "bb-highlight" : ""} ${first === h ? "bb-first" : ""} ${diagnosticHoles.some(anchor => net(anchor) === net(h)) ? "bb-diagnostic" : ""}`}
                                 aria-label={canonical("m0114", {
                                   p0: h,
                                 })}
+                                aria-description={diagnosticHoles.some(anchor => net(anchor) === net(h)) ? canonical("qa_board_related") : undefined}
                                 aria-pressed={
                                   !!selected && net(h) === net(selected)
                                 }
@@ -539,7 +596,7 @@ export function BreadboardTutor() {
           </dl>
           <LocaleText>
             {selected && (
-              <p data-testid="node-description">
+              <details data-testid="board-node-details"><summary><LocaleText>{canonical("p19_node_details")}</LocaleText></summary><p data-testid="node-description">
                 <LocaleText>{canonical("m0117")}</LocaleText>
                 <LocaleText>{selected}</LocaleText>
                 <LocaleText>{canonical("m0118")}</LocaleText>
@@ -547,7 +604,7 @@ export function BreadboardTutor() {
                 <LocaleText>
                   {holes.filter((h) => net(h) === net(selected)).join(", ")}
                 </LocaleText>
-              </p>
+              </p></details>
             )}
           </LocaleText>
         </section>
@@ -568,7 +625,7 @@ export function BreadboardTutor() {
                 <div className="bb-part" key={p.id}>
                   <strong>
                     <LocaleText>{i + 1}</LocaleText>.{" "}
-                    <LocaleText>{labels[p.kind]}</LocaleText>
+                    <LocaleText>{partLabel(p.kind)}</LocaleText>
                   </strong>
                   <p>
                     <LocaleText>{p.a}</LocaleText> →{" "}
@@ -640,6 +697,14 @@ export function BreadboardTutor() {
                         {currentIssues.map((issue, i) => (
                           <li key={i} data-code={issue.code}>
                             <LocaleText>{issue.message}</LocaleText>
+                            {issue.relatedHoles.length > 0 && <button type="button" className="text-button" onClick={() => {
+                              setDiagnosticHoles(issue.relatedHoles);
+                              setTool("highlight");
+                              setFirst(null);
+                              // Bring the learner's existing affected net into view, including
+                              // the horizontally panned board, and announce its description.
+                              document.getElementById(`bb-hole-${issue.relatedHoles[0]}`)?.focus();
+                            }}><LocaleText>{canonical("qa_board_examine")}</LocaleText></button>}
                           </li>
                         ))}
                       </LocaleText>
@@ -690,11 +755,12 @@ export function BreadboardTutor() {
                 <input
                   aria-label={canonical("m0134")}
                   type="number"
-                  min={1}
-                  max={10000}
+                  min={imported?10:1}
+                  max={imported?1000:10000}
                   value={frequency}
                   onChange={(e) => {
                     setFrequency(Number(e.target.value));
+                    if(imported)setDirty(true);
                     setResult(null);
                   }}
                 />
@@ -705,7 +771,11 @@ export function BreadboardTutor() {
               disabled={!state.explanation.trim() || issues.length > 0}
               onClick={() => {
                 try {
-                  setResult(simulateBoard(state, frequency));
+                  if(imported) {
+                    const active=readHandoff(localStorage.getItem(HANDOFF_KEY));
+                    if(active.confirmed.revision!==imported.confirmed.revision||active.confirmed.fileHash!==imported.confirmed.fileHash){setImportError(true);return;}
+                  }
+                  setResult(simulateBoard(state, frequency, imported?.config));
                   setMessage("");
                 } catch {
                   setMessage(canonical("m0135"));
@@ -718,7 +788,7 @@ export function BreadboardTutor() {
               {result && (
                 <div className="notice" data-testid="breadboard-result">
                   <strong>
-                    <LocaleText>{canonical("m0137")}</LocaleText>
+                    <LocaleText>{imported?canonical("p16_board_simulation"):canonical("m0137")}</LocaleText>
                   </strong>
                   <p>
                     <LocaleText>{canonical("m0138")}</LocaleText>
@@ -737,7 +807,7 @@ export function BreadboardTutor() {
                     <LocaleText>{result.tau}</LocaleText> s
                   </p>
                   <p>
-                    <LocaleText>{canonical("m0141")}</LocaleText>
+                    <LocaleText>{imported?canonical("ci_assumptions"):canonical("m0141")}</LocaleText>
                   </p>
                 </div>
               )}

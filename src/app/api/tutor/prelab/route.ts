@@ -1,5 +1,5 @@
 import { extractCircuit } from "@/lib/ai/prelab";
-import { extractionSchema, uploadSchema } from "@/lib/prelab/model";
+import { parseVisualExtraction, uploadSchema } from "@/lib/prelab/model";
 import { validateUpload } from "@/lib/prelab/upload";
 import {
   sameOrigin,
@@ -39,10 +39,8 @@ export async function POST(request: Request) {
     );
   }
   try {
-    return json({
-      mode: "online",
-      extraction: extractionSchema.parse(await extractCircuit(file)),
-    });
+    const extraction = parseVisualExtraction(await extractCircuit(file));
+    return json({mode:"online",extraction});
   } catch {
     return json({ error: "ANALYSIS_UNAVAILABLE", mode: "unavailable" }, 502);
   }

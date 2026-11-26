@@ -310,6 +310,7 @@ test("waveform tooltips use the selected language without changing source values
   page,
 }) => {
   await page.goto("/");
+  await page.getByTestId("home-waveform").locator(":scope > summary").click();
   const chart = page.locator(".chart");
   await chart.hover({ position: { x: 180, y: 100 } });
   await expect(page.locator(".recharts-tooltip-wrapper")).toContainText(

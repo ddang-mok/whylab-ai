@@ -112,7 +112,16 @@ export function learningOverview(
               href: "/prelab",
               action: canonical("m1345"),
             };
+  // Resume is independent of the safety-first recommendation. Both are read-only
+  // projections of validated records; neither asserts permission for real work.
+  const storedRun = active ?? runs.find(e => e.state.runConfig !== null);
+  const resume = storedRun
+    ? {href: `/lab/experiments/${storedRun.id}`, description: storedRun.title}
+    : board.parts.length || Object.values(board.nodes).some(Boolean)
+      ? {href: "/lab/breadboard", description: canonical("m1340")}
+      : null;
   return {
+    resume,
     lessons,
     completed,
     recordedRuns: runs.filter((e) => e.state.runConfig !== null),

@@ -1,5 +1,6 @@
 "use client";
 
+import { LearningGuidance } from "./learning-guidance";
 import { LanguageSwitcher } from "./language-switcher";
 import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText, LocaleAttributes } from "@/components/locale-text";
@@ -18,6 +19,7 @@ import {
   Moon,
   ArrowUpRight,
   CircuitBoard,
+  BookOpen,
 } from "lucide-react";
 import { LearningProvider } from "./learning-provider";
 const nav = [
@@ -29,6 +31,7 @@ const nav = [
   ["/lab", canonical("m0715"), Cpu],
   ["/reflection", canonical("m0716"), MessageSquare],
   ["/reports", canonical("r_title"), FileText],
+  ["/memory", canonical("mem_title"), BookOpen],
 ] as const;
 export function Shell({ children }: { children: ReactNode }) {
   const path = usePathname();
@@ -138,7 +141,7 @@ export function Shell({ children }: { children: ReactNode }) {
             </span>
           </header>
           <main id="main" tabIndex={-1}>
-            <LocaleText>{children}</LocaleText>
+            <LearningGuidance><LocaleText>{children}</LocaleText></LearningGuidance>
           </main>
           <footer>
             <span>WhyLab AI · Don't Just Measure. Understand Why.</span>

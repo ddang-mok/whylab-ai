@@ -1,3 +1,4 @@
+import {openLegacy} from "./helpers/import-flow";
 import { test, expect } from "@playwright/test";
 import { safetyLessons } from "../../src/lib/safety";
 import {
@@ -183,6 +184,8 @@ test("upload processing reflects a real pending request without inventing a perc
     return route.fulfill({ json: { csrf: "test-only-csrf" } });
   });
   await page.goto("/prelab");
+  await page.getByLabel("회로 파일",{exact:true}).setInputFiles({name:"processing-fixture.png",mimeType:"image/png",buffer:Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=","base64")});
+  await openLegacy(page);
   await page.getByLabel("미리보기 학습 계정", { exact: true }).fill("learner");
   await page
     .getByLabel("미리보기 비밀번호", { exact: true })

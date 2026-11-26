@@ -4,20 +4,28 @@ AI-powered interactive STEM laboratory learning platform
 
 Don't Just Measure. Understand Why.
 
-한국어·영어로 사용할 수 있는 실험 학습 플랫폼입니다. 안전교육, 가상 계측기, RC/DC 실험, 측정 오류 탐구, 브레드보드 연습, Pre-Lab Preview와 근거 기반 성찰 튜터를 제공합니다. 모든 측정은 시뮬레이션입니다. 온라인 AI는 별도의 서버 설정·인증·동의가 필요하며 기본 모드는 오프라인 연습입니다.
+한국어·영어로 사용할 수 있는 실험 학습 플랫폼입니다. 안전교육, 가상 계측기, RC/DC 실험, 측정 오류 탐구, 브레드보드 연습, Pre-Lab Preview와 근거 기반 성찰 튜터를 제공합니다. 가상 계측기의 값은 시뮬레이션이며, My Lab Memory의 사용자 입력 실측값은 별도 출처로 구분합니다. 온라인 AI는 별도의 서버 설정·인증·동의가 필요하며 기본 모드는 오프라인 연습입니다.
 
-A bilingual Korean/English laboratory learning platform with safety lessons, virtual instruments, RC/DC experiments, troubleshooting, breadboard practice, Pre-Lab Preview and grounded Socratic reflection. Measurements are simulated. Live AI requires separate server configuration, authentication and consent; offline practice is the default.
+A bilingual Korean/English laboratory learning platform with safety lessons, virtual instruments, RC/DC experiments, troubleshooting, breadboard practice, Pre-Lab Preview and grounded Socratic reflection. Virtual instrument readings are simulated; user-entered physical readings in My Lab Memory have a separate declared origin. Live AI requires separate server configuration, authentication and consent; offline practice is the default.
+
+## University lab workflow
+
+The dashboard starts with **Upload My Lab Material**, **Practice a Circuit**, and **Continue My Experiment**. Saved continuation is separate from the safety-first recommendation; empty state never invents activity. In RC/DC learning, write a qualitative prediction before requesting the principle explanation, then record numerical predictions before simulation. RC preparation links to the existing schematic-to-breadboard and instrument workspaces. Analysis links to controlled investigation practice and the same experiment's reflection tutor.
+
+Choose **기초 실험 / Guided Fundamentals** or **실험 응용 / Applied Laboratory** freely. Guidance changes explanation depth and introductory disclosures, preserving all calculations, warnings, controls and progress. New preferences/qualitative notes use separate versioned local keys; student writing is never translated. The original breadboard lesson and integrated experiment records remain independent. A reviewed, supported RC graph can separately prepare imported breadboard practice with confirmed R/C/source settings; it does not overwrite existing experiment records.
+
+See [the university UX engineering review](docs/UNIVERSITY_UX_REVIEW.md) for the five representative tasks, limitations and recommended participant study. This review does not claim actual student usability testing.
 
 ## Local development
 
 Node.js 24 LTS and npm 11 (validated toolchain).
 
 ```sh
-npm ci --cache /workspace/.npm-cache
-npm run dev -- --hostname 0.0.0.0
+npm ci
+npm run dev -- --hostname 0.0.0.0 --port 3000
 ```
 
-Outside this cloud machine, omit the cache option if preferred. No credentials are needed for the homepage or tests. Production: `npm run build`, then `npm run start -- --hostname 0.0.0.0`.
+On the managed Cloud workspace, use `npm ci --cache /workspace/.npm-cache` when installing dependencies. No credentials are needed for the homepage or tests. Production: `npm run build`, then `npm run start -- --hostname 0.0.0.0`.
 
 ## Validation
 
@@ -39,7 +47,7 @@ See `.env.example`. Put local values in ignored `.env.local` or secure server se
 
 ## Design and safety
 
-Learning: safety → instruments → virtual experiment → analysis → reflection. The homepage labels future modules honestly. Separate 110 V and 220 V conceptual lessons are available; categories never replace nameplate ratings. No real hardware connections, SCPI, live mains wiring guidance, or equipment safety certification.
+Learning: safety → circuit understanding → breadboard → instrument configuration → virtual experiment → analysis → reflection → report. Only implemented routes are offered. Separate 110 V and 220 V conceptual lessons are available; categories never replace nameplate ratings. No real hardware connections, SCPI, live mains wiring guidance, or equipment safety certification.
 
 See [architecture and checklist](docs/ARCHITECTURE.md), [source verification ledger](docs/SOURCES.md), [engineering rules](AGENTS.md), and [progress](PROGRESS.md). Scientific models are pure functions; the LLM cannot fabricate measurements. No manufacturer-specific specifications are implemented yet.
 
@@ -52,9 +60,12 @@ See [architecture and checklist](docs/ARCHITECTURE.md), [source verification led
 - `/instruments` and `/instruments/[id]`: four generic instrument concepts
 - `/lab`: prediction → deterministic ideal DC calculation → experiment record
 - `/reflection`: self-reflection writing/history/deletion; `/reflection/tutor` provides source-connected Socratic practice and optional online mode
+- `/prelab`: original-file preview, unavailable-or-candidate analysis, student confirmation and deterministic supported RC handoff
+- `/lab/breadboard?import=reviewed`: isolated practice for the confirmed supported RC graph
+- `/memory` and `/reflection/memory`: manual readings with explicit origin/reference, local analysis and offline source-bound reflection
 - `/references`: assumptions, attribution verification status and safety limitations
 
-Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts six successfully checked safety lessons and three explicitly recorded experiment completions (the original DC activity plus integrated RC/DC); it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Unknown/corrupt storage versions fall back to empty state. Future migration must be added before changing the storage version.
+Theme preference and versioned learning data are stored in the browser. No account sync or real equipment connection. Progress counts six successfully checked safety lessons and three explicitly recorded experiment completions (the original DC activity plus integrated RC/DC); it is not certification or an AI assessment. Local data can be lost when browser storage is cleared; avoid sensitive information. Recovery is namespace-specific: older learning decoders may project an empty state, while My Lab Memory blocks malformed/unknown data and preserves original bytes for explicit export/recovery. Never erase original data as part of a demo. Future migrations must be deliberate.
 
 
 ## Phase 2 safety fundamentals
@@ -120,9 +131,9 @@ The feedback checks model contrast and selected categories, not free-form prose 
 
 ## Phase 8 Socratic reflection tutor
 
-`/reflection/tutor` connects actual recorded RC/DC runs and measurement-investigation history to a Korean five-stage dialogue: observation, interpretation, hypothesis, verification and reflection. Sessions, answers, progressive hints and response provenance persist locally. Missing experiments are not fabricated. The existing self-reflection notebook remains available.
+`/reflection/tutor` connects actual recorded RC/DC runs and measurement-investigation history to a Korean/English five-stage dialogue: observation, interpretation, hypothesis, verification and reflection. Sessions, answers, progressive hints and response provenance persist locally. Missing experiments are not fabricated. The existing self-reflection notebook remains available.
 
-Offline practice works without credentials and explicitly says it is not live AI. Online mode requires provisioned server-side learner authentication, consent, signed session/CSRF protection and per-account limits. The server recomputes context values and accepts only structured, grounded selections from a curated Korean question/feedback bank; it never renders generated measurement/specification prose or writes a finished report. Formative feedback is not an academic grade.
+Offline practice works without credentials and explicitly says it is not live AI. Online mode requires provisioned server-side learner authentication, consent, signed session/CSRF protection and per-account limits. The server recomputes context values and accepts only structured, grounded selections from a curated bilingual question/feedback bank; it never renders generated measurement/specification prose or writes a finished report. Formative feedback is not an academic grade.
 
 Online environment values are described in `.env.example` and [SOCRATIC_TUTOR.md](docs/SOCRATIC_TUTOR.md). Actual OpenAI calls remain unverified here because credentials are absent; tests use mocks. Network access to api.openai.com was added to the environment draft, not applied/published. Never commit keys or account passwords. This is a single-process private learning MVP; shared rate limiting is required before horizontal deployment.
 
@@ -149,7 +160,7 @@ Translation resources: `src/lib/i18n/messages/ko.json` and `en.json`. `npm run c
 
 ## UX, localization and accessibility QA (Phase 12)
 
-The bilingual regression suite now checks Korean and English at 390/768/1440 px, with axe-core WCAG A/AA checks, keyboard/focus/reduced-motion tests, four-instrument language invariance and complete bilingual safety-lesson checks. Safety concept cards retain readable text on mobile; breadboards use roving keyboard focus and row-aware arrows/Home/End. Input/output curves use distinct line styles as well as color. Additional heading/mode translations bring the catalogs to 1,617 entries; the bench waits for client readiness before accepting settings. See [review scope, reproduction and remaining limitations](docs/QA_PHASE12.md) and [executed validation](PROGRESS.md). Automated checks are not a full accessibility conformance certification.
+The bilingual regression suite now checks Korean and English at 390/768/1440 px, with axe-core WCAG A/AA checks, keyboard/focus/reduced-motion tests, four-instrument language invariance and complete bilingual safety-lesson checks. Safety concept cards retain readable text on mobile; breadboards use roving keyboard focus and row-aware arrows/Home/End. Input/output curves use distinct line styles as well as color. Phase 12 added heading/mode translations; the current catalogue contains 2,043 matching Korean/English entries; the bench waits for client readiness before accepting settings. See [review scope, reproduction and remaining limitations](docs/QA_PHASE12.md) and [executed validation](PROGRESS.md). Automated checks are not a full accessibility conformance certification.
 
 
 ## Final MVP integration and deployment preparation
@@ -164,3 +175,39 @@ The bilingual regression suite now checks Korean and English at 390/768/1440 px,
 The default Vercel MVP supports the complete **offline** learning workflow without credentials. `vercel.json` provides Next.js/npm build settings; use Node 24. Online AI/upload analysis fail closed on Vercel because shared distributed quotas are not implemented. Do not describe offline practice as live AI. Actual online provider validation, official manufacturer verification and published deployment remain separate release gates. See `.env.example` and deployment documentation before any explicitly reviewed online use on a single-process host.
 
 GitHub Actions configuration runs install, ESLint, strict typecheck, unit tests, build/translation checks and Chromium journeys. ESLint uses Babel's TypeScript parser for compatibility with the existing TypeScript 7 toolchain, applies JavaScript correctness rules, and leaves TypeScript declaration/name semantics to the strict compiler; it is not a new formatting or type-aware lint policy. A remote CI run is not claimed until observed.
+
+## Full-system quality audit
+
+See [the full-system QA report](docs/FULL_SYSTEM_QA_REPORT.md) for the current audit, independently checked scientific references, upload/breadboard fixes, executable evidence and release boundaries. Browser and server share MIME signature checks; these are not deep image/PDF parsing or circuit extraction. Offline demo readiness is separate from live AI and public deployment validation.
+
+## Reviewed PDF/image circuit import
+
+In Pre-Lab Preview, review candidate nodes, component terminals, junction uncertainty, SI values and source settings before a virtual calculation. The authenticated server-side adapter requests structured visual candidates; the current offline environment clearly reports automatic analysis unavailable and permits explicit manual entry. Reviewed topology is checked using the shared ideal-conductor engine; only supported RC circuits reach the existing deterministic model. A W1 output–GND short blocks normal results. Optional drafts preserve original candidates and student edits separately without replacing prior learning records.
+
+See [implementation and actual-file validation](docs/CIRCUIT_IMPORT_VALIDATION.md). Live vision accuracy and public online release remain unvalidated; no credentials or public AI access were enabled.
+
+## Phase 16: guided circuit review and imported breadboard practice
+
+Pre-Lab Preview now presents Upload → Review → Practice. Original PDF/image review stays available alongside the interpretation on desktop; full node tables and provenance are expandable. Explicit confirmation binds the exact graph revision and file identity. A supported RC graph can prepare a separate, editable educational breadboard suggestion with its reviewed R/C/source settings, leaving the original fixed-value lesson and saved work intact. Graph changes revoke that handoff and stale imported outputs are withheld. This is not verification of physical wiring or equipment safety. Live vision remains unavailable in this environment; manual and mocked inference tests are distinguished in the evidence.
+
+See [Phase 16 pipeline and validation](docs/CIRCUIT_IMPORT_PIPELINE.md). Imported board storage is local and separate from the existing lesson; no credentials, public online AI access or deployment were enabled.
+
+## My Lab Memory (Phase 17)
+
+`/memory` records user-entered physical readings separately from simulations, predictions and synthetic data. Register a local physical instrument, record the raw value and reference in three steps, and expand advanced conditions/statistics only when needed. Comparable characterized-reference data can support limited empirical estimates; theory differences alone never become an instrument correction. Raw values remain unchanged. Export/import, confirmed deletion/recovery and a separately labeled synthetic analysis mode are local-first.
+
+Selected records can open clearly labeled offline scientific reflection at `/reflection/memory`. Personal history is not silently transmitted to AI. On shared computers use a private browser profile and export/delete your data. See [data contracts, methods, evidence criteria and limitations](docs/MY_LAB_MEMORY.md); live memory-aware AI and certified calibration are not claimed.
+
+### Student-first learning flow (Phase19)
+
+Start at `/`: upload a circuit, open the RC virtual experiment, or continue validated existing learning. Waveform exploration and the instrument directory are optional. The dashboard retains real progress and a direct `/memory` entry. Learning pages distinguish essential inputs, contextual explanations and advanced controls; safety/uncertainty warnings remain visible.
+
+In `/memory`, record raw readings with an explicit origin and reference. The record action guides first-time users to register their physical instrument label. Detailed analysis and data import/export/delete are available on demand; no fake history or automatic calibration is supplied. See [circuit import](docs/CIRCUIT_IMPORT_PIPELINE.md), [measurement memory](docs/MY_LAB_MEMORY.md), [integration QA](docs/FINAL_INTEGRATION_QA.md) and [final UX](docs/STUDENT_FIRST_FINAL_UX.md) for executed evidence and limits.
+
+[Phases16–19 result summary / 단계별 결과 요약](docs/PHASE_16_19_SUMMARY.md) records the completed sequential gates, final203-unit/135-browser results, actual-PDF manual evidence and live-AI/public-release limitations. No deployment or merge is implied.
+
+## International hackathon demo and submission gate
+
+See [final demo readiness and 3 minute 50 second English outline](docs/FINAL_DEMO_READINESS.md) for the executed checks, actual-file journey, current working-tree versus commit boundary, security/privacy review and exact remaining submission steps. Imported-board and My Lab Memory reflections use their own records; they are not automatically aggregated into `/reports`.
+
+The available demo path is manual circuit confirmation plus deterministic simulation and explicitly offline reflection. It is **not** demonstrated live AI circuit recognition. Live vision uses a server-side structured OpenAI adapter only on an already reviewed/authenticated/consented configured host; live memory-aware AI is not implemented. Vercel intentionally keeps online AI disabled. Bring a genuinely observed, independently documented physical reading for the manual-real-measurement demo step; otherwise leave that step incomplete or use an explicitly simulation-origin record. Never relabel generated values as real.

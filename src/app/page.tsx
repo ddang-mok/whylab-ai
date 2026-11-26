@@ -2,13 +2,13 @@ import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText } from "@/components/locale-text";
 import Link from "next/link";
 import {
-  ArrowRight,
   ShieldCheck,
   Activity,
   Gauge,
   Waves,
   Zap,
 } from "lucide-react";
+import { LandingStart } from "@/components/landing-start";
 import { Waveform } from "@/components/waveform";
 import { instruments } from "@/lib/registry";
 import { ko } from "@/lib/i18n/ko";
@@ -24,35 +24,16 @@ export default function Home() {
           <span className="eyebrow">
             <LocaleText>{canonical("m0031")}</LocaleText>
           </span>
-          <h1>
-            <LocaleText>{canonical("m0032")}</LocaleText>
-            <br />
-            <em>
-              <LocaleText>{canonical("m0033")}</LocaleText>
-            </em>
-          </h1>
+          <h1><LocaleText>{canonical("u_today")}</LocaleText></h1>
           <p className="tagline">Don't Just Measure. Understand Why.</p>
-          <p className="lead">
-            <LocaleText>{canonical("m0034")}</LocaleText>
-            <br />
-            <LocaleText>{canonical("m0035")}</LocaleText>
-            <br />
-            <LocaleText>{canonical("m0036")}</LocaleText>
-          </p>
-          <div className="actions">
-            <Link className="button" href="/dashboard">
-              <LocaleText>{canonical("m0037")}</LocaleText>
-              <ArrowRight size={17} />
-            </Link>
-            <a className="text-link" href="#learning">
-              <LocaleText>{canonical("m0038")}</LocaleText>
-            </a>
-          </div>
+          <p className="lead"><LocaleText>{canonical("p19_home_intro")}</LocaleText></p>
+          <LandingStart />
+          <a className="text-link" href="#learning"><LocaleText>{canonical("m0038")}</LocaleText></a>
           <p className="caption">
             <LocaleText>{canonical("m0039")}</LocaleText>
           </p>
         </div>
-        <Waveform />
+        <details className="home-preview" data-testid="home-waveform"><summary><LocaleText>{canonical("p19_waveform")}</LocaleText></summary><Waveform /></details>
       </section>
       <section id="learning">
         <div className="section-head">
@@ -116,7 +97,7 @@ export default function Home() {
           <LocaleText>{canonical("m0050")}</LocaleText>
         </Link>
       </section>
-      <section>
+      <details className="tool-directory" data-testid="home-instruments"><summary><LocaleText>{canonical("p19_tools")}</LocaleText></summary><section>
         <div className="section-head">
           <div>
             <span className="eyebrow">
@@ -155,7 +136,7 @@ export default function Home() {
             })}
           </LocaleText>
         </div>
-      </section>
+      </section></details>
     </>
   );
 }

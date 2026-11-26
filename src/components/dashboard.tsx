@@ -6,8 +6,9 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ArrowRight,
-  Plus,
+  CircuitBoard,
   FileUp,
+  RotateCcw,
   FlaskConical,
   BookOpen,
   ShieldCheck,
@@ -15,6 +16,7 @@ import {
 import { useLearning } from "./learning-provider";
 import { learningOverview } from "@/lib/learning/journey";
 import { safetyLessons, moduleRegistry } from "@/lib/registry";
+import { GuidancePanel } from "./learning-guidance";
 import { LearningJourney } from "./learning-journey";
 export function Dashboard() {
   const { state, ready } = useLearning();
@@ -38,6 +40,22 @@ export function Dashboard() {
   const count = overview.lessons + overview.completed;
   return (
     <>
+      <div className="task-entry-grid">
+        {([
+          ["/prelab", "u_upload", "u_upload_desc", FileUp],
+          ["/lab/experiments/rc-low-pass", "u_practice", "u_practice_desc", CircuitBoard],
+          [overview.resume?.href ?? overview.next.href, "u_continue", null, RotateCcw],
+        ] as const).map(([href, title, description, Icon]) => {
+          return <Link className="card task-entry" href={href} key={title}>
+            <Icon size={24} aria-hidden="true" />
+            <h2><LocaleText>{canonical(title)}</LocaleText></h2>
+            <p><LocaleText>{description ? canonical(description) : overview.resume?.description ?? canonical("u_no_activity")}</LocaleText></p>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>;
+        })}
+      </div>
+      <p><Link className="text-link" href="/memory"><LocaleText>{canonical("mem_title")}</LocaleText></Link></p>
+      <GuidancePanel />
       <section className="continue-card" aria-labelledby="continue-title">
         <div>
           <span className="eyebrow">
@@ -62,32 +80,6 @@ export function Dashboard() {
           <div className="continue-wave">∿∿∿</div>
         </div>
       </section>
-      <div className="quick-actions">
-        <Link className="quick-action" href="/lab/experiments">
-          <Plus />
-          <span>
-            <strong>
-              <LocaleText>{canonical("m0146")}</LocaleText>
-            </strong>
-            <small>
-              <LocaleText>{canonical("m0147")}</LocaleText>
-            </small>
-          </span>
-          <ArrowRight />
-        </Link>
-        <Link className="quick-action" href="/prelab">
-          <FileUp />
-          <span>
-            <strong>
-              <LocaleText>{canonical("m0148")}</LocaleText>
-            </strong>
-            <small>
-              <LocaleText>{canonical("m0149")}</LocaleText>
-            </small>
-          </span>
-          <ArrowRight />
-        </Link>
-      </div>
       <LocaleAttributes>
         <section aria-label={canonical("m0150")}>
           <div className="section-head">
@@ -162,7 +154,9 @@ export function Dashboard() {
         </section>
       </LocaleAttributes>
       <LearningJourney />
-      <section>
+      <details className="tool-directory">
+        <summary><LocaleText>{canonical("u_more")}</LocaleText></summary>
+        <section>
         <div className="section-head">
           <h2>
             <LocaleText>{canonical("m0162")}</LocaleText>
@@ -210,6 +204,7 @@ export function Dashboard() {
           </LocaleText>
         </div>
       </section>
+      </details>
       <LocaleText>
         {overview.recordedRuns.length > 0 && (
           <section>

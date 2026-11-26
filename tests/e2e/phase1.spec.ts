@@ -102,6 +102,7 @@ test("mobile theme, waveform controls and layout", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.screenshot({ path: "/tmp/whylab-desktop.png", fullPage: true });
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.getByTestId("home-waveform").locator(":scope > summary").click();
   await page.getByRole("slider", { name: "진폭", exact: true }).fill("4");
   await expect(page.getByRole("img", { name: /진폭 4 V/ })).toBeVisible();
   for (const route of [

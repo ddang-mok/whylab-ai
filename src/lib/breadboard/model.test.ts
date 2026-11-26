@@ -143,3 +143,59 @@ describe("photo-inspired dual breadboard topology", () => {
       expect(decodeBoard(raw)).toEqual(emptyBoard());
   });
 });
+
+it("diagnostics identify existing hole anchors for eight assembly cases without changing connectivity", () => {
+  const correct = assembled();
+  expect(inspectBoard(correct)).toEqual([]);
+  const cases: [BoardState, string][] = [
+    [{...correct,parts:correct.parts.map(p=>p.kind==="resistor"?{...p,b:"A.e5"}:p)},"same-node"],
+    [{...correct,parts:correct.parts.filter(p=>p.kind!=="capacitor")},"open-circuit"],
+    [{...correct,parts:[...correct.parts,wire("A.e5","A.e12")]},"short-circuit"],
+    [{...correct,nodes:{...correct.nodes,ground:"B.BN1"}},"source-reference"],
+    [{...correct,parts:correct.parts.map(p=>p.kind==="capacitor"?{...p,b:"A.BN40"}:p)},"power-rail"],
+    [{...correct,nodes:{...correct.nodes,input:"A.a12",output:"A.a5"}},"open-circuit"],
+    [{...correct,parts:correct.parts.map(p=>p.kind==="probe-output"?{...p,a:"A.e5"}:p)},"probe-reference"],
+  ];
+  for(const [state,code] of cases) {
+    const original=JSON.stringify(state);
+    const issue=inspectBoard(state).find(v=>v.code===code)!;
+    expect(issue).toBeDefined();
+    expect(issue.relatedHoles.length).toBeGreaterThan(0);
+    expect(issue.relatedHoles.every(h=>holes.includes(h))).toBe(true);
+    expect(JSON.stringify(state)).toBe(original);
+    expect(()=>simulateBoard(state,100)).toThrow("ASSEMBLY_INCOMPLETE");
+  }
+});
+
+it("accepts an electrically equivalent input on a minus-labelled rail without treating its marking as a voltage source", () => {
+  const original = assembled();
+  const relocated: BoardState = {
+    ...original,
+    nodes: {...original.nodes, input:"A.TN5"},
+    parts:original.parts.map(p => ({...p,a:p.kind==="resistor"?"A.TN6":p.kind==="generator"?"A.TN7":p.kind==="probe-input"?"A.TN8":p.a})),
+  };
+  expect(inspectBoard(relocated)).toEqual([]);
+  expect(simulateBoard(relocated,100)).toEqual(simulateBoard(original,100));
+});
+
+it("rejects the manually mapped Schematic 02 W1 output-to-ground bypass without emitting a normal RC result", () => {
+  const normal = assembled();
+  const snapshot = JSON.stringify(normal);
+  const fault: BoardState = {
+    ...normal,
+    parts: [...normal.parts, wire("A.e12", "A.BN6")],
+  };
+  const net = connectivity(fault.parts);
+  expect(net(normal.nodes.output!)).toBe(net(normal.nodes.ground!));
+  expect(net(normal.nodes.input!)).not.toBe(net(normal.nodes.ground!));
+  const capacitor = fault.parts.find(p => p.kind === "capacitor")!;
+  expect(net(capacitor.a)).toBe(net(capacitor.b));
+  expect(inspectBoard(fault).map(issue => issue.code)).toEqual(
+    expect.arrayContaining(["short-circuit", "same-node"]),
+  );
+  expect(() => simulateBoard(fault, 100)).toThrow("ASSEMBLY_INCOMPLETE");
+  expect(JSON.stringify(normal)).toBe(snapshot);
+  const repaired = {...fault, parts:fault.parts.filter(p => p.kind !== "wire")};
+  expect(inspectBoard(repaired)).toEqual([]);
+  expect(simulateBoard(repaired,100)).toEqual(simulateBoard(normal,100));
+});

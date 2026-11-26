@@ -16,3 +16,12 @@ Mission: Don't Just Measure. Understand Why. Teach prediction, observation, expl
 - Use npm ci with the lockfile; on this cloud machine use --cache /workspace/.npm-cache. Run npm run lint, npm test, npm run typecheck, npm run build, and npm run test:e2e for relevant changes. Never describe skipped checks as passed.
 - Maintain the implemented teaching MVP. Never claim authentic hardware profiles, pending source verification, live provider smoke validation or deployment is complete without evidence. Reports must retain source identity, original student writing and per-response online/offline provenance; never auto-link separate runs or invent missing reflections/feedback.
 - Report modelRevision teaching-v1 identifies current deterministic calculations. Version/migrate deliberately before changing scientific interpretation of archived report configurations; preserve older learning namespaces.
+
+## Student-first interaction principles
+- One primary task per learning step.
+- Show essential information first.
+- Reveal advanced details on demand.
+- Keep safety warnings and critical uncertainty visible.
+- Design for university students, not children.
+- Maintain Korean/English parity.
+- Never confuse AI inference with verified facts.

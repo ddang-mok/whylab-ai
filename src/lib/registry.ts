@@ -5,6 +5,7 @@ import type {
   ExperimentDefinition,
 } from "./domain";
 export const moduleRegistry: readonly LabModule[] = [
+  {id:"my-lab-memory",subject:"electrical",title:canonical("mem_title"),href:"/memory"},
   {
     id: "electrical-safety",
     subject: "electrical",

@@ -3,6 +3,9 @@
 import { canonical } from "@/lib/i18n/canonical";
 import { LocaleText, LocaleAttributes } from "@/components/locale-text";
 import Link from "next/link";
+import { CircuitSourcePreview } from "./circuit-source-preview";
+import { CircuitImportReview } from "./circuit-import-review";
+import { hasFileSignature } from "@/lib/prelab/signature";
 import { useEffect, useState } from "react";
 import {
   circuitIds,
@@ -18,6 +21,9 @@ import {
   type Extraction,
 } from "@/lib/prelab/model";
 export function PrelabPreview() {
+  const [stage,setStage]=useState<1|2|3>(1),[canPractice,setCanPractice]=useState(false);
+  const [validating, setValidating] = useState(false);
+  const [importActive,setImportActive] = useState(false);
   const [file, setFile] = useState<File | null>(null),
     [url, setUrl] = useState(""),
     [notes, setNotes] = useState("");
@@ -48,10 +54,12 @@ export function PrelabPreview() {
     return () => URL.revokeObjectURL(objectURL);
   }, [file]);
   function resetResult() {
+    setCanPractice(false);
     setAnalysis(null);
     setConfirmed(false);
   }
   async function upload(selected: File | null) {
+    setStage(1);
     resetResult();
     setError("");
     setFile(null);
@@ -67,7 +75,16 @@ export function PrelabPreview() {
       setError(canonical("m0580"));
       return;
     }
-    setFile(selected);
+    setValidating(true);
+    try {
+      const prefix = new Uint8Array(await selected.slice(0, 12).arrayBuffer());
+      if (!hasFileSignature(selected.type, prefix)) throw new Error("INVALID_FILE");
+      setFile(selected);
+    } catch {
+      setError(canonical("qa_file_invalid"));
+    } finally {
+      setValidating(false);
+    }
   }
   async function login(e: React.FormEvent) {
     e.preventDefault();
@@ -140,153 +157,29 @@ export function PrelabPreview() {
   }
   const cautions = safetyCautions(notes, analysis?.highEnergyConcern),
     guide = guidance[circuit];
-  return (
-    <>
-      <div className="page-label">
-        <LocaleText>{canonical("qa0035")}</LocaleText>
-      </div>
-      <h1>
-        <LocaleText>{canonical("m0583")}</LocaleText>
-      </h1>
-      <p className="lead">
-        <LocaleText>{canonical("m0584")}</LocaleText>
-      </p>
-      <LocaleAttributes>
-        <ol className="upload-steps" aria-label={canonical("m0585")}>
-          <li aria-current={!file ? "step" : undefined}>
-            <span>1</span>
-            <LocaleText>{canonical("m0586")}</LocaleText>
-          </li>
-          <li aria-current={file && !analysis ? "step" : undefined}>
-            <span>2</span>
-            <LocaleText>{canonical("m0587")}</LocaleText>
-          </li>
-          <li aria-current={analysis ? "step" : undefined}>
-            <span>3</span>
-            <LocaleText>{canonical("m0588")}</LocaleText>
-          </li>
-        </ol>
-      </LocaleAttributes>
-      <div className="notice">
-        <strong>
-          <LocaleText>{canonical("m0589")}</LocaleText>
-        </strong>
-        <p>
-          <LocaleText>{canonical("m0590")}</LocaleText>
-        </p>
-      </div>
-      <LocaleText>
-        {error && (
-          <LocaleAttributes>
-            <p role="alert" aria-label={canonical("m0591")}>
-              <LocaleText>{error}</LocaleText>
-            </p>
-          </LocaleAttributes>
-        )}
-      </LocaleText>
-      <div className="grid two">
-        <section className="card">
-          <h2>
-            <LocaleText>{canonical("m0592")}</LocaleText>
-          </h2>
-          <label className="upload-zone">
-            <strong>
-              <LocaleText>{canonical("m0593")}</LocaleText>
-            </strong>
-            <span>
-              <LocaleText>{canonical("m0594")}</LocaleText>
-            </span>
-            <LocaleText>{canonical("m0595")}</LocaleText>
-            <LocaleAttributes>
-              <input
-                aria-label={canonical("m0596")}
-                type="file"
-                accept="application/pdf,image/png,image/jpeg,image/webp"
-                disabled={busy}
-                onChange={(e) => {
-                  void upload(e.target.files?.[0] ?? null);
-                  e.target.value = "";
-                }}
-              />
-            </LocaleAttributes>
-          </label>
-          <p className="caption">
-            <LocaleText>{canonical("m0597")}</LocaleText>
-          </p>
-          <LocaleText verbatim>
-            {file && (
-              <>
-                <p>
-                  <LocaleText>{canonical("m0598")}</LocaleText>
-                  <LocaleText verbatim>{file.name}</LocaleText> ·{" "}
-                  <LocaleText verbatim>
-                    {(file.size / 1024).toFixed(1)}
-                  </LocaleText>{" "}
-                  KiB
-                </p>
-                <LocaleText>
-                  {file.type.startsWith("image/") ? (
-                    <figure>
-                      <LocaleAttributes>
-                        <img
-                          className="prelab-image"
-                          src={url}
-                          alt={canonical("m0599")}
-                        />
-                      </LocaleAttributes>
-                    </figure>
-                  ) : (
-                    <p>
-                      <a
-                        className="text-link"
-                        href={url}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        <LocaleText>{canonical("m0600")}</LocaleText>
-                      </a>
-                    </p>
-                  )}
-                </LocaleText>
-                <button
-                  className="text-button"
-                  disabled={busy}
-                  onClick={() => {
-                    setFile(null);
-                    resetResult();
-                  }}
-                >
-                  <LocaleText>{canonical("m0601")}</LocaleText>
-                </button>
-              </>
-            )}
-          </LocaleText>
-          <label>
-            <LocaleText>{canonical("m0602")}</LocaleText>
-            <LocaleAttributes>
-              <textarea
-                aria-label={canonical("m0603")}
-                maxLength={2000}
-                disabled={busy}
-                value={notes}
-                onChange={(e) => {
-                  setNotes(e.target.value);
-                  resetResult();
-                }}
-                placeholder={canonical("m0604")}
-              />
-            </LocaleAttributes>
-          </label>
-        </section>
-        <section className="card">
-          <h2>
-            <LocaleText>{canonical("m0605")}</LocaleText>
-          </h2>
-          <p className="notice">
-            <LocaleText>
-              {available ? canonical("m0606") : canonical("m0607")}
-            </LocaleText>
-          </p>
+  const invalidPreview=()=>{setStage(1);setFile(null);resetResult();setError(canonical("qa_file_invalid"));};
+  const source=file&&url?<CircuitSourcePreview key={url} file={file} url={url} onInvalid={invalidPreview}/>:null;
+  return <>
+    <div className="page-label"><LocaleText>{canonical("qa0035")}</LocaleText></div>
+    <h1><LocaleText>{canonical(stage===1?"p16_upload":stage===2?"p16_review":"p16_practice")}</LocaleText></h1>
+    <LocaleAttributes><nav className="import-steps" aria-label={canonical("m0585")}>
+      {(["p16_upload","p16_review","p16_practice"] as const).map((key,i)=><button key={key} disabled={busy||(i===1&&!file)||(i===2&&!canPractice)} aria-current={stage===i+1?"step":undefined} onClick={()=>setStage((i+1) as 1|2|3)}><span>{i+1}</span><LocaleText>{canonical(key)}</LocaleText></button>)}
+    </nav></LocaleAttributes>
+    <div className="notice"><strong><LocaleText>{canonical("m0589")}</LocaleText></strong><p><LocaleText>{canonical("m0590")}</LocaleText></p></div>
+    {error&&<LocaleAttributes><p role="alert" aria-label={canonical("m0591")}><LocaleText>{error}</LocaleText></p></LocaleAttributes>}
+    {cautions.instructor&&<div className="notice" role="alert"><strong><LocaleText>{canonical("m0646")}</LocaleText></strong><p><LocaleText>{canonical("m1363")}</LocaleText></p></div>}
+    {stage===1?<section className="card">
+      <label className="upload-zone"><strong><LocaleText>{canonical("m0593")}</LocaleText></strong><span><LocaleText>{canonical("m0594")}</LocaleText></span>
+      <LocaleAttributes><input aria-label={canonical("m0596")} type="file" accept="application/pdf,image/png,image/jpeg,image/webp" disabled={busy||validating} onChange={e=>{void upload(e.target.files?.[0]??null);e.target.value=""}}/></LocaleAttributes></label>
+      {validating&&<p role="status"><LocaleText>{canonical("qa_file_check")}</LocaleText></p>}
+      <p className="caption"><LocaleText>{canonical("m0597")}</LocaleText></p>
+      {source}
+      <div className="actions"><button className="button" disabled={!file||validating||busy} onClick={()=>setStage(2)}><LocaleText>{canonical("p16_next")}</LocaleText></button>
+      {file&&<button className="text-button" onClick={()=>{setFile(null);resetResult()}}><LocaleText>{canonical("m0601")}</LocaleText></button>}</div>
+    </section>:file&&<div className="import-review-layout">
+      <aside className="card import-source"><h2><LocaleText>{canonical("p16_source")}</LocaleText></h2>{source}<button className="text-button" onClick={()=>setStage(1)}><LocaleText>{canonical("p16_back_upload")}</LocaleText></button><button className="text-button" onClick={()=>{setFile(null);resetResult();setStage(1)}}><LocaleText>{canonical("m0601")}</LocaleText></button></aside>
+      <div className="import-review-main">
+      {stage===2&&available&&!analysis&&<section className="card"><h2><LocaleText>{canonical("p16_auto")}</LocaleText></h2><p className="caption"><LocaleText>{canonical("m0609")}</LocaleText></p>
           <LocaleText>
             {available && (
               <>
@@ -353,7 +246,26 @@ export function PrelabPreview() {
               </>
             )}
           </LocaleText>
+
+      </section>}
+      {url&&<CircuitImportReview key={url} file={file} candidate={analysis?.topology??null} candidateLabel={mode==="online"&&analysis?circuitNames[analysis.circuit]:undefined} unavailable={!available} blocked={cautions.instructor} onActiveChange={setImportActive} stage={stage===3?3:2} onStageChange={step=>{setStage(step);setCanPractice(step===3)}}/>}
+      {stage===2&&<details className="card prelab-legacy" data-testid="prelab-legacy"><summary><LocaleText>{canonical("p16_optional")}</LocaleText></summary>
           <label>
+            <LocaleText>{canonical("m0602")}</LocaleText>
+            <LocaleAttributes>
+              <textarea
+                aria-label={canonical("m0603")}
+                maxLength={2000}
+                disabled={busy}
+                value={notes}
+                onChange={(e) => {
+                  setNotes(e.target.value);
+                  resetResult();
+                }}
+                placeholder={canonical("m0604")}
+              />
+            </LocaleAttributes>
+          </label>          <label>
             <LocaleText>{canonical("m0616")}</LocaleText>
             <LocaleAttributes>
               <select
@@ -403,10 +315,7 @@ export function PrelabPreview() {
                 </p>
               </div>
             )}
-          </LocaleText>
-        </section>
-      </div>
-      <LocaleText>
+          </LocaleText>      <LocaleText>
         {analysis && (
           <>
             <section className="card" data-testid="prelab-summary">
@@ -564,7 +473,7 @@ export function PrelabPreview() {
               </Link>
             </section>
             <LocaleText>
-              {confirmed && !cautions.instructor && circuit !== "unknown" && (
+              {confirmed && !importActive && !analysis.topology && !cautions.instructor && circuit !== "unknown" && (
                 <section className="card">
                   <h2>
                     <LocaleText>{canonical("m0648")}</LocaleText>
@@ -612,6 +521,8 @@ export function PrelabPreview() {
           </>
         )}
       </LocaleText>
-    </>
-  );
+      </details>}
+      </div>
+    </div>}
+  </>;
 }

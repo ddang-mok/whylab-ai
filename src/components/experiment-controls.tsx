@@ -54,6 +54,8 @@ export function ExperimentControls({
         <h2>
           <LocaleText>{canonical("m0183")}</LocaleText>
         </h2>
+        <p className="control-effect"><LocaleText>{canonical("p19_physical")}</LocaleText></p>
+        {id==="rc-low-pass" && <p className="caption"><LocaleText>{canonical("p19_source_summary",{p0:c.frequency,p1:c.vpp,p2:c.offset,p3:c.sourceResistance,p4:c.loadReference==="high-z"?"High-Z":"50 Ω"})}</LocaleText></p>}
         <Range
           name={canonical("m0184")}
           value={c.resistance}
@@ -105,7 +107,7 @@ export function ExperimentControls({
                   })
                 }
               />
-              <Range
+              <details data-testid="experiment-source-advanced"><summary><LocaleText>{canonical("p19_source_advanced")}</LocaleText></summary><Range
                 name={canonical("m0187")}
                 value={c.offset}
                 min={-5}
@@ -172,7 +174,7 @@ export function ExperimentControls({
               </label>
               <p className="caption">
                 <LocaleText>{canonical("m0194")}</LocaleText>
-              </p>
+              </p></details>
             </>
           ) : (
             <>
@@ -229,6 +231,7 @@ export function ExperimentControls({
         <LocaleText>
           {id === "rc-low-pass" ? (
             <>
+              <p className="control-effect"><LocaleText>{canonical("p19_display")}</LocaleText></p>
               <label>
                 <LocaleText>{canonical("m0201")}</LocaleText>
                 <LocaleAttributes>
@@ -281,7 +284,7 @@ export function ExperimentControls({
                   </select>
                 </LocaleAttributes>
               </label>
-              <Range
+              <details data-testid="experiment-scope-advanced"><summary><LocaleText>{canonical("p19_scope_advanced")}</LocaleText></summary><Range
                 name={canonical("m0203")}
                 value={c.scope.verticalPosition}
                 min={-4}
@@ -394,6 +397,7 @@ export function ExperimentControls({
                   </select>
                 </LocaleAttributes>
               </label>
+              </details>
               <label>
                 <LocaleText>{canonical("m0213")}</LocaleText>
                 <LocaleAttributes>
@@ -436,7 +440,7 @@ export function ExperimentControls({
               </label>
               <p className="caption">
                 <LocaleText>{canonical("m0215")}</LocaleText>
-              </p>
+              </p><p className="caption"><LocaleText>{canonical("p19_probe")}</LocaleText></p>
             </>
           ) : (
             <>

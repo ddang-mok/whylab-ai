@@ -1,5 +1,6 @@
 import { canonical } from "@/lib/i18n/canonical";
 import { z } from "zod";
+import { topologySchema } from "../circuit-import/model";
 export const circuitIds = [
   "unknown",
   "rc-low-pass",
@@ -33,6 +34,7 @@ export const questionBank = {
 } as const;
 export const extractionSchema = z
   .object({
+    topology: topologySchema.nullable().optional(),
     circuit: z.enum(circuitIds),
     components: z
       .array(
@@ -73,6 +75,15 @@ export const extractionSchema = z
       .max(6),
   })
   .strict();
+export const visualExtractionSchema = extractionSchema.extend({topology:topologySchema.nullable()});
+/** Provider review claims and unexplained global uncertainty cannot become confirmation. */
+export function parseVisualExtraction(value:unknown) {
+  const result=visualExtractionSchema.parse(value), g=result.topology;
+  if(g?.ambiguities.some(a=>a.resolved)) throw new Error("INVALID_PROVIDER_REVIEW");
+  if(g && result.ambiguous && !g.ambiguities.length && !g.nodes.some(n=>n.uncertain||n.evidence==="uncertain") && !g.components.some(c=>c.uncertain))
+    throw new Error("UNEXPLAINED_AMBIGUITY");
+  return result;
+}
 export type Extraction = z.infer<typeof extractionSchema>;
 export const emptyExtraction = (): Extraction => ({
   circuit: "unknown",
@@ -101,7 +112,7 @@ export type UploadInput = z.infer<typeof uploadSchema>;
 export function safetyCautions(notes: string, concern = false) {
   const instructor =
     concern ||
-    /(mains|high[-\s]*voltage|live\s*(circuit|mains)|protective\s*(earth|ground).*(bypass|remove)|bypass.*protective|unknown\s*(source|supply)|uncertain\s*(source|supply)|outlet.*rewir|110\s*v|220\s*v|230\s*v|고전압|활선|콘센트|상용\s*전원|보호\s*접지.*(우회|제거)|전원.*불명)/i.test(
+    /(mains|high[-\s]*voltage|live\s*(circuit|mains)|protective\s*(earth|ground).*(bypass|remove)|bypass.*protective|unknown\s*(source|supply)|uncertain\s*(source|supply)|outlet.*rewir|110\s*v|120\s*v|220\s*v|230\s*v|240\s*v|고전압|활선|콘센트|상용\s*전원|보호\s*접지.*(우회|제거)|전원.*불명)/i.test(
       notes,
     );
   return {
