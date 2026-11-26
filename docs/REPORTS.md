@@ -1,0 +1,29 @@
+# Learning report snapshots
+
+`/reports` completes the learning workflow. The student chooses one existing experiment run, investigation or tutor session, writes their own final reflection and saves a versioned local report. No record or reflection is seeded. Global navigation and experiment/reflection/tutor screens link to reports; experiment/tutor screens also link to discrepancy investigation.
+
+## Sources and boundaries
+
+Each report retains the selected source's context and provenance rather than joining records by matching titles or settings. Repeated runs can have the same settings; that does not establish identity. To include tutor questions/feedback, select that tutor session's frozen source snapshot. An experiment report does not invent an associated investigation or AI assessment. A tutor snapshot can be older than the latest experiment run and is labelled as such. Missing hypotheses, revised explanations, trial history and feedback are explicitly absent. New investigation tutor contexts freeze the student’s evidence/revised explanation at session creation; older contexts remain valid without these fields and are never filled from later records.
+
+Reports include objectives, equations, recorded configurations, original predictions/reasons, deterministic theory/simulated observations, numerical comparisons, initial/revised student reasoning where present, controlled trial history where present, current safety-learning snapshot, a required student-written personal reflection and recorded tutor feedback/provenance where present. A selected investigation source can retain all 100 validated local trials; the independent online tutor contract remains capped at 20.
+
+The safety section captures **learning records at report creation**, not equipment condition or evidence that safety lessons preceded a particular historical run. It distinguishes basic lessons, instrument scenarios and self-reported checklist understanding. Uncertainty requests instructor review. Completion, a report and absence of modeled warnings never authorize practical work or certify equipment safety.
+
+## Scientific integrity
+
+Configuration/prediction and trial snapshots are validated using existing contracts and models. Every displayed theory/measurement/history field is recalculated by existing deterministic functions; report archives cannot supply arbitrary measured values. RC comparisons show ideal gain/phase versus acquisition results. DC current comparison explicitly uses ideal V/R assuming output ON with no current limiting. Investigation comparisons show initial versus post-trial simulations, not automatically theoretical truth or a proven cause. Undefined/blocked observations stay missing, never zero.
+
+Tables display at most seven significant digits; JSON export retains original numerical precision and SI units. Source/load, probe and display-setting assumptions remain those of the existing model. No noise or discrepancy is artificially generated. `modelRevision: teaching-v1` identifies this model generation; a future scientific model change requires an explicit report-version/revision/migration policy before old snapshots are reinterpreted.
+
+Original student strings, including whitespace, are retained. Report validation does not use the tutor decoder's normalized prediction strings as replacements for archived originals. English/Korean display uses shared owned-copy translations while learner text and data keys/identifiers remain unchanged. Tutor feedback is a curated formative prompt selected by the recorded online decision or offline practice rule; it is not unrestricted generated evaluation, a grade or a finished discussion report. Each response keeps its own mode even after reload or deployment elsewhere. No officially verified model-specific reference is invented when the registry has none.
+
+## Persistence, export and privacy
+
+`whylab.reports.v1` stores at most twenty source-frozen report records. It does not migrate, reset or rewrite earlier learning, experiment, investigation, board or tutor namespaces. Corrupt/unknown/duplicate reports are isolated; merely reading an archive never overwrites it. Explicit save/delete persists the valid archive. Storage denial/quota errors are displayed without discarding the current records. Source listings show actual validated records; no run means no report source.
+
+Export downloads a local JSON file with the raw record, recomputed values, provenance, language and expanded recorded tutor prompts. No server/provider request is made. Existing learner text is retained, so exports may contain private educational writing: sharing is a deliberate student action outside this application. No passwords, API keys or authentication cookies enter the report schema. No upload/import, cloud synchronization, cryptographic authenticity or academic certification is claimed. Browser storage and downloaded JSON can be edited by their owner and are not authoritative transcripts.
+
+Unit tests cover missing/unsupported sources, RC/DC recomputation, frozen run versus edited settings, whitespace preservation, invalid/duplicate isolation, safety progress filtering, controlled history, exact tutor-source identity and offline response provenance. Browser journeys cover both languages from safety lessons through instrument safety, RC simulation, probe investigation, tutor dialogue, student-authored report, reload/language switching, JSON export/deletion, corruption preservation, three widths and axe checks. See PROGRESS.md for executed counts.
+
+On narrow screens, scientific tables can scroll horizontally inside labelled keyboard-focusable regions; focus a table region to inspect all columns. Final local validation is recorded in PROGRESS.md. The checked-in browser journeys use clearly synthetic student examples and deterministic simulated data, not real student/hardware records.

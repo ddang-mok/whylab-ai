@@ -1,0 +1,2 @@
+/** Runs before page paint only to recover an explicit local preference if its cookie was removed. */
+export const preferenceBootstrap = `(()=>{try{const v=localStorage.getItem('whylab.locale.v1');if(v!=='ko'&&v!=='en')return;if(document.cookie.split(';').some(c=>c.trim()==='whylab_locale=ko'||c.trim()==='whylab_locale=en'))return;document.cookie='whylab_locale='+v+'; Path=/; Max-Age=31536000; SameSite=Lax'+(location.protocol==='https:'?'; Secure':'');if(document.cookie.split(';').some(c=>c.trim()==='whylab_locale='+v))location.replace(location.href);}catch{}})();`;
