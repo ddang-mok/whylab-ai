@@ -63,7 +63,7 @@
   },
   "liveAI": "BLOCKED: no provider credentials or qualified online configuration; Vercel fail-closed gate retained",
   "embeddedPDFRendering": "FAIL: blank embedded viewer in controlled browser captures",
-  "publicGitHub": "BLOCKED: repository is private; public exposure awaits owner confirmation",
+  "publicGitHub": "BLOCKED: repository is private; owner will change visibility directly after reviewing this preparation",
   "video": "NOT TESTED: script prepared; no final recorded/uploaded YouTube/Vimeo video",
   "participantFacts": "Deferred by user: student eligibility, roster, pre-event work and human review confirmation",
   "remotePostContracts": "NOT TESTED: remote anonymous authentication boundary; local exact HTTP contracts tested",
@@ -96,5 +96,59 @@
     "url": "https://github.com/ddang-mok/whylab-ai/actions/runs/46128459220",
     "headSHA": "74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9",
     "scope": "Workflow conclusion verified; individual test counts are from the separately recorded local runs."
+  },
+  "finalLocalGates": {
+    "build:webpack": 0,
+    "typecheck": 0,
+    "check:i18n": 0,
+    "test": 0,
+    "lint": 0
+  },
+  "finalCombinedLocalE2E": {
+    "startTime": "2026-11-28T09:27:06.406Z",
+    "duration": 464224.396,
+    "expected": 144,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "repositorySourceFileCount": 238,
+  "repositoryDefaultBranch": "main (initial two-file snapshot; unchanged)",
+  "publicVisibilityOwnerManaged": true,
+  "historyAuditExtension": {
+    "throughCommit": "1e45e4cd8ff8998914659625872e0987d7d56b6f",
+    "reachableUniqueBlobsScanned": 545,
+    "credentialAssignmentFindings": 0,
+    "phoneCandidates": 0,
+    "emailCandidateBlobs": 2,
+    "emailClassification": "Synthetic userinfo/URL test cases, not participant contacts",
+    "note": "Final changed source files are scanned separately and verified byte-for-byte against the pushed final tree."
+  },
+  "finalSourceSecretPatternFindings": [],
+  "finalClientJSScan": {
+    "files": 61,
+    "findings": []
+  },
+  "gitignoreValidation": {
+    "status": "PASS",
+    "ignored": [
+      ".env",
+      ".env.local",
+      ".env.production",
+      ".next/BUILD_ID",
+      ".vercel/project.json",
+      "WhyLab_RC_Schematic_01.pdf",
+      "node_modules/x.js",
+      "outputs/report.zip",
+      "playwright-report/index.html",
+      "test-results/test.png",
+      "work/test.log"
+    ],
+    "requiredFilesNotIgnored": [
+      ".env.example",
+      "package-lock.json",
+      "src/app/page.tsx"
+    ],
+    "stdin": "NUL-delimited to preserve exact Windows paths"
   }
 }

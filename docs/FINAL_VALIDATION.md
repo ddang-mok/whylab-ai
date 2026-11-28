@@ -70,3 +70,18 @@ See [submission evidence](evidence/submission-validation.json). Code and history
 ## GitHub-hosted application validation
 
 The workflow for exact application commit74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9 completed with conclusion success: https://github.com/ddang-mok/whylab-ai/actions/runs/46128459220 . This verifies the reported workflow conclusion; local203/135/9 counts are independent evidence and are not invented remote log counts.
+
+## Final GitHub publication preparation — 2026-11-29
+
+The owner will change visibility directly. No repository visibility, default-branch or main-history setting was changed by the agent.
+
+- Source: all238 expected project files are present, including runtime code, lockfile, configuration, tests, six submission documents and .env.example. No original PDFs, actual dotenv files, node_modules, builds, hosting bindings, test captures or temporary deliverables are included.
+- Main comparison: main is the initial2-file snapshot. At1e45e4c, the submission branch was20 commits ahead and0 behind. Follow-up preparation commits preserve that ancestry; final branch/commit proof is in the external release manifest. Use the exact submission-branch URL or make it the default before giving judges the repository root.
+- Final fresh checks: all recorded script exits0;203 unit tests passed; webpack production build passed. The full local browser suite was rerun with authorized originals: **144 passed,0 failed,0 skipped,0 flaky**. Duration 7.74minutes. This combines the existing135 and9 original-input/API cases in one actual run.
+- Final production src files are byte-identical to application commit74460e0; later changes are documentation, test/validation support and ignore rules. No features or scientific values were changed to pass checks.
+- History/security:545 unique reachable blobs through the documentation commit were checked, extending the earlier20-commit/532-blob audit. No known key/private-key/credential-assignment patterns. Two email-like strings were classified as intentional test userinfo/URL cases. Git author names/emails remain normal history metadata; no history rewrite was performed.
+- Built client JavaScript: 61 files scanned, no matched key patterns. Current source snapshot was scanned too. These are bounded scans, not a guarantee about unknown formats or all private prose.
+- .gitignore behavior was executed against exact NUL-delimited paths: actual dotenv files, .vercel, node_modules, .next, private PDF names, outputs/work/test reports were ignored; .env.example, package-lock.json and src/app/page.tsx remained included. The example has blank credentials and offline defaults.
+- Remaining release limits remain explicit: embedded PDF viewer FAIL in controlled modes; live AI BLOCKED; anonymous Preview BLOCKED by authentication; no physical measurements or manufacturer-verified device operation. These are not hidden by passing local tests.
+
+Publication assessment: no blocking secret or missing required source file was found in the reviewed scope. The code snapshot is prepared for owner-managed public access. This is not full hackathon-submission completion: the owner deferred personal/eligibility facts and still needs an actual video URL and Devpost posting. No such completion is claimed.

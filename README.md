@@ -2,16 +2,14 @@
 
 **Don't Just Measure. Understand Why.** A Korean/English electrical and electronics learning workspace for predicting, reviewing circuits, practicing virtual experiments and explaining evidence.
 
-한국어·영어로 회로를 검토하고 결정론적 가상 실험을 수행하는 오프라인 학습 MVP입니다. 실제 AI 회로 인식·실측·장비 안전 인증을 완료한 서비스로 설명하지 않습니다.
-
 ## Current submission status
 
-Use branch **`submission/offline-mvp-20261128`**, not the initial `main` snapshot. Application revision: **`74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9`**. The final documentation commit is recorded in the release manifest after it is created. Repository visibility is currently private; public-source submission remains pending owner confirmation. The complete existing history is preserved.
+Use branch **`submission/offline-mvp-20261128`**, not the initial `main` snapshot. Application revision: **`74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9`**. The final submission commit is recorded in the release manifest after it is created. Repository visibility is currently private; the owner will change visibility directly after review. The complete existing history is preserved. When publishing, use the exact submission-branch URL or select that branch as the default; the initial main branch does not contain the complete application.
 
 | Capability | Honest status |
 |---|---|
-| Safety learning, four generic virtual instruments, RC/DC, investigations, reports | Implemented;203 unit and135 existing browser checks passed locally |
-| Original PDF01/02 upload and manual node/component review |9 further original-input/offline-API checks passed; not AI recognition |
+| Safety learning, four generic virtual instruments, RC/DC, investigations, reports | Implemented; 203 unit tests and 144 final local browser checks passed |
+| Original PDF01/02 upload and manual node/component review |9 original-input/offline-API cases passed as part of the final 144; not AI recognition |
 | Deterministic circuit/board simulation | Computes only supported reviewed topology; shorts/unknowns block normal results |
 | Memory | Local original values/units/origins/notes, filters/export; note-display defect corrected |
 | Live vision/live tutoring |BLOCKED; provider not successfully called, offline notices retained |
@@ -19,6 +17,37 @@ Use branch **`submission/offline-mvp-20261128`**, not the initial `main` snapsho
 | Physical equipment/SCPI/calibration/safety approval |Not implemented or verified |
 
 [Readiness](docs/SUBMISSION_READINESS.md) · [Final validation](docs/FINAL_VALIDATION.md) · [Devpost draft](docs/DEVPOST_SUBMISSION.md) · [AI disclosure](docs/AI_DISCLOSURE.md) · [Development disclosure](docs/DEVELOPMENT_DISCLOSURE.md) · [3:30 demo script](docs/DEMO_VIDEO_SCRIPT.md)
+
+## Technology stack and project structure
+
+| Layer | Technology / purpose |
+|---|---|
+| Application | Next.js App Router, React and strict TypeScript |
+| Interface | Tailwind CSS, Lucide icons, Recharts; next-intl for Korean/English |
+| Validation | Zod contracts and deterministic topology/scientific models |
+| Optional AI boundary | Server-only OpenAI SDK, session/origin/CSRF/consent and offline gates |
+| Quality checks | ESLint, Vitest, Playwright, axe-core; exact dependency versions locked |
+
+```text
+src/app/                   Pages and server API routes
+src/components/            Learning workspaces, circuit review, instruments, memory
+src/lib/experiments/       Deterministic circuit/source/acquisition calculations
+src/lib/breadboard/        Virtual connectivity and wiring checks
+src/lib/circuit-import/    Reviewed graph validation, provenance and board handoff
+src/lib/memory/            Versioned records, comparison and offline reflection
+src/lib/ai/                Optional server-only provider adapters
+src/lib/tutor/             Tutoring contracts, context and authentication boundary
+src/lib/i18n/             Central Korean/English messages and preferences
+tests/e2e/, tests/fixtures/ Browser checks and explicitly labeled synthetic fixtures
+docs/                     Design, validation, disclosures and demo plan
+.github/workflows/ci.yml   Reproducible validation workflow
+```
+
+## How AI is used
+
+The tested app release does not successfully call a live model. Its optional server adapters support a reviewed online pathway, but current offline and Vercel fail-closed guards keep live inference unavailable. PDF nodes and values are entered manually; math and connectivity engines generate the modeled results. Mock provider responses exist only in tests. None is an actual inference, real reading or recognition-accuracy result.
+
+Codex assisted code review, the observation-note reliability fix, test execution and submission drafting. The participant's personal review and any additional tool/contribution history remain to be confirmed. [AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) distinguishes development assistance, deterministic offline practice, provider mocks and blocked live integration.
 
 ## Install and run without AI credentials
 
@@ -62,7 +91,7 @@ $env:WHYLAB_ORIGINAL_PDF_DIR='C:\path\to\authorized-originals'
 npm run test:e2e -- original-pdfs.spec.ts --workers=2
 ```
 
-See FINAL_VALIDATION.md for required filenames/sizes/hashes, exact observed responses, test scope and known failures. Provider mocks in tests are not live AI quality evidence. Local tests are not universal device, physical hardware or human-usability certification.
+See [FINAL_VALIDATION.md](docs/FINAL_VALIDATION.md) for required filenames/sizes/hashes, exact observed responses, test scope and known failures. Provider mocks in tests are not live AI quality evidence. Local tests are not universal device, physical hardware or human-usability certification.
 
 ## Main workflow
 

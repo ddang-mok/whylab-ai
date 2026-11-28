@@ -161,3 +161,14 @@ vite.config.ts.timestamp-*
 .next/
 playwright-report/
 test-results/
+
+# Local hosting bindings, private validation inputs and generated deliverables
+.vercel/
+WhyLab_RC_Schematic_*.pdf
+/private-uploads/
+/original-pdf-check/
+/validation-local/
+/artifacts/
+/work/
+/tmp/
+/outputs/
