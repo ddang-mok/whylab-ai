@@ -11,12 +11,15 @@ for(const locale of ['ko','en'] as const)test.describe(`memory ${locale}`,()=>{
   await page.getByRole('button',{name:m.mem_record,exact:true}).click();
   await page.getByLabel(m.mem_instrument,{exact:true}).selectOption({label:'Scripted DMM fixture — not physical observations'});
   await page.getByLabel(m.mem_origin,{exact:true}).selectOption('actual');await page.getByLabel(m.mem_raw,{exact:true}).fill('5.018');
+  const notes='QA observation notes: 원문 보존 <not markup>';await page.getByLabel(m.mem_notes,{exact:true}).fill(notes);
   await page.getByRole('button',{name:m.mem_next,exact:true}).click();await page.getByLabel(m.mem_reference,{exact:true}).selectOption('theory');await page.getByLabel(m.mem_ref_value,{exact:true}).fill('5');await page.getByLabel(m.mem_ref_source,{exact:true}).fill('Synthetic theory example for browser QA, not a lab measurement');
   await page.getByRole('button',{name:m.mem_next,exact:true}).click();await page.getByRole('button',{name:m.mem_save,exact:true}).click();
   const stored=await page.evaluate(()=>localStorage.getItem('whylab.memory.v1'));const record=JSON.parse(stored!).records[0];expect(record.raw).toBe(5.018);expect(record.timestampBasis).toBe('entry');expect(record.reference.type).toBe('theory');
   await expect(page.getByTestId('memory-comparison')).toContainText(m.mem_no_correction);
+  await expect(page.getByRole('region',{name:m.mem_notes,exact:true})).toContainText(notes);
   await page.getByRole('button',{name:locale==='ko'?'English':'한국어',exact:true}).click();const other=locale==='ko'?en:ko;await expect(page.getByRole('heading',{name:other.mem_title,exact:true})).toBeVisible();expect(await page.evaluate(()=>localStorage.getItem('whylab.memory.v1'))).toBe(stored);
   await page.reload();await expect(page.getByTestId('memory-comparison')).toContainText('5.018');
+  await expect(page.getByRole('region',{name:other.mem_notes,exact:true})).toContainText(notes);expect(JSON.parse((await page.evaluate(()=>localStorage.getItem('whylab.memory.v1')))!).records[0].notes).toBe(notes);
   await page.getByRole('link',{name:other.mem_reflect,exact:true}).click();await expect(page.getByRole('heading',{name:other.mem_offline_reflection,exact:true})).toBeVisible();
   await page.getByLabel(other.mem_answer,{exact:true}).fill('My authored reflection: theory differences are not automatically an instrument offset.');await page.getByRole('button',{name:other.mem_reflect_save,exact:true}).click();await page.reload();await expect(page.getByRole('heading',{name:other.mem_question2,exact:true})).toBeVisible();await page.getByRole('button',{name:other.mem_back,exact:true}).click();await expect(page.getByLabel(other.mem_answer,{exact:true})).toHaveValue(/My authored reflection/);
   expect(aiCalls).toBe(0);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
