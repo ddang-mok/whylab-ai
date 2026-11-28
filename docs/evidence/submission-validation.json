@@ -1,0 +1,100 @@
+{
+  "date": "2026-11-28 Asia/Seoul",
+  "applicationCommit": "74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9",
+  "submissionBranch": "submission/offline-mvp-20261128",
+  "preview": "https://whylab-4v3u9d8e9-mokstudio.vercel.app",
+  "vercelDeploymentId": "dpl_FX9uuMaKPs7W3Et2mT45cEZettks",
+  "vercelStatus": "Ready; exact application commit observed in dashboard",
+  "anonymousPreviewHTTP": 302,
+  "anonymousAccess": "BLOCKED: authentication redirect",
+  "authenticatedPreviewChecks": [
+    "home",
+    "memory simulation save/reload",
+    "original note visibility",
+    "ko-to-en and reload",
+    "390/1440px page overflow",
+    "session response body onlineAvailable:false"
+  ],
+  "originalPDFs": [
+    {
+      "file": "WhyLab_RC_Schematic_01.pdf",
+      "bytes": 45173,
+      "sha256": "72798ac32b1d27376e47c7d6b09b9731941658823a8b61b81355920145a54781",
+      "pages": 1
+    },
+    {
+      "file": "WhyLab_RC_Schematic_02.pdf",
+      "bytes": 45349,
+      "sha256": "84b77f1b3235835320f3e59b1e7472e1d374c5aca2cc248641026cf11eb0a84b",
+      "pages": 1
+    }
+  ],
+  "unitTests": {
+    "passed": 203,
+    "files": 29
+  },
+  "fullLocalRegression": {
+    "status": "PASS",
+    "exit": 0,
+    "startTime": "2026-11-28T08:36:07.916Z",
+    "duration": 817220.014,
+    "expected": 135,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "additionalOriginalPDFTests": {
+    "startTime": "2026-11-28T09:02:24.556Z",
+    "duration": 99757.41500000001,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "historySecurityScan": {
+    "commits": 20,
+    "branches": 5,
+    "uniqueBlobs": 532,
+    "scanned": 532,
+    "failures": [],
+    "findings": [],
+    "privatePaths": [],
+    "scope": "All five current branch heads lie in the 20-commit submission ancestor chain; exact reachable blob patterns and sensitive-path scan, not a guarantee about all private prose or external services."
+  },
+  "liveAI": "BLOCKED: no provider credentials or qualified online configuration; Vercel fail-closed gate retained",
+  "embeddedPDFRendering": "FAIL: blank embedded viewer in controlled browser captures",
+  "publicGitHub": "BLOCKED: repository is private; public exposure awaits owner confirmation",
+  "video": "NOT TESTED: script prepared; no final recorded/uploaded YouTube/Vimeo video",
+  "participantFacts": "Deferred by user: student eligibility, roster, pre-event work and human review confirmation",
+  "remotePostContracts": "NOT TESTED: remote anonymous authentication boundary; local exact HTTP contracts tested",
+  "localHTTP": {
+    "GET /api/tutor/session": {
+      "status": 200,
+      "body": {
+        "onlineAvailable": false
+      }
+    },
+    "POST /api/tutor": {
+      "status": 503,
+      "error": "ONLINE_UNAVAILABLE"
+    },
+    "POST /api/tutor/prelab": {
+      "status": 503,
+      "error": "ONLINE_UNAVAILABLE"
+    },
+    "cross-origin POST /api/tutor/prelab": {
+      "status": 403,
+      "error": "ORIGIN_REJECTED"
+    }
+  },
+  "sourcePreserved": true,
+  "privateOriginalPDFsCommitted": false,
+  "applicationGitHubCI": {
+    "runId": 46128459220,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/ddang-mok/whylab-ai/actions/runs/46128459220",
+    "headSHA": "74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9",
+    "scope": "Workflow conclusion verified; individual test counts are from the separately recorded local runs."
+  }
+}

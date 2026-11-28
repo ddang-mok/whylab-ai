@@ -1,3 +1,9 @@
+## Current submission update — 2026-11-28
+
+The owner authorized submission preparation and an optional Preview deployment. Application commit74460e0 is pushed and its exact Vercel deployment is Ready. Authenticated note/save/locale smoke checks passed; anonymous access is authentication-blocked. Original PDF01/02 are now available and9 original-input/offline-API checks passed locally. Inline PDF display failed in controlled browser captures; live AI remains BLOCKED. Public repository visibility, participant facts, final video and Devpost posting remain pending. See [current readiness](SUBMISSION_READINESS.md) and [validation](FINAL_VALIDATION.md). Earlier statements below are preserved historical records, not the current task scope or a rollback of owner authorization.
+
+---
+
 ## 2026-11-28 actual Preview validation and local correction
 
 This entry supersedes the earlier all-BLOCKED Preview snapshot only for the checks listed here. The active executor is local Windows, not a verified latest-published whylab-ai Cloud instance. The saved Cloud configuration is ready/runnable; runtime source version/policy and Cloud network access remain unverified.

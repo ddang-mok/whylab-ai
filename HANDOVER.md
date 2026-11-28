@@ -1,3 +1,9 @@
+## Current submission update — 2026-11-28
+
+The owner authorized submission preparation and an optional Preview deployment. Application commit74460e0 is pushed and its exact Vercel deployment is Ready. Authenticated note/save/locale smoke checks passed; anonymous access is authentication-blocked. Original PDF01/02 are now available and9 original-input/offline-API checks passed locally. Inline PDF display failed in controlled browser captures; live AI remains BLOCKED. Public repository visibility, participant facts, final video and Devpost posting remain pending. See [current readiness](docs/SUBMISSION_READINESS.md) and [validation](docs/FINAL_VALIDATION.md). Earlier statements below are preserved historical records, not the current task scope or a rollback of owner authorization.
+
+---
+
 # WhyLab AI — 새 Codex Cloud 작업 인수인계
 
 작성일: **2026-11-27, Asia/Seoul**. 목표는 **이미 배포된 오프라인 Preview의 실제 원격 기능 검증**입니다. 새로운 배포·프로덕션 전환·공개 AI 활성화·main 병합을 하지 마세요.
@@ -165,3 +171,6 @@ This entry supersedes the earlier all-BLOCKED Preview snapshot only for the chec
 - Fix is LOCAL ONLY. Existing Preview continues serving its previous code and still needs a separately authorized deployment to include the note display correction. No automatic deploy was triggered.
 
 Next: review/apply the packaged patch; retry the default build in the requested Cloud environment; supply authorized original PDFs and verify PDF rendering with a supported viewer. Online AI remains disabled under existing release gates. Full remote regression and actual AI recognition remain BLOCKED.
+
+## 2026-11-28 submission preparation — owner-authorized scope update
+The owner requested preservation to GitHub, submission preparation and an optional Vercel Preview deployment. Earlier instructions in this historical document prohibiting a new deployment described the prior verification-only task. Application fix74460e0 is now preserved in submission/offline-mvp-20261128; the exact Vercel Preview is Ready and authenticated smoke checked. Anonymous access remains blocked. Original PDF01/02 now supplied and9 explicit-original/offline-API checks passed. See docs/SUBMISSION_READINESS.md and docs/FINAL_VALIDATION.md for current PASS/FAIL/BLOCKED/NOT TESTED. Public visibility and video publication are not complete. The owner deferred eligibility/roster/pre-event-work facts; do not invent them. Live AI and actual measurements remain unverified.
