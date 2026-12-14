@@ -1,3 +1,5 @@
+<!-- Current development is GitHub/local only. Deployment references below are historical evidence, not active instructions. Retired deployment URLs have been removed. -->
+
 ## Current submission update — 2026-11-28
 
 The owner authorized submission preparation and an optional Preview deployment. Application commit74460e0 is pushed and its exact Vercel deployment is Ready. Authenticated note/save/locale smoke checks passed; anonymous access is authentication-blocked. Original PDF01/02 are now available and9 original-input/offline-API checks passed locally. Inline PDF display failed in controlled browser captures; live AI remains BLOCKED. Public repository visibility, participant facts, final video and Devpost posting remain pending. See [current readiness](SUBMISSION_READINESS.md) and [validation](FINAL_VALIDATION.md). Earlier statements below are preserved historical records, not the current task scope or a rollback of owner authorization.
@@ -36,10 +38,10 @@ Next: review/apply the packaged patch; retry the default build in the requested 
 | Owner-provided deployment metadata | Value |
 | --- | --- |
 | Team / project | MOKSTUDIO / whylab-ai |
-| Dashboard | <https://vercel.com/mokstudio/whylab-ai> |
+| Dashboard | <[retired deployment URL]> |
 | Environment / state | Preview / Ready |
 | Branch / commit | `feat/phase16-19-real-world-readiness-20261126` / `8ec78c3` |
-| Existing URL | <https://whylab-cq80f3xa6-mokstudio.vercel.app> |
+| Existing URL | <[retired deployment URL]> |
 
 This metadata is attributed to the owner, not relabelled as independent dashboard/runtime verification. No new deployment was created.
 

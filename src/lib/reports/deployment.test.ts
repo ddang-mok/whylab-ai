@@ -1,7 +1,7 @@
 import { it, expect, vi, afterEach } from "vitest";
 import { onlineConfigured } from "../tutor/http";
 afterEach(() => vi.unstubAllEnvs());
-it("fails closed for online provider access on Vercel with process-local quotas", () => {
+it("fails closed unless an explicitly reviewed single-process host is selected", () => {
   vi.stubEnv("ENABLE_AI_REFLECTION", "true");
   vi.stubEnv("WHYLAB_OPENAI_API_KEY", "test-only-not-a-real-key");
   vi.stubEnv(
@@ -12,8 +12,8 @@ it("fails closed for online provider access on Vercel with process-local quotas"
     "TUTOR_USERS_JSON",
     JSON.stringify({ learner: "test-only-long-password" }),
   );
-  vi.stubEnv("VERCEL", "1");
+  vi.stubEnv("WHYLAB_SINGLE_PROCESS_ONLINE", "false");
   expect(onlineConfigured()).toBe(false);
-  vi.stubEnv("VERCEL", "");
+  vi.stubEnv("WHYLAB_SINGLE_PROCESS_ONLINE", "true");
   expect(onlineConfigured()).toBe(true);
 });

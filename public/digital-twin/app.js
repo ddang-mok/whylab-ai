@@ -4,7 +4,7 @@ import {createWorkspace} from './workspace.mjs';
 let workspace=null;
 const $=s=>document.querySelector(s),KEY='whylab-mvp-v1';
 const empty=()=>({records:[],actions:[],experiments:[],models:[],checklists:{}});let state=empty();
-let activeDevice='M1'; try{const previousDevice=sessionStorage.getItem('whylab-active-device');if(equipment.some(e=>e.id===previousDevice))activeDevice=previousDevice;}catch{}
+let activeDevice='M1'; try{const previousDevice=sessionStorage.getItem('whylab-active-device');if(equipment.some(e=>e.id===previousDevice))activeDevice=previousDevice;}catch{/* Keep working without browser storage. */}
 const overviewExamples=dashboardExamples();
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const fmt=x=>Number.isFinite(x)?Number(x.toPrecision(7)).toString():'—';
@@ -54,9 +54,7 @@ function label(r){return `${r.equipment} · ${r.protocol} · ${r.source} · 기�
 function selectedAnchor(){return state.records.find(r=>r.id===$('#series-select').value);}
 function localTime(){const d=new Date();return new Date(d-d.getTimezoneOffset()*60000).toISOString().slice(0,19);}
 function renderProgress(){
-  const seat=$('#seat').value,p=state.progress?.[seat]||{},r=state.records.find(r=>r.id===p.recordId),a=state.actions.find(a=>a.id===p.actionId);
-  const checks=currentChecklist().checks||{};
-  const done=[checklistItems.every(([key])=>checks[key]===true),!!r,!!p.reviewed,!!a&&!!r&&a.equipment===r.equipment&&Date.parse(r.time)>Date.parse(a.time),state.experiments.some(e=>e.id===p.experimentId)];
+  const seat=$('#seat').value,p=state.progress?.[seat]||{},r=state.records.find(r=>r.id===p.recordId);
   workspace?.updateProgress();
   const feedback=$('#save-feedback');if(!feedback)return;
   feedback.hidden=!r;if(r){const difference=offset(r);$('#save-feedback-text').textContent=`${r.equipment} 저장했어요 · 기준 차이 ${difference>0?'+':''}${fmt(difference)} ${r.unit}${tag(r)}`;}
@@ -101,7 +99,7 @@ $('#reuse-settings').onclick=()=>{
   msg('지난 설정을 불러왔어요. 지금 장비와 같은지 확인하고 예열 여부와 온도도 적어 주세요.');
 };
 $('#seat').innerHTML=Array.from({length:seatCount},(_,i)=>`<option>${i+1}</option>`).join('');
-function render(){ try{sessionStorage.setItem('whylab-active-device',activeDevice[0]+document.querySelector('#seat').value);}catch{}
+function render(){ try{sessionStorage.setItem('whylab-active-device',activeDevice[0]+document.querySelector('#seat').value);}catch{/* Keep working without browser storage. */}
   const seat=Number($('#seat').value);const devices=equipment.filter(e=>e.seat===seat);
   $('#seat-picked').textContent=`${seat}번 자리를 선택했어요. 아래에서 장비를 확인해 주세요.`;
   if($('#seat-summary'))$('#seat-summary').textContent=`${seat}번 자리 · 자리/장비 변경`;

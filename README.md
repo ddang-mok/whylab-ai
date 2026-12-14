@@ -1,10 +1,10 @@
 # WhyLab AI
 
-**Don't Just Measure. Understand Why.** A Korean/English electrical and electronics learning workspace for predicting, reviewing circuits, practicing virtual experiments and explaining evidence.
+**Don't Just Measure. Understand Why.** An electrical and electronics education platform combining 3D laboratory simulation and seat-based instrument digital twins with circuit practice, measurement reasoning, and learning feedback. Education is the goal; room management supports learning.
 
 ## Current submission status
 
-Use branch **`submission/offline-mvp-20261128`**, not the initial `main` snapshot. Application revision: **`74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9`**. The final submission commit is recorded in the release manifest after it is created. Repository visibility is currently private; the owner will change visibility directly after review. The complete existing history is preserved. When publishing, use the exact submission-branch URL or select that branch as the default; the initial main branch does not contain the complete application.
+For ongoing 3D educational development, use **`codex/add-sites-dashboard-20261214`**. The historical submission branch remains `submission/offline-mvp-20261128`; the initial `main` snapshot does not contain the complete application. Application revision: **`74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9`**. The final submission commit is recorded in the release manifest after it is created. Repository visibility is currently private; the owner will change visibility directly after review. The complete existing history is preserved. When publishing, use the exact submission-branch URL or select that branch as the default; the initial main branch does not contain the complete application.
 
 | Capability | Honest status |
 |---|---|
@@ -45,7 +45,7 @@ docs/                     Design, validation, disclosures and demo plan
 
 ## How AI is used
 
-The tested app release does not successfully call a live model. Its optional server adapters support a reviewed online pathway, but current offline and Vercel fail-closed guards keep live inference unavailable. PDF nodes and values are entered manually; math and connectivity engines generate the modeled results. Mock provider responses exist only in tests. None is an actual inference, real reading or recognition-accuracy result.
+The tested app release does not successfully call a live model. Its optional server adapters support a reviewed online pathway, but current offline and explicit single-process approval guards keep live inference unavailable. PDF nodes and values are entered manually; math and connectivity engines generate the modeled results. Mock provider responses exist only in tests. None is an actual inference, real reading or recognition-accuracy result.
 
 Codex assisted code review, the observation-note reliability fix, test execution and submission drafting. The participant's personal review and any additional tool/contribution history remain to be confirmed. [AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md) distinguishes development assistance, deterministic offline practice, provider mocks and blocked live integration.
 
@@ -56,7 +56,7 @@ Requirements: Node.js24.x and npm11.x, network for initial dependency installati
 ```sh
 git clone https://github.com/ddang-mok/whylab-ai.git
 cd whylab-ai
-git switch submission/offline-mvp-20261128
+git switch codex/add-sites-dashboard-20261214
 npm ci
 npm run dev -- --hostname 127.0.0.1 --port 3000
 ```
@@ -68,7 +68,7 @@ npm run build -- --webpack
 npm run start -- --hostname 127.0.0.1 --port 3000
 ```
 
-Vercel built the application revision successfully with the existing configuration. Optional Preview: https://whylab-4v3u9d8e9-mokstudio.vercel.app . Authenticated smoke checks passed; a cookie-free request returned302 to login. **Do not treat this as a publicly open app.** Local and different Preview origins have separate browser storage.
+Current development uses GitHub and a local Next.js server; no hosted deployment is required or configured in this branch. Historical deployment checks are not evidence for the current revision. Browser storage is origin-specific.
 
 ## Reproduce the checks
 
@@ -107,7 +107,7 @@ Useful routes: `/dashboard`, `/safety`, `/instruments`, `/lab/instruments`, `/la
 
 No environment file is needed for offline use. `.env.example` has blank key/signing/account settings and ENABLE_AI_REFLECTION=false. If separately reviewing online use, put actual values only in ignored .env.local or secure server settings; never NEXT_PUBLIC secrets. OPENAI_MODEL=gpt-4.1-mini in the example is configuration, not evidence of a live call. The vision-model override is optional.
 
-Do not enable keys for the submission demo. Vercel intentionally fails closed while quotas are process-local. Shared budgets, authentication/provisioning, consent/privacy/safety and a real provider smoke test are prerequisites for any later serverless activation. The app cannot generate actual measurements or certify safety. See [deployment](docs/DEPLOYMENT.md).
+Do not enable keys for the submission demo. Online AI is disabled unless an explicitly reviewed single-process host is selected using WHYLAB_SINGLE_PROCESS_ONLINE=true; the default is false. Shared budgets, authentication/provisioning, consent/privacy/safety and a real provider smoke test are prerequisites for any later serverless activation. The app cannot generate actual measurements or certify safety. See [deployment](docs/DEPLOYMENT.md).
 
 Records and authored text stay in local browser storage and are not automatically synced. Keep sensitive information out of shared-device data; use the explicit export/recovery tools. Never erase existing student data as a demo step. Private PDF originals, personal records, environment secrets, builds and dependencies are not committed.
 

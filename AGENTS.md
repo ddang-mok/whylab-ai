@@ -11,7 +11,7 @@ Mission: Don't Just Measure. Understand Why. Teach prediction, observation, expl
 - Never certify actual equipment as safe, provide live mains wiring instructions, or recommend bypassing PE.
 - MVP has no real instrument connections or SCPI control.
 - Learning sequence: Safety Fundamentals → Circuit Understanding → Breadboard Practice → Instrument Configuration → Virtual Experiment → Result Analysis → AI Reflection → Learning Report. Preserve existing completion IDs and honest progress counts.
-- Keep provider credentials on the server. Online tutoring/image analysis must remain disabled until authentication, limits, privacy review and safety evaluation are ready; never enable credentials as part of routine setup. Vercel must fail closed for online mode while quotas are process-local. Offline practice must be explicitly labelled.
+- Keep provider credentials on the server. Online tutoring/image analysis must remain disabled until authentication, limits, privacy review and safety evaluation are ready; never enable credentials as part of routine setup. Online mode must fail closed unless the reviewed single-process deployment is explicitly enabled while quotas are process-local. Do not configure external deployment integrations; use GitHub and local development unless the owner requests otherwise. Offline practice must be explicitly labelled.
 - Each cloud task is isolated; use the existing checkout. Do not create worktrees unless requested.
 - Use npm ci with the lockfile; on this cloud machine use --cache /workspace/.npm-cache. Run npm run lint, npm test, npm run typecheck, npm run build, and npm run test:e2e for relevant changes. Never describe skipped checks as passed.
 - Maintain the implemented teaching MVP. Never claim authentic hardware profiles, pending source verification, live provider smoke validation or deployment is complete without evidence. Reports must retain source identity, original student writing and per-response online/offline provenance; never auto-link separate runs or invent missing reflections/feedback.
@@ -25,3 +25,5 @@ Mission: Don't Just Measure. Understand Why. Teach prediction, observation, expl
 - Design for university students, not children.
 - Maintain Korean/English parity.
 - Never confuse AI inference with verified facts.
+
+Product priority: education through 3D virtual lab and seat-based instrument digital twins; laboratory management supports learning, not the reverse. Preserve measured, simulated and synthetic provenance. No barcode feature.

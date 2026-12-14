@@ -1,3 +1,5 @@
+<!-- Current development is GitHub/local only. Deployment references below are historical evidence, not active instructions. Retired deployment URLs have been removed. -->
+
 # Foundation progress
 
 ## Delivered
@@ -449,7 +451,7 @@ Remaining boundaries: no actual live OpenAI smoke test, published Vercel URL, di
 
 
 ## Existing Preview — post-Publish retest —2026-11-27 Asia/Seoul
-- Owner supplied MOKSTUDIO/whylab-ai Ready Preview, branch feat/phase16-19-real-world-readiness-20261126, commit8ec78c3, URL https://whylab-cq80f3xa6-mokstudio.vercel.app; owner-reported metadata remains distinct from independently verified runtime behavior. No new deploy or online AI activation.
+- Owner supplied MOKSTUDIO/whylab-ai Ready Preview, branch feat/phase16-19-real-world-readiness-20261126, commit8ec78c3, URL [retired deployment URL]; owner-reported metadata remains distinct from independently verified runtime behavior. No new deploy or online AI activation.
 - Owner completed domain addition/Publish. Readback configuration based on new published version ...6b085ae24ee8819caed2be43b49a3db9 includes exact Preview host. Running instance still uses source version ...6b042a33d708819c9561b62a0af35b28, live spec/observed6, current/enforced policy but no custom host. No draft rewrite or additional Publish requested. Need latest-version execution environment or supported live-rule application; tools expose no instance switch/reattach operation.
 - Actual homepageGET/sessionGET and a later fresh homepage probe failed proxy CONNECT403/curl56/HTTPS000. No app response/authentication failure/expected503 or remote UI PASS inferred. All remote language/layout/PDF/board/RC/memory/API functional checks remain BLOCKED; no real reading fabricated. Evidence /tmp/whylab-publish-retest/.
 - Workspace reconnected as clean initial work/2a6d4b6 with no previous uncommitted docs/cache/artifacts/attachments. Verified remote feature branch still8ec78c3, fetched and checked it out without forced reset/deletion; initial automatic tracking failed, direct verified-ref checkout succeeded cleanly. Committed Phase16–19 source restored. Do not claim missing uncommitted outputs restored or historical tests rerun. Updated readiness with owner metadata, current version mismatch and browser checklist; code/science/storage/tests unchanged. No commit/push/main/domain changes.

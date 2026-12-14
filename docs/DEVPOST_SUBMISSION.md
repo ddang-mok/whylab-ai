@@ -1,3 +1,5 @@
+<!-- Current development is GitHub/local only. Deployment references below are historical evidence, not active instructions. Retired deployment URLs have been removed. -->
+
 # Devpost project description — reviewable draft
 
 **Title:** WhyLab AI — Understand the Experiment Before the Equipment
@@ -28,7 +30,7 @@ Concrete evidence is linked in the [development disclosure](DEVELOPMENT_DISCLOSU
 
 Source branch: https://github.com/ddang-mok/whylab-ai/tree/submission/offline-mvp-20261128 — **currently private; do not submit until publicly readable.** Use Node24/npm11, npm ci, then the README build/start commands. Offline operation needs no API key or paid service. Original PDFs are private optional test inputs, supplied through WHYLAB_ORIGINAL_PDF_DIR; they are not part of the repository. Browser data is local to an origin and does not automatically move between localhost and previews.
 
-Optional Preview: https://whylab-4v3u9d8e9-mokstudio.vercel.app — authenticated smoke-tested, anonymous access currently redirects to Vercel login. A hosted app is not required; the actual local project can be demonstrated instead. Do not present this URL as publicly open without rechecking.
+Optional Preview: [retired deployment URL] — authenticated smoke-tested, anonymous access currently redirects to Vercel login. A hosted app is not required; the actual local project can be demonstrated instead. Do not present this URL as publicly open without rechecking.
 
 | Demonstrated task | Expected and observed result |
 |---|---|

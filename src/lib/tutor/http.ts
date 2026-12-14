@@ -77,8 +77,8 @@ export async function boundedJSON(request: Request, limit = 65536) {
   }
 }
 export function onlineConfigured() {
-  // Current quotas are process-local. Fail closed on the Vercel serverless deployment.
-  if (process.env.VERCEL === "1") return false;
+  // Process-local quotas are only suitable for an explicitly reviewed single-process host.
+  if (process.env.WHYLAB_SINGLE_PROCESS_ONLINE !== "true") return false;
   return (
     process.env.ENABLE_AI_REFLECTION === "true" &&
     !!(process.env.WHYLAB_OPENAI_API_KEY || process.env.OPENAI_API_KEY) &&

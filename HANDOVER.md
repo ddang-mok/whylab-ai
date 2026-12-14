@@ -1,3 +1,5 @@
+<!-- Current development is GitHub/local only. Deployment references below are historical evidence, not active instructions. Retired deployment URLs have been removed. -->
+
 ## Current submission update — 2026-11-28
 
 The owner authorized submission preparation and an optional Preview deployment. Application commit74460e0 is pushed and its exact Vercel deployment is Ready. Authenticated note/save/locale smoke checks passed; anonymous access is authentication-blocked. Original PDF01/02 are now available and9 original-input/offline-API checks passed locally. Inline PDF display failed in controlled browser captures; live AI remains BLOCKED. Public repository visibility, participant facts, final video and Devpost posting remain pending. See [current readiness](docs/SUBMISSION_READINESS.md) and [validation](docs/FINAL_VALIDATION.md). Earlier statements below are preserved historical records, not the current task scope or a rollback of owner authorization.
@@ -35,8 +37,8 @@ GitHub 문서 위치: <https://github.com/ddang-mok/whylab-ai/blob/chore/cloud-h
 | 항목 | 값 / 근거 |
 | --- | --- |
 | Team / Project | **MOKSTUDIO / whylab-ai** |
-| Dashboard | <https://vercel.com/mokstudio/whylab-ai> |
-| Preview URL | **<https://whylab-cq80f3xa6-mokstudio.vercel.app>** |
+| Dashboard | <[retired deployment URL]> |
+| Preview URL | **<[retired deployment URL]>** |
 | Environment / Status | **Preview / Ready — 사용자 제공 정보** |
 | 배포 브랜치 / 커밋 | 사용자 제공: `feat/phase16-19-real-world-readiness-20261126` / `8ec78c3` |
 | 독립적인 원격 기능 PASS | **아직 없음 — 현재 클라우드 네트워크에서 차단됨** |
@@ -101,7 +103,7 @@ Ready는 배포 제어면의 사용자 보고이며, 홈페이지·언어·회�
 3. `environment_status`의 현재/적용된 정책에 **`whylab-cq80f3xa6-mokstudio.vercel.app`**가 들어 있는지 확인하고, 새 연결로 다음을 요청합니다.
 
    ```sh
-   curl -sS --max-time 25 -o /tmp/whylab-preview-home.html -w '%{http_code}\n' https://whylab-cq80f3xa6-mokstudio.vercel.app/
+   curl -sS --max-time 25 -o /tmp/whylab-preview-home.html -w '%{http_code}\n' [retired deployment URL]
    ```
 
    상속 프록시/CA/TLS 검증을 유지합니다. 홈페이지 접근은 Vercel 관리 API/토큰과 별개입니다. 서비스의 실제401/로그인 리다이렉트가 나타나면 그때 정상 Preview 인증 문제로 구분하고 보호를 우회하지 마세요.
