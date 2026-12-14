@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {equipment,offset,drift,series,demoData,actionComparison} from './core.mjs';
+import {equipment,offset,drift,series,demoData,actionComparison} from '../../public/digital-twin/core.mjs';
 const now=Date.now();
 test('action comparison uses adjacent records, matching conditions, and stops at next action',()=>{
  const t=n=>new Date(now+n*1000).toISOString();
@@ -22,3 +22,6 @@ test('synthetic before/after improves reference deviations; no real signal norma
  const d=demoData(now);assert.equal(d.records.length,96);assert.equal(d.actions.length,24);assert.ok(d.records.every(r=>r.synthetic));
  for(const type of ['P','O','F','M']){const rows=d.records.filter(r=>r.equipment[0]===type);const mean=phase=>{const x=rows.filter(r=>r.phase===phase);return x.reduce((s,r)=>s+Math.abs(offset(r)),0)/x.length;};assert.ok(mean('after')<mean('before'));}
 });
+
+import {buildEquipment,normalizeLayout} from '../../public/digital-twin/core.mjs';
+test('configurable room keeps numbered device identities and rejects invalid dimensions',()=>{const expanded=buildEquipment({rows:4,columns:4});assert.equal(expanded.length,64);assert.equal(new Set(expanded.map(e=>e.id)).size,64);assert.equal(expanded.find(e=>e.id==='M11').seat,11);assert.deepEqual(expanded.slice(0,24),equipment);assert.deepEqual(normalizeLayout({rows:0,columns:99}),{rows:2,columns:3});assert.equal(buildEquipment({rows:1,columns:1}).length,4);});

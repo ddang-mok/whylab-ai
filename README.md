@@ -117,6 +117,8 @@ RC/DC equations and acquisition/display assumptions are in [INTEGRATED_LAB.md](d
 
 Next.js, React, TypeScript, next-intl, Tailwind, Recharts, Lucide, Zod, OpenAI SDK, Vitest, Playwright and axe-core are third-party dependencies with their own licenses. Exact versions are locked. App code remains UNLICENSED; no new open-source license has been assigned. [Architecture](docs/ARCHITECTURE.md), [sources](docs/SOURCES.md), [engineering rules](AGENTS.md), [historical README](docs/README_HISTORY.md).
 
-## Standalone laboratory dashboard / 독립 실행 실험실 대시보드
+## 3D laboratory digital twin / 3D 실험실 디지털 트윈
 
-[standalone/whylab-dashboard](standalone/whylab-dashboard/README.md) contains the Sites dashboard source and run instructions, separate from the existing teaching app. 기존 교육 앱과 별도로 실행하는 Sites 대시보드 소스와 실행 방법입니다.
+In the current PR branch, run the root Next.js app and open `/lab/digital-twin`. The former standalone dashboard is served from `public/digital-twin/` on the same origin; no separate server or install is needed. The landing page and navigation link to it. The CSS 3D room supports 1–4 rows and 1–4 columns, adjustable viewing angle, and a 2D alternative. Each numbered seat has four individually tracked instruments. Layout changes preserve stored records; inactive seat numbers become visible when the layout expands. Original measurement values, condition-separated offset/drift, actions and reports remain local to the browser. The dashboard itself is currently Korean; the surrounding Next.js navigation is bilingual. This is a manually populated virtual model, not real-time instrumentation or a calibrated physical simulation. Existing teaching routes and historical submission evidence are retained. Browser storage from a different deployment origin does not migrate automatically.
+
+Run `npm run test:digital-twin` for calculation and layout tests; the root `npm test` also includes them.

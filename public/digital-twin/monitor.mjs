@@ -1,4 +1,4 @@
-import {equipment,offset,series,comparisonKey} from './core.mjs';
+import {equipment,seatCount,offset,series,comparisonKey} from './core.mjs';
 export const latest=rows=>rows.slice().sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))[0];
 // Same priority and voltage-only tolerance rule as the existing action guide.
 export function deviceState(id,records,actions,limit,now=Date.now()){
@@ -12,7 +12,7 @@ export function deviceState(id,records,actions,limit,now=Date.now()){
 }
 export function candidates(records,actions,types,anchorByType,limit,now=Date.now()){
   if(limit===null||!Number.isFinite(limit)||limit<0||!types.length)return [];
-  return Array.from({length:6},(_,i)=>i+1).filter(seat=>types.every(type=>{
+  return Array.from({length:seatCount},(_,i)=>i+1).filter(seat=>types.every(type=>{
     const anchor=anchorByType[type],s=deviceState(type+seat,records,actions,limit,now),r=s.record;
     return anchor&&r&&s.key==='within'&&comparisonKey(r)===comparisonKey(anchor)&&series(records,r).filter(x=>now-Date.parse(x.time)<=86400000).length>=2;
   }));

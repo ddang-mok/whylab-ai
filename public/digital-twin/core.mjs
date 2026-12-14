@@ -1,4 +1,17 @@
-export const equipment=Array.from({length:6},(_,i)=>['P','O','F','M'].map(type=>({id:type+(i+1),type,seat:i+1}))).flat();
+export const DEFAULT_LAYOUT=Object.freeze({rows:2,columns:3});
+export const LAYOUT_KEY='whylab-room-layout-v1';
+export function normalizeLayout(value){
+  const rows=Number(value?.rows),columns=Number(value?.columns);
+  return Number.isInteger(rows)&&Number.isInteger(columns)&&rows>=1&&rows<=4&&columns>=1&&columns<=4?{rows,columns}:{...DEFAULT_LAYOUT};
+}
+export function buildEquipment(value){
+  const {rows,columns}=normalizeLayout(value);
+  return Array.from({length:rows*columns},(_,i)=>['P','O','F','M'].map(type=>({id:type+(i+1),type,seat:i+1}))).flat();
+}
+function readLayout(){try{return normalizeLayout(JSON.parse(globalThis.localStorage?.getItem(LAYOUT_KEY)||'null'));}catch{return {...DEFAULT_LAYOUT};}}
+export const layout=readLayout();
+export const seatCount=layout.rows*layout.columns;
+export const equipment=buildEquipment(layout);
 export const names={P:'Power Supply',O:'Oscilloscope',F:'Function Generator',M:'Multimeter'};
 export const offset=r=>r.actual-r.reference;
 export const condition=r=>JSON.stringify([r.protocol.trim(),r.source.trim(),r.settings.trim(),r.unit,r.warm,r.temperature,Boolean(r.synthetic),r.inputPower||'unknown']);

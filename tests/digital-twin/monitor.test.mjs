@@ -1,6 +1,6 @@
 import test from 'node:test';import assert from 'node:assert/strict';
-import {deviceState,inventory,candidates,matchingRows} from './dist/monitor.mjs';
-import {comparisonKey} from './dist/core.mjs';
+import {deviceState,inventory,candidates,matchingRows} from '../../public/digital-twin/monitor.mjs';
+import {comparisonKey} from '../../public/digital-twin/core.mjs';
 const now=Date.now(),row={id:'r1',equipment:'O1',protocol:'DC',source:'REF',settings:'DC 2V',unit:'V',reference:1,actual:1.005,warm:true,temperature:23,time:new Date(now-1000).toISOString()};
 test('KPI statuses preserve original guide priority and never count unmeasured as normal',()=>{
  assert.equal(deviceState('M1',[row],[],.01,now).key,'empty');assert.equal(deviceState('O1',[row],[],null,now).key,'review');
