@@ -33,7 +33,8 @@ it("requires configuration, origin, authenticated learner and CSRF before any fi
   expect(extractCircuit).not.toHaveBeenCalled();
 });
 it("validates uploaded bytes and returns honest provider-failure status without invented extraction", async () => {
-  vi.stubEnv("ENABLE_AI_REFLECTION", "true");
+  vi.stubEnv("WHYLAB_SINGLE_PROCESS_ONLINE", "true");
+   vi.stubEnv("ENABLE_AI_REFLECTION", "true");
   vi.stubEnv("OPENAI_API_KEY", "test-only");
   vi.stubEnv("TUTOR_SESSION_SECRET", "test-prelab-session-secret-long-enough");
   vi.stubEnv(
@@ -77,7 +78,8 @@ it("validates uploaded bytes and returns honest provider-failure status without 
 });
 
 it("returns 502 for malformed topology and never promotes provider-resolved ambiguity into student confirmation",async()=>{
-  vi.stubEnv("ENABLE_AI_REFLECTION","true");vi.stubEnv("OPENAI_API_KEY","test-only");
+  vi.stubEnv("WHYLAB_SINGLE_PROCESS_ONLINE", "true");
+   vi.stubEnv("ENABLE_AI_REFLECTION", "true");vi.stubEnv("OPENAI_API_KEY","test-only");
   vi.stubEnv("TUTOR_SESSION_SECRET","another-test-session-secret-long-enough");
   vi.stubEnv("TUTOR_USERS_JSON",JSON.stringify({import_user:"test-only-import-password-long"}));
   const session=issueSession("import_user");

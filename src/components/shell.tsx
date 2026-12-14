@@ -23,6 +23,7 @@ import {
 } from "lucide-react";
 import { LearningProvider } from "./learning-provider";
 const nav = [
+  ["/lab/digital-twin", canonical("twin_title"), LayoutDashboard],
   ["/dashboard", canonical("m0711"), LayoutDashboard],
   ["/safety", canonical("m0712"), ShieldCheck],
   ["/prelab", "Pre-Lab Preview", FlaskConical],

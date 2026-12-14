@@ -2041,5 +2041,9 @@
   "p19_passives_task": "Both passive components are placed. Check that each joins the intended nodes before continuing.",
   "p19_select_resistor": "Select the resistor tool",
   "p19_select_capacitor": "Select the capacitor tool",
-  "p19_no_real": "No real readings have been entered yet. Simulation and synthetic records remain separately labeled in your history."
+  "p19_no_real": "No real readings have been entered yet. Simulation and synthetic records remain separately labeled in your history.",
+  "twin_title": "3D Laboratory Digital Twin",
+  "twin_intro": "Configure a virtual room and track each seat's reference readings, drift and instrument history. No live hardware connection or physical calibration is provided.",
+  "twin_frame": "Seat-based 3D measurement workspace (currently Korean)",
+  "twin_full": "Open 3D laboratory in full view"
 }

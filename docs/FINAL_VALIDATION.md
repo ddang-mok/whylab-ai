@@ -1,3 +1,5 @@
+<!-- Current development is GitHub/local only. Deployment references below are historical evidence, not active instructions. Retired deployment URLs have been removed. -->
+
 # Final validation — observed results and boundaries
 
 Date: 2026-11-28 Asia/Seoul. Application revision `74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9`; source branch `submission/offline-mvp-20261128`. Documentation/test additions after this revision do not alter production app behavior. PASS = an actual successful check; FAIL = observed unmet behavior; BLOCKED = an unavailable prerequisite; NOT TESTED = no executed evidence.
@@ -55,8 +57,8 @@ The extra test file is optional-input validation: its8 original-PDF cases explic
 ## Deployment and source evidence
 
 - Preserved prior chain `8ec78c3` → `dc9cb8a` → `74460e0a086ee5ba9e6f5a9d293a5e20b67cfdc9` without force/reset/main merge.
-- Dashboard: https://vercel.com/mokstudio/whylab-ai/FX9uuMaKPs7W3Et2mT45cEZettks
-- Unique application Preview: https://whylab-4v3u9d8e9-mokstudio.vercel.app; deployment `dpl_FX9uuMaKPs7W3Et2mT45cEZettks`, Ready,39-second reported build. Current public reachability still authentication-blocked.
+- Dashboard: [retired deployment URL]
+- Unique application Preview: [retired deployment URL]; deployment `dpl_FX9uuMaKPs7W3Et2mT45cEZettks`, Ready,39-second reported build. Current public reachability still authentication-blocked.
 - Authenticated new-Preview checks: homepage, simulation memory record, literal bilingual notes after reload/locale switch; memory page widths375/1425 at390/1440, no page overflow; session document displayed onlineAvailable:false. Not a full remote regression.
 - The latest-published Codex Cloud runtime remains unverified; actual executor was local Windows.
 

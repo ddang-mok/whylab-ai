@@ -50,7 +50,8 @@ it("requires same origin and configured credentials before any provider call", a
   expect(createTutorDecision).not.toHaveBeenCalled();
 });
 it("authenticates, validates context, sanitizes provider failures and cannot bypass per-user quota with new cookies", async () => {
-  vi.stubEnv("ENABLE_AI_REFLECTION", "true");
+  vi.stubEnv("WHYLAB_SINGLE_PROCESS_ONLINE", "true");
+   vi.stubEnv("ENABLE_AI_REFLECTION", "true");
   vi.stubEnv("OPENAI_API_KEY", "test-only-not-a-real-key");
   vi.stubEnv("TUTOR_SESSION_SECRET", "test-api-session-signing-secret-long");
   vi.stubEnv(
