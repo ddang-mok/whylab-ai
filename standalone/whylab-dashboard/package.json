@@ -1,0 +1,11 @@
+{
+  "name": "whylab-dashboard",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node check-site.mjs",
+    "test": "node --test test.mjs monitor.test.mjs",
+    "start": "node preview.mjs"
+  }
+}

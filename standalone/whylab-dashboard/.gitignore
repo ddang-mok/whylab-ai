@@ -1,0 +1,14 @@
+# dist/ contains hand-written application source, not generated output.
+!dist/
+!dist/**
+node_modules/
+.env
+.env.*
+!.env.example
+.openai/
+*.log
+*.tar
+*.tar.gz
+*.zip
+.DS_Store
+Thumbs.db

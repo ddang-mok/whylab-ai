@@ -116,3 +116,7 @@ Records and authored text stay in local browser storage and are not automaticall
 RC/DC equations and acquisition/display assumptions are in [INTEGRATED_LAB.md](docs/INTEGRATED_LAB.md), [VIRTUAL_INSTRUMENTS.md](docs/VIRTUAL_INSTRUMENTS.md), and [CIRCUIT_IMPORT_PIPELINE.md](docs/CIRCUIT_IMPORT_PIPELINE.md). For the stated1kΩ/1µF/100Hz/2Vpp ideal RC, Vout≈1.693466Vpp and phase≈−32.1419°. Every value is simulated. Manufacturer-specific33 specification records remain unverified; generic controls are not endorsed replicas of Keysight hardware.
 
 Next.js, React, TypeScript, next-intl, Tailwind, Recharts, Lucide, Zod, OpenAI SDK, Vitest, Playwright and axe-core are third-party dependencies with their own licenses. Exact versions are locked. App code remains UNLICENSED; no new open-source license has been assigned. [Architecture](docs/ARCHITECTURE.md), [sources](docs/SOURCES.md), [engineering rules](AGENTS.md), [historical README](docs/README_HISTORY.md).
+
+## Standalone laboratory dashboard / 독립 실행 실험실 대시보드
+
+[standalone/whylab-dashboard](standalone/whylab-dashboard/README.md) contains the Sites dashboard source and run instructions, separate from the existing teaching app. 기존 교육 앱과 별도로 실행하는 Sites 대시보드 소스와 실행 방법입니다.
